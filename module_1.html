@@ -3,614 +3,247 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blast or Bust - Module 1: Character Creation & Advancement</title>
+    <title>Blast or Bust — Module 1: Character Creation &amp; Advancement</title>
+    <link rel="icon" href="assets/img/brand/sigil.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/book.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cinzel:wght@400;700;900&display=swap');
-
-        :root {
-            --bg-color: #ffffff;
-            --text-color: #1a1a1a;
-            --accent-color: #111111;
-            --brand-red: #c94025;
-            --brand-red-dark: #8b2510;
-            --gold-accent: #d4af37;
-            --parchment-border: #2b2620;
-            --box-bg: #f8f6f0;
-        }
-
-        *, *::before, *::after { box-sizing: border-box; }
-
-        @page { size: A4 portrait; margin: 10mm; }
-
-        body {
-            color: var(--text-color);
-            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-            font-size: 8.5pt;
-            line-height: 1.32;
-            margin: 0; 
-            padding: 0;
-            background-color: #ffffff;
-        }
-
-        /* WEB READER TOOLBAR */
-        .web-nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 52px;
-            background: #111111;
-            border-bottom: 2px solid var(--brand-red);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 24px;
-            z-index: 1000;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-            font-family: 'Cinzel', serif;
-        }
-
-        .nav-brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 10pt;
-            letter-spacing: 1px;
-        }
-        .nav-brand a {
-            color: #fff;
-            text-decoration: none;
-            font-weight: bold;
-            transition: color 0.2s;
-        }
-        .nav-brand a:hover { color: var(--brand-red); }
-        .nav-brand .nav-sep { color: #555; }
-        .nav-brand .nav-sub { color: #aaa; font-size: 8.5pt; text-transform: uppercase; }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-        .nav-links a {
-            color: #ccc;
-            text-decoration: none;
-            font-size: 8pt;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            padding: 4px 8px;
-            border-radius: 2px;
-            transition: all 0.2s;
-        }
-        .nav-links a:hover {
-            color: #fff;
-            background: rgba(255,255,255,0.1);
-        }
-
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .nav-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 14px;
-            font-family: 'Cinzel', serif;
-            font-size: 8pt;
-            font-weight: bold;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            text-decoration: none;
-            border-radius: 3px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .nav-btn-primary {
-            background: var(--brand-red);
-            color: #fff;
-            border: 1px solid #e04a2d;
-        }
-        .nav-btn-primary:hover {
-            background: #e04a2d;
-            box-shadow: 0 2px 10px rgba(201, 64, 37, 0.4);
-        }
-        .nav-btn-secondary {
-            background: transparent;
-            color: #eee;
-            border: 1px solid #555;
-        }
-        .nav-btn-secondary:hover {
-            background: #222;
-            color: #fff;
-            border-color: #888;
-        }
-
-        /* SCREEN VIEW: DOCUMENT VIEWER WITH PAGE CARDS */
-        @media screen {
-            body {
-                background-color: #181818;
-                background-image: radial-gradient(#262626 1px, transparent 1px);
-                background-size: 24px 24px;
-                padding: 72px 15px 50px;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                gap: 32px;
-            }
-
-            .page-container {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                width: 100%;
-            }
-
-            .page-badge {
-                font-family: 'Cinzel', serif;
-                font-size: 8pt;
-                letter-spacing: 2px;
-                text-transform: uppercase;
-                color: #888;
-                background: #111;
-                padding: 4px 14px;
-                border: 1px solid #333;
-                border-radius: 20px;
-                margin-bottom: 8px;
-            }
-
-            .page {
-                width: 210mm;
-                max-width: 95vw;
-                min-height: 297mm;
-                background-color: #ffffff;
-                box-shadow: 0 12px 40px rgba(0,0,0,0.6);
-                padding: 10mm 12mm;
-                border-radius: 2px;
-                box-sizing: border-box;
-            }
-        }
-
-        /* PRINT VIEW: HARD PAGINATION FOR CHROMIUM COMPILATION */
-        @media print {
-            .web-nav, .page-badge { display: none !important; }
-            body { background-color: #ffffff; margin: 0; padding: 0; }
-            .page-container { margin: 0; padding: 0; }
-            .page {
-                height: 275mm;
-                width: 100%;
-                break-after: page;
-                page-break-after: always;
-                padding: 10mm 12mm;
-                box-sizing: border-box;
-                overflow: hidden;
-            }
-            .page:last-child {
-                break-after: avoid;
-                page-break-after: avoid;
-            }
-        }
-
-        /* TYPOGRAPHY & OSR FORMATTING */
-        h1, h2, h3, h4 {
-            font-family: 'Cinzel', Georgia, serif;
-            color: var(--accent-color);
-            margin: 0;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            line-height: 1.15;
-        }
-
-        h1 {
-            font-size: 16pt;
-            font-weight: 900;
-            text-align: center;
-            border-bottom: 2px solid var(--brand-red);
-            padding-bottom: 4px;
-            margin-bottom: 8px;
-        }
-
-        h2 {
-            font-size: 10.5pt;
-            border-bottom: 1px solid #222;
-            padding-bottom: 2px;
-            margin-top: 8px;
-            margin-bottom: 5px;
-        }
-
-        h3 {
-            font-size: 9pt;
-            margin-top: 6px;
-            margin-bottom: 3px;
-            color: var(--brand-red);
-        }
-
-        p { margin: 0 0 6px 0; text-align: justify; }
-
-        .dropcap {
-            float: left;
-            font-family: 'Cinzel', Georgia, serif;
-            font-size: 30pt;
-            line-height: 24pt;
-            padding-top: 2px;
-            padding-right: 6px;
-            padding-left: 1px;
-            color: var(--brand-red);
-            font-weight: 700;
-        }
-
+        body { font-size: 8.7pt; line-height: 1.38; }
+        h1 { font-size: 17pt; padding: 4px 0; margin-bottom: 7px; }
+        h2 { font-size: 10.8pt; margin-top: 7px; margin-bottom: 4px; }
+        h3 { font-size: 9pt; margin-top: 5px; margin-bottom: 3px; }
+        p { margin: 0 0 5px 0; }
+        .grid-2col { gap: 5mm; }
         .hero-banner {
             width: 100%;
-            height: 105px;
-            border: 1px solid var(--parchment-border);
+            height: auto;
+            aspect-ratio: 16 / 9;
             margin-bottom: 8px;
-            background-color: #000;
-            overflow: hidden;
         }
         .hero-banner img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center 35%;
-            filter: grayscale(85%) contrast(120%);
+            object-position: center;
         }
+        .table-custom { font-size: 7.9pt; margin: 4px 0 6px; }
+        .table-custom th, .table-custom td { padding: 2.5px 6px; text-align: center; }
+        .die-icon { vertical-align: middle; display: inline-block; }
 
-        .grid-2col {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .box {
-            background-color: var(--box-bg);
-            border: 1px solid #222;
-            border-left: 3px solid var(--brand-red);
-            padding: 6px 8px;
-            margin: 6px 0;
-            font-size: 8pt;
-        }
-
-        .box-title {
-            font-family: 'Cinzel', serif;
-            font-weight: 700;
-            font-size: 8.5pt;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 4px;
-            color: var(--brand-red-dark);
-            border-bottom: 1px solid #ccc;
-            padding-bottom: 2px;
-        }
-
-        .table-custom {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 8pt;
-            margin: 5px 0;
-        }
-        .table-custom th, .table-custom td {
-            border: 1px solid #333;
-            padding: 3px 6px;
-            text-align: center;
-        }
-        .table-custom th {
-            background-color: #1a1a1a;
-            color: #ffffff;
-            font-family: 'Cinzel', serif;
-            font-size: 7.5pt;
-            letter-spacing: 0.5px;
-        }
-        .table-custom tr:nth-child(even) {
-            background-color: #f2eee6;
-        }
-
-        .footer {
-            margin-top: 8px;
-            border-top: 1px solid #444;
-            padding-top: 3px;
-            font-family: 'Cinzel', Georgia, serif;
-            font-size: 6.5pt;
-            color: #666;
-            text-align: center;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        /* DICE SVG ICONS & SCALES */
-        .die-icon {
-            vertical-align: middle;
-            display: inline-block;
-        }
-
-        .dice-scale {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            background: #fff;
-            border: 1px solid #444;
-            padding: 4px 6px;
-            margin: 5px 0;
-        }
-        .scale-label {
-            font-family: 'Cinzel', serif;
-            font-size: 7pt;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--brand-red);
-        }
-        .scale-arrow {
-            font-size: 8.5pt;
-            color: #777;
-            font-weight: bold;
-        }
-
-        /* GEAR CARDS */
+        /* GEAR CARDS (PAGE 2) */
         .gear-archetype-card {
-            border: 1px solid #333;
-            background: #fff;
-            padding: 6px 8px;
+            border: 1px solid #3A352F;
+            background: #FFFFFF;
+            padding: 5.5px 8px;
             margin-bottom: 6px;
-            border-left: 3px solid #222;
+            border-left: 3px solid var(--ink);
         }
-        .gear-archetype-card.warrior { border-left-color: #8b0000; }
-        .gear-archetype-card.scout { border-left-color: #2e5927; }
-        .gear-archetype-card.arcanist { border-left-color: #4a235a; }
-        .gear-archetype-card.cleric { border-left-color: #b7950b; }
-        .gear-archetype-card.noble { border-left-color: #1b4f72; }
+        .gear-archetype-card.warrior { border-left-color: var(--pool-hp); }
+        .gear-archetype-card.scout { border-left-color: #3C6335; }
+        .gear-archetype-card.arcanist { border-left-color: var(--ochre-dark); }
+        .gear-archetype-card.cleric { border-left-color: var(--ochre); }
+        .gear-archetype-card.noble { border-left-color: var(--pool-mp); }
 
         .gear-header {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            border-bottom: 1px solid #ddd;
+            gap: 8px;
+            border-bottom: 1px solid var(--border-light);
             padding-bottom: 2px;
             margin-bottom: 4px;
         }
         .gear-class-name {
-            font-family: 'Cinzel', serif;
+            font-family: var(--font-display);
             font-weight: 700;
-            font-size: 9pt;
-            color: #111;
+            font-size: 9.8pt;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--ink);
+            white-space: nowrap;
+            flex-shrink: 0;
         }
         .gear-class-sub {
-            font-family: 'Cinzel', serif;
-            font-size: 6.5pt;
-            color: #666;
-            font-style: italic;
+            font-family: var(--font-mono);
+            font-size: 6.4pt;
+            color: var(--ink-muted);
+            text-align: right;
+            line-height: 1.2;
         }
-        .gear-item {
-            margin-bottom: 4px;
-            font-size: 7.8pt;
-            line-height: 1.25;
-        }
+        .gear-item { margin-bottom: 3.5px; font-size: 7.8pt; line-height: 1.26; }
         .gear-item-name {
-            font-family: 'Cinzel', serif;
+            font-family: var(--font-display);
             font-weight: 700;
-            color: var(--brand-red-dark);
+            font-size: 8.4pt;
+            letter-spacing: 0.02em;
+            color: var(--accent-dark);
         }
 
-        /* ========================================================
-           PAGE 3: OFFICIAL BLANK CHARACTER SHEET STYLING
-           ======================================================== */
+        /* PAGE 3: OFFICIAL BLANK CHARACTER SHEET */
         .sheet-container {
-            border: 2px solid #111;
+            border: 2px solid var(--ink);
             padding: 8px 10px;
-            background-color: #fdfcf9;
+            background-color: #FDFCF9;
             height: calc(100% - 18px);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             position: relative;
         }
-
         .sheet-corner-decor {
             position: absolute;
-            width: 14px;
-            height: 14px;
-            border: 2px solid #111;
+            width: 12px;
+            height: 12px;
+            border: 2px solid var(--accent);
         }
         .tl { top: 3px; left: 3px; border-right: none; border-bottom: none; }
         .tr { top: 3px; right: 3px; border-left: none; border-bottom: none; }
         .bl { bottom: 3px; left: 3px; border-right: none; border-top: none; }
         .br { bottom: 3px; right: 3px; border-left: none; border-top: none; }
 
-        .sheet-header-grid {
-            display: grid;
-            grid-template-columns: 2fr 1.2fr 1fr;
+        .sheet-title-banner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
             gap: 8px;
-            margin-bottom: 6px;
-            border-bottom: 1.5px solid #111;
-            padding-bottom: 6px;
+            margin-bottom: 4px;
+            border-bottom: 1.5px solid var(--ink);
+            padding-bottom: 3px;
+        }
+        .sheet-title-banner svg { width: 18px; height: 18px; color: var(--ink); }
+        .sheet-title-banner span {
+            font-family: var(--font-display);
+            font-size: 14pt;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
         }
 
-        .form-group {
-            display: flex;
-            flex-direction: column;
+        .sheet-header-grid {
+            display: grid;
+            grid-template-columns: 2fr 1.2fr 0.8fr;
+            gap: 8px;
+            margin-bottom: 5px;
+            padding-bottom: 4px;
         }
+        .form-group { display: flex; flex-direction: column; }
         .form-label {
-            font-family: 'Cinzel', serif;
-            font-size: 6.5pt;
+            font-family: var(--font-display);
+            font-size: 7.2pt;
             font-weight: 700;
-            color: #444;
+            color: var(--ink-muted);
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.05em;
         }
-        .form-line {
-            border-bottom: 1px solid #111;
-            min-height: 16px;
-            width: 100%;
-        }
+        .form-line { border-bottom: 1px solid var(--ink); min-height: 15px; width: 100%; }
 
         .focus-toggle-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: #eee8de;
-            border: 1px solid #222;
+            background: var(--bg-bone);
+            border: 1px solid var(--ink);
             padding: 3px 8px;
-            margin-bottom: 6px;
-            font-family: 'Cinzel', serif;
-            font-size: 7pt;
+            margin-bottom: 5px;
+            font-family: var(--font-display);
+            font-size: 7.8pt;
+            letter-spacing: 0.04em;
         }
-        .focus-opt {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            font-weight: bold;
-        }
+        .focus-opt { display: flex; align-items: center; gap: 4px; font-weight: 700; }
         .checkbox-square {
             width: 10px;
             height: 10px;
-            border: 1px solid #111;
-            background: #fff;
+            border: 1px solid var(--ink);
+            background: #FFFFFF;
             display: inline-block;
         }
 
-        /* POOLS ROW */
         .pools-row {
             display: grid;
             grid-template-columns: 1fr 1fr 1.1fr;
             gap: 8px;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
         }
-        .pool-card {
-            border: 1.5px solid #111;
-            background: #fff;
-            padding: 5px;
-            text-align: center;
-        }
-        .pool-card.physical { border-top: 3px solid #8b0000; }
-        .pool-card.mental { border-top: 3px solid #1b4f72; }
+        .pool-card { border: 1.5px solid var(--ink); background: #FFFFFF; padding: 5px; text-align: center; }
+        .pool-card.physical { border-top: 3px solid var(--pool-hp); background: var(--pool-hp-bg); }
+        .pool-card.mental { border-top: 3px solid var(--pool-mp); background: var(--pool-mp-bg); }
         .pool-title {
-            font-family: 'Cinzel', serif;
-            font-size: 8pt;
-            font-weight: 900;
+            font-family: var(--font-display);
+            font-size: 8.8pt;
+            font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.06em;
         }
-        .pool-values-sub {
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            margin: 4px 0;
-            font-size: 7pt;
-        }
+        .pool-values-sub { display: flex; justify-content: space-around; align-items: center; margin: 3px 0; font-size: 7pt; }
         .pool-box {
-            border: 1px solid #111;
+            border: 1.5px solid var(--ink);
             width: 32px;
             height: 22px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-family: 'Cinzel', serif;
-            font-weight: bold;
+            font-family: var(--font-mono);
+            font-weight: 700;
             font-size: 9pt;
-            background: #fafafa;
+            background: #FFFFFF;
         }
-        .track-line {
-            border-bottom: 1px dashed #777;
-            height: 14px;
-            margin-top: 3px;
-        }
+        .track-line { border-bottom: 1px dashed var(--ink-muted); height: 14px; margin-top: 3px; }
 
-        /* REFERENCE MINI TABLE */
-        .ref-table-box {
-            border: 1px solid #333;
-            background: #fff;
-            padding: 3px 5px;
-            font-size: 6.8pt;
-        }
-        .ref-table-box h4 {
-            font-size: 6.5pt;
-            margin-bottom: 2px;
-            text-align: center;
-        }
-        .ref-table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: center;
-        }
-        .ref-table th, .ref-table td {
-            border: 1px solid #999;
-            padding: 1px 2px;
-        }
-        .ref-table th { background: #eee; font-family: 'Cinzel', serif; font-size: 6pt; }
+        .ref-table-box { border: 1px solid #3A352F; background: #FFFFFF; padding: 3px 5px; font-size: 6.8pt; }
+        .ref-table-box h4 { font-size: 7.2pt; margin-bottom: 2px; text-align: center; }
+        .ref-table { width: 100%; border-collapse: collapse; text-align: center; font-family: var(--font-mono); font-size: 6.6pt; }
+        .ref-table th, .ref-table td { border: 1px solid #9A9284; padding: 1.5px 2px; }
+        .ref-table th { background: var(--bg-bone); font-family: var(--font-display); font-size: 6.8pt; }
 
-        /* ATTRIBUTES SECTION */
-        .attributes-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 6px;
-        }
-        .attr-domain-box {
-            border: 1px solid #222;
-            background: #fff;
-            padding: 5px;
-        }
+        .attributes-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; margin-bottom: 5px; width: 100%; }
+        .attr-domain-box { border: 1px solid var(--ink); background: #FFFFFF; padding: 4px 5px; min-width: 0; overflow: hidden; }
         .attr-domain-title {
-            font-family: 'Cinzel', serif;
-            font-size: 8pt;
+            font-family: var(--font-display);
+            font-size: 8.6pt;
             font-weight: 700;
             text-transform: uppercase;
-            border-bottom: 1.5px solid #222;
+            border-bottom: 1.5px solid var(--ink);
             padding-bottom: 2px;
             margin-bottom: 4px;
-            text-align: center;
-            letter-spacing: 1px;
+            letter-spacing: 0.05em;
         }
         .attr-row {
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: flex-start;
             padding: 2.5px 0;
-            border-bottom: 1px dotted #ccc;
+            border-bottom: 1px dotted #C8C0B2;
+            min-width: 0;
         }
         .attr-row:last-child { border-bottom: none; }
-        .attr-name-col {
-            font-family: 'Cinzel', serif;
-            font-weight: 700;
-            font-size: 7.2pt;
-            width: 104px;
-        }
+        .attr-name-col { font-family: var(--font-display); font-weight: 700; font-size: 7.4pt; width: 78px; flex-shrink: 0; white-space: nowrap; letter-spacing: 0.01em; }
         .attr-assigned-die {
-            border: 1.5px solid #111;
-            width: 28px;
-            height: 18px;
+            border: 1.2px solid var(--ink);
+            width: 22px;
+            height: 16px;
             text-align: center;
-            font-family: 'Cinzel', serif;
-            font-size: 7.5pt;
-            font-weight: bold;
-            background: #fdfdfd;
+            font-family: var(--font-mono);
+            font-size: 7pt;
+            font-weight: 700;
+            background: #FFFFFF;
             margin-right: 4px;
             flex-shrink: 0;
         }
-        .attr-pips {
-            display: flex;
-            align-items: center;
-            gap: 2.5px;
-        }
+        .attr-pips { display: flex; align-items: center; justify-content: space-between; gap: 2px; flex: 1; min-width: 0; }
         .die-pip {
-            border: 1px solid #888;
-            padding: 1px 2.5px;
-            background: #fff;
+            border: 0.9px solid #8A8276;
+            padding: 1px 2px;
+            background: #FFFFFF;
             border-radius: 2px;
             display: inline-flex;
             align-items: center;
-            gap: 2px;
+            gap: 1.5px;
             line-height: 1;
+            flex-shrink: 0;
         }
-        .die-pip .die-icon {
-            display: inline-block;
-            vertical-align: middle;
-        }
+        .attr-domain-box .checkbox-square { width: 8px; height: 8px; flex-shrink: 0; }
+        .die-pip .die-icon { display: inline-block; vertical-align: middle; width: 11.5px; height: 11.5px; }
 
-        /* ========================================================
-           LOWER SHEET LAYOUT: EQUIPMENT, FEATURES & PORTRAIT
-           ======================================================== */
         .sheet-bottom-grid {
             display: grid;
             grid-template-columns: 1.12fr 0.88fr;
@@ -618,219 +251,102 @@
             flex-grow: 1;
             margin-bottom: 5px;
         }
+        .left-bottom-col { display: flex; flex-direction: column; gap: 6px; justify-content: space-between; }
 
-        .left-bottom-col {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            justify-content: space-between;
-        }
-
-        .equipment-box {
-            border: 1px solid #222;
-            background: #fff;
-            padding: 5px 7px;
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-        }
-        .equipment-title {
-            font-family: 'Cinzel', serif;
-            font-size: 7.2pt;
+        .equipment-box, .features-box { border: 1px solid var(--ink); background: #FFFFFF; padding: 5px 7px; display: flex; flex-direction: column; }
+        .equipment-box { gap: 3px; }
+        .features-box { flex-grow: 1; }
+        .equipment-title, .features-title, .portrait-header {
+            font-family: var(--font-display);
+            font-size: 8.2pt;
             font-weight: 700;
-            border-bottom: 1.5px solid #222;
+            border-bottom: 1.5px solid var(--ink);
             padding-bottom: 2px;
             display: flex;
             justify-content: space-between;
             align-items: baseline;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.04em;
         }
+        .features-title, .portrait-header { margin-bottom: 4px; }
         .equip-special-item {
             display: flex;
             align-items: baseline;
             gap: 5px;
-            background: #fff8f5;
-            border: 1px solid #e5c9bf;
+            background: var(--pool-hp-bg);
+            border: 1px solid #E5C9BF;
             padding: 2px 5px;
-            border-left: 3px solid var(--brand-red);
+            border-left: 3px solid var(--accent);
             margin-top: 1px;
         }
         .equip-label {
-            font-family: 'Cinzel', serif;
-            font-size: 6.2pt;
+            font-family: var(--font-display);
+            font-size: 7pt;
             font-weight: 700;
-            color: var(--brand-red-dark);
+            color: var(--accent-dark);
             white-space: nowrap;
-        }
-        .equip-line-special {
-            border-bottom: 1px solid #333;
-            flex-grow: 1;
-            height: 11px;
-        }
-        .equip-lines-group {
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-            margin-top: 2px;
-        }
-        .equip-ruled-line {
-            border-bottom: 1px dotted #888;
-            height: 14px;
-            width: 100%;
-        }
-
-        .features-box {
-            border: 1px solid #222;
-            background: #fff;
-            padding: 5px 7px;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-        .features-title {
-            font-family: 'Cinzel', serif;
-            font-size: 7.2pt;
-            font-weight: 700;
-            border-bottom: 1.5px solid #222;
-            padding-bottom: 2px;
-            margin-bottom: 3px;
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
         }
-        .notes-lines {
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-            flex-grow: 1;
-        }
-        .note-ruled-line {
-            border-bottom: 1px dotted #888;
-            height: 14px;
-            width: 100%;
-        }
+        .equip-line-special { border-bottom: 1px solid var(--ink); flex-grow: 1; height: 11px; }
+        .equip-lines-group, .notes-lines { display: flex; flex-direction: column; gap: 3px; margin-top: 2px; flex-grow: 1; }
+        .equip-ruled-line, .note-ruled-line { border-bottom: 1px dotted #8A8276; height: 14px; width: 100%; }
 
-        /* CHARACTER PORTRAIT CANVAS */
-        .portrait-box {
-            border: 1.5px solid #111;
-            background: #fff;
-            padding: 6px;
-            display: flex;
-            flex-direction: column;
-        }
-        .portrait-header {
-            font-family: 'Cinzel', serif;
-            font-size: 7.5pt;
-            font-weight: 700;
-            border-bottom: 1.5px solid #222;
-            padding-bottom: 2px;
-            margin-bottom: 5px;
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
+        .portrait-box { border: 1.5px solid var(--ink); background: #FFFFFF; padding: 6px; display: flex; flex-direction: column; }
         .portrait-canvas {
             flex-grow: 1;
-            border: 1px dashed #aaa;
-            background-color: #faf9f6;
-            background-image: radial-gradient(#dcd8cf 1px, transparent 1px);
+            border: 1px dashed #A89F91;
+            background-color: #FAF8F4;
+            background-image: radial-gradient(#DCD4C6 1px, transparent 1px);
             background-size: 14px 14px;
             display: flex;
             align-items: center;
             justify-content: center;
             position: relative;
             padding: 6px;
-            min-height: 240px;
+            min-height: 235px;
         }
-        .portrait-inner-frame {
-            width: 100%;
-            height: 100%;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .portrait-watermark {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-            opacity: 0.4;
-            pointer-events: none;
-            text-align: center;
-            user-select: none;
-        }
-        .portrait-prompt-title {
-            font-family: 'Cinzel', serif;
-            font-size: 7.5pt;
-            font-weight: bold;
-            letter-spacing: 2px;
-            color: #333;
-            text-transform: uppercase;
-        }
-        .portrait-prompt-sub {
-            font-family: 'Playfair Display', serif;
-            font-size: 6.2pt;
-            font-style: italic;
-            color: #555;
-            letter-spacing: 0.3px;
-        }
-        .portrait-corner {
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            border: 1.5px solid #444;
-        }
+        .portrait-inner-frame { width: 100%; height: 100%; position: relative; display: flex; align-items: center; justify-content: center; }
+        .portrait-watermark { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; opacity: 0.42; pointer-events: none; text-align: center; user-select: none; }
+        .portrait-prompt-title { font-family: var(--font-display); font-size: 8.5pt; font-weight: 700; letter-spacing: 0.14em; color: var(--ink); text-transform: uppercase; }
+        .portrait-prompt-sub { font-family: var(--font-print); font-size: 6.5pt; font-style: italic; color: var(--ink-muted); }
+        .portrait-corner { position: absolute; width: 10px; height: 10px; border: 1.5px solid var(--ink-muted); }
         .c-tl { top: -2px; left: -2px; border-right: none; border-bottom: none; }
         .c-tr { top: -2px; right: -2px; border-left: none; border-bottom: none; }
         .c-bl { bottom: -2px; left: -2px; border-right: none; border-top: none; }
         .c-br { bottom: -2px; right: -2px; border-left: none; border-top: none; }
 
-        .vows-scars-bar {
-            border: 1px dashed #777;
-            padding: 3px 6px;
-            margin-top: 4px;
-            font-size: 6.2pt;
-            background: #fbfbfb;
-        }
-        .vows-lines {
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-            margin-top: 2px;
-        }
-        .vows-line {
-            border-bottom: 1px dotted #888;
-            height: 11px;
-            width: 100%;
-        }
+        .vows-scars-bar { border: 1px dashed #777; padding: 3px 6px; margin-top: 4px; font-size: 6.4pt; background: #FAF8F4; }
+        .vows-lines { display: flex; flex-direction: column; gap: 3px; margin-top: 2px; }
+        .vows-line { border-bottom: 1px dotted #8A8276; height: 11px; width: 100%; }
     </style>
 </head>
 <body>
 
-    <!-- TOP NAVIGATION BAR -->
     <nav class="web-nav">
         <div class="nav-brand">
-            <a href="index.html">&larr; Main Showcase</a>
-            <span class="nav-sep">|</span>
-            <span class="nav-sub">Blast or Bust &bull; Module 1</span>
+            <a href="index.html">
+                <svg class="brand-sigil" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="currentColor" stroke-width="3.2" stroke-linejoin="miter"/>
+                    <polygon points="32,12 48,22 44,44 32,52 20,44 16,22" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/>
+                    <polygon points="21,27 29,29 27,33 21,31" fill="currentColor"/>
+                    <polygon points="43,27 35,29 37,33 43,31" fill="currentColor"/>
+                    <path d="M36 10 L31 24 L35 28 L29 42 L32 54" stroke="#C43E22" stroke-width="2.8" stroke-linecap="square" stroke-linejoin="miter"/>
+                </svg>
+                Blast or Bust
+            </a>
+            <span class="nav-sep">/</span>
+            <span class="nav-sub">Module 1 &bull; Characters</span>
         </div>
         <div class="nav-links">
-            <a href="index.html">Hub</a>
-            <a href="core_rules.html">Core (Mod 0)</a>
-            <a href="module_1.html" style="color: #fff; border-bottom: 2px solid var(--brand-red);">Mod 1 (Chars)</a>
-            <a href="module_2.html">Mod 2 (Obstacles)</a>
+            <a href="index.html">Home</a>
+            <a href="core_rules.html">Core Rules</a>
+            <a href="module_1.html" class="active">Module 1</a>
+            <a href="module_2.html">Module 2</a>
             <a href="campaign_ash_casket.html">Campaign</a>
         </div>
         <div class="nav-actions">
+            <button onclick="window.print()" class="nav-btn nav-btn-secondary">Print</button>
             <a href="pdf/Blast_or_Bust_Module_1_EN.pdf" download class="nav-btn nav-btn-primary">Download PDF</a>
-            <button onclick="window.print()" class="nav-btn nav-btn-secondary">Print Manual</button>
         </div>
     </nav>
 
@@ -838,10 +354,10 @@
     <div class="page-container" id="page-1">
         <div class="page-badge">Page 1 of 3 &bull; Character Creation & Advancement Rules</div>
         <div class="page">
-            <h1>Blast or Bust<br><span style="font-size: 10pt; letter-spacing: 3px; font-weight: 400;">Module 1: Character Creation and Advancement</span></h1>
+            <h1>Blast or Bust<span class="subtitle-span">Module 1: Character Creation &amp; Advancement</span></h1>
             
             <div class="hero-banner">
-                <img src="assets/img/core/website_hero.jpg" alt="Saurian Riders and Wasteland Nomads">
+                <img src="assets/img/core/mod1_banner.jpg" alt="Wasteland mercenaries and sealed reliquary in Kiln-Hearth vault">
             </div>
 
             <div class="grid-2col">
@@ -867,14 +383,6 @@
                             <li><strong>Resource Calculation:</strong> Determine your Physical HP and Mental MP pools as shown on the right.</li>
                         </ol>
                     </div>
-
-                    <h2>Character Advancement</h2>
-                    <p>At the conclusion of each completed quest or narrative Book, surviving heroes advance in power:</p>
-                    <ul style="padding-left: 15px; margin: 3px 0 6px 0;">
-                        <li><strong>Attribute Upgrade:</strong> Choose one Attribute and step up its die size by one tier (e.g., <strong>d10 &rarr; d8</strong>).</li>
-                        <li><strong>Recalculate Pools:</strong> Recalculate your maximum HP or MP using the upgraded Attribute point value.</li>
-                        <li><strong>Mastery Ceiling:</strong> No Attribute rating may step past <strong>d6</strong>. Beyond this threshold lies the absolute limit of human capability... besides, rolling d4s lacks physical satisfaction.</li>
-                    </ul>
                 </div>
 
                 <div>
@@ -900,36 +408,23 @@
 
                     <div class="box" style="margin-top: 4px;">
                         <div class="box-title">Calculation Example</div>
-                        <p style="margin: 0; font-size: 7.8pt;">A <strong>Warrior</strong> (Physical Focus) with Physical attributes <strong>STR d10</strong>, <strong>COS d8</strong>, and <strong>AGI d20</strong> has <strong>22 HP</strong> (9 + 11 + 2). With Mental attributes <strong>PRE d12</strong>, <strong>WIT d20</strong>, and <strong>KNO d20</strong>, they possess <strong>10 MP</strong> (6 + 2 + 2).</p>
+                        <p style="margin: 0; font-size: 7.9pt;">A <strong>Warrior</strong> (Physical Focus) with Physical attributes <strong>STR d10</strong>, <strong>CON d8</strong>, and <strong>AGI d20</strong> has <strong>22 HP</strong> (9 + 11 + 2). With Mental attributes <strong>PRE d12</strong>, <strong>WIT d20</strong>, and <strong>KNO d20</strong>, they possess <strong>10 MP</strong> (6 + 2 + 2).</p>
                     </div>
 
                     <h2>Archetype Variations & Traits</h2>
                     <p>Each Archetype possesses a radical creation feature that bends the starting rule parameters:</p>
 
-                    <div style="font-size: 7.8pt;">
+                    <div style="font-size: 7.9pt;">
                         <p><strong>&bull; Warrior</strong> <em>(Gladiator, Martialist, Primordial)</em>: Sets <strong>two</strong> Attributes to <strong>d8</strong>, with the remainder at <strong>d20</strong>.</p>
                         <p><strong>&bull; Scout</strong> <em>(Tomb Raider, Assassin, Survivor, Spy, Saboteur)</em>: Assigns <strong>d8, d10, and d12</strong> completely freely across any Attributes regardless of primary Focus.</p>
                         <p><strong>&bull; Arcanist</strong> <em>(Heretic, Saurian Binder, Mechanist, Archaeologist)</em>: The <strong>only class capable of activating Arcane Artifacts</strong>; starts with <strong>two</strong> artifacts from their list.</p>
                         <p><strong>&bull; Cleric</strong> <em>(Zealot, Prophet, Healer, Bard, Performer)</em>: Starts with <strong>four Attributes at d10</strong> and the remaining two at <strong>d20</strong>.</p>
                         <p><strong>&bull; Noble</strong> <em>(Knight, Prelate, Merchant)</em>: Starts with <strong>three items</strong>—one class item and two items chosen from different Archetype lists (excluding Arcane Artifacts).</p>
                     </div>
-
-                    <div class="dice-scale" style="margin-top: 6px;">
-                        <span class="scale-label">Mastery Track</span>
-                        <svg class="die-icon" viewBox="0 0 32 32" width="16" height="16"><path d="M16 3 L28 10 L16 17 L4 10 Z" fill="#fff" stroke="#111" stroke-width="2"/><text x="16" y="24" font-family="'Cinzel', serif" font-size="7" font-weight="bold" text-anchor="middle">d6</text></svg>
-                        <span class="scale-arrow">&larr;</span>
-                        <svg class="die-icon" viewBox="0 0 32 32" width="16" height="16"><polygon points="16,2 29,16 16,30 3,16" fill="#fff" stroke="#111" stroke-width="2"/><text x="16" y="20" font-family="'Cinzel', serif" font-size="7" font-weight="bold" text-anchor="middle">d8</text></svg>
-                        <span class="scale-arrow">&larr;</span>
-                        <svg class="die-icon" viewBox="0 0 32 32" width="16" height="16"><polygon points="16,2 29,11 25,29 7,29 3,11" fill="#fff" stroke="#111" stroke-width="2"/><text x="16" y="19.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle">10</text></svg>
-                        <span class="scale-arrow">&larr;</span>
-                        <svg class="die-icon" viewBox="0 0 32 32" width="16" height="16"><polygon points="16,2 29,11 24,28 8,28 3,11" fill="#fff" stroke="#111" stroke-width="2"/><text x="16" y="18" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle">12</text></svg>
-                        <span class="scale-arrow">&larr;</span>
-                        <svg class="die-icon" viewBox="0 0 32 32" width="16" height="16"><polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="#fff" stroke="#111" stroke-width="2"/><text x="16" y="17.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle">20</text></svg>
-                    </div>
                 </div>
             </div>
 
-            <div class="footer">Blast or Bust TTRPG &bull; Module 1: Character Creation &bull; Game Design: Federico Latini &bull; Layout: Antigravity</div>
+            <div class="footer">Blast or Bust TTRPG &bull; Module 1: Character Creation &bull; Game Design: Federico Latini &bull; Ten Earth Shattering Blows</div>
         </div>
     </div>
 
@@ -937,7 +432,7 @@
     <div class="page-container" id="page-2">
         <div class="page-badge">Page 2 of 3 &bull; Archetype Arsenal & Scavenged Relics</div>
         <div class="page">
-            <h1 style="border:none; margin-bottom: 2px;">Archetype Arsenal</h1>
+            <h1 style="border-top:none; margin-bottom: 2px;">Archetype Arsenal</h1>
             <p style="text-align: center; font-size: 8pt; font-style: italic; margin-bottom: 6px; color: #444;">Select your starting gear from your designated class list. In the White Ash Wastes, iron is scarce and relics are soaked in Old World blood.</p>
             
             <div class="grid-2col">
@@ -982,7 +477,7 @@
                             <span class="gear-class-name">Arcanist Relics (Arcane)</span>
                             <span class="gear-class-sub">Heretic &bull; Saurian Binder &bull; Mechanist</span>
                         </div>
-                        <p style="font-size: 7.2pt; color: #4a235a; font-style: italic; margin-bottom: 4px;"><strong>Arcane Restriction:</strong> Only Arcanists possess the psychic attunement to activate Arcane Artifacts.</p>
+                        <p style="font-size: 7.2pt; color: var(--ochre-dark); font-style: italic; margin-bottom: 4px;"><strong>Arcane Restriction:</strong> Only Arcanists possess the psychic attunement to activate Arcane Artifacts.</p>
                         <div class="gear-item">
                             <span class="gear-item-name">&bull; Saurohide Gauntlets (Arcane):</span> Insulated leather tanned in gland fluid. Allows handling <strong>white-hot, electrified, or corrosive objects</strong> without taking damage or losing grip.
                         </div>
@@ -1043,7 +538,34 @@
                 </div>
             </div>
 
-            <div class="footer">Blast or Bust TTRPG &bull; Module 1: Character Creation &bull; Game Design: Federico Latini &bull; Layout: Antigravity</div>
+            <!-- CHARACTER ADVANCEMENT & MASTERY TRACK (MOVED FROM PAGE 1 FOR BALANCE) -->
+            <div class="box" style="margin-top: 8px; background: #FAF8F4; border-left: 3px solid var(--accent);">
+                <div class="box-title">
+                    <span>Character Advancement &amp; Mastery Progression</span>
+                    <span style="color: var(--accent-dark); font-size: 7.2pt;">Quest &amp; Book Milestones</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; align-items: center;">
+                    <ul style="padding-left: 15px; margin: 2px 0; font-size: 8.1pt; line-height: 1.36;">
+                        <li><strong>Attribute Upgrade:</strong> At the end of each completed quest or narrative Book, choose one Attribute and step up its die size by one tier (e.g., <strong>d10 &rarr; d8</strong>).</li>
+                        <li><strong>Recalculate Pools:</strong> Recalculate your maximum HP or MP using the upgraded Attribute point value.</li>
+                        <li><strong>Mastery Ceiling:</strong> No Attribute rating may step past <strong>d6</strong>—beyond lies the absolute limit of human capability, and rolling d4s lacks physical satisfaction.</li>
+                    </ul>
+                    <div class="dice-scale" style="margin: 0; justify-content: center;">
+                        <span class="scale-label">Mastery Track</span>
+                        <svg class="die-icon" viewBox="0 0 32 32" width="18" height="18"><path d="M16 3 L28 10 L16 17 L4 10 Z" fill="#fff" stroke="#111" stroke-width="2"/><text x="16" y="24" font-family="'JetBrains Mono', monospace" font-size="7" font-weight="bold" text-anchor="middle">d6</text></svg>
+                        <span class="scale-arrow">&larr;</span>
+                        <svg class="die-icon" viewBox="0 0 32 32" width="18" height="18"><polygon points="16,2 29,16 16,30 3,16" fill="#fff" stroke="#111" stroke-width="2"/><text x="16" y="20" font-family="'JetBrains Mono', monospace" font-size="7" font-weight="bold" text-anchor="middle">d8</text></svg>
+                        <span class="scale-arrow">&larr;</span>
+                        <svg class="die-icon" viewBox="0 0 32 32" width="18" height="18"><polygon points="16,2 29,11 25,29 7,29 3,11" fill="#fff" stroke="#111" stroke-width="2"/><text x="16" y="19.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle">10</text></svg>
+                        <span class="scale-arrow">&larr;</span>
+                        <svg class="die-icon" viewBox="0 0 32 32" width="18" height="18"><polygon points="16,2 29,11 24,28 8,28 3,11" fill="#fff" stroke="#111" stroke-width="2"/><text x="16" y="18" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle">12</text></svg>
+                        <span class="scale-arrow">&larr;</span>
+                        <svg class="die-icon" viewBox="0 0 32 32" width="18" height="18"><polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="#fff" stroke="#111" stroke-width="2"/><text x="16" y="17.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle">20</text></svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer">Blast or Bust TTRPG &bull; Module 1: Character Creation &bull; Game Design: Federico Latini &bull; Ten Earth Shattering Blows</div>
         </div>
     </div>
 
@@ -1059,8 +581,15 @@
 
                 <!-- SHEET HEADER: IDENTITY -->
                 <div>
-                    <div style="text-align: center; margin-bottom: 4px;">
-                        <span style="font-family: 'Cinzel', serif; font-size: 13pt; font-weight: 900; letter-spacing: 2px;">BLAST OR BUST &bull; CHARACTER SHEET</span>
+                    <div class="sheet-title-banner">
+                        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                            <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="currentColor" stroke-width="3.2" stroke-linejoin="miter"/>
+                            <polygon points="32,12 48,22 44,44 32,52 20,44 16,22" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/>
+                            <polygon points="21,27 29,29 27,33 21,31" fill="currentColor"/>
+                            <polygon points="43,27 35,29 37,33 43,31" fill="currentColor"/>
+                            <path d="M36 10 L31 24 L35 28 L29 42 L32 54" stroke="#C43E22" stroke-width="2.8" stroke-linecap="square" stroke-linejoin="miter"/>
+                        </svg>
+                        <span>Blast or Bust &bull; Character Sheet</span>
                     </div>
 
                     <div class="sheet-header-grid">
@@ -1074,7 +603,7 @@
                         </div>
                         <div class="form-group">
                             <span class="form-label">Level</span>
-                            <div class="form-line" style="text-align: center; font-weight: bold; font-family: 'Cinzel', serif;"></div>
+                            <div class="form-line" style="text-align: center; font-weight: bold; font-family: var(--font-display);"></div>
                         </div>
                     </div>
 
@@ -1106,41 +635,41 @@
                 <!-- RESOURCE POOLS & POINT VALUES -->
                 <div class="pools-row">
                     <div class="pool-card physical">
-                        <div class="pool-title" style="color: #8b0000;">Physical Health (HP)</div>
+                        <div class="pool-title" style="color: var(--pool-hp);">Physical Health (HP)</div>
                         <div class="pool-values-sub">
                             <div>
-                                <span style="font-size: 6.5pt; color: #666; font-family: 'Cinzel', serif;">MAX HP</span><br>
+                                <span style="font-size: 6.5pt; color: #666; font-family: var(--font-display); font-weight: 700;">MAX HP</span><br>
                                 <div class="pool-box"></div>
                             </div>
                             <div style="flex-grow: 1; padding: 0 6px;">
-                                <span style="font-size: 6pt; color: #555; font-family: 'Cinzel', serif;">STR + AGI + COS POINTS</span>
+                                <span style="font-size: 6pt; color: #555; font-family: var(--font-mono);">STR + AGI + CON POINTS</span>
                                 <div class="track-line"></div>
                             </div>
                         </div>
-                        <div style="font-size: 6pt; color: #444; font-family: 'Cinzel', serif; text-align: left; padding: 2px;">
+                        <div style="font-size: 6pt; color: #444; font-family: var(--font-display); text-align: left; padding: 2px;">
                             CURRENT HP: ___________________________________
                         </div>
                     </div>
 
                     <div class="pool-card mental">
-                        <div class="pool-title" style="color: #1b4f72;">Mental Composure (MP)</div>
+                        <div class="pool-title" style="color: var(--pool-mp);">Mental Composure (MP)</div>
                         <div class="pool-values-sub">
                             <div>
-                                <span style="font-size: 6.5pt; color: #666; font-family: 'Cinzel', serif;">MAX MP</span><br>
+                                <span style="font-size: 6.5pt; color: #666; font-family: var(--font-display); font-weight: 700;">MAX MP</span><br>
                                 <div class="pool-box"></div>
                             </div>
                             <div style="flex-grow: 1; padding: 0 6px;">
-                                <span style="font-size: 6pt; color: #555; font-family: 'Cinzel', serif;">WIT + KNO + PRE POINTS</span>
+                                <span style="font-size: 6pt; color: #555; font-family: var(--font-mono);">WIT + KNO + PRE POINTS</span>
                                 <div class="track-line"></div>
                             </div>
                         </div>
-                        <div style="font-size: 6pt; color: #444; font-family: 'Cinzel', serif; text-align: left; padding: 2px;">
+                        <div style="font-size: 6pt; color: #444; font-family: var(--font-display); text-align: left; padding: 2px;">
                             CURRENT MP: ___________________________________
                         </div>
                     </div>
 
                     <div class="ref-table-box">
-                        <h4 style="font-family: 'Cinzel', serif; color: #222;">Point Values & Pool Formula</h4>
+                        <h4 style="font-family: var(--font-display); color: #222;">Point Values & Pool Formula</h4>
                         <table class="ref-table">
                             <tr><th>Die</th><td>d20</td><td>d12</td><td>d10</td><td>d8</td><td>d6</td></tr>
                             <tr><th>Pts</th><td><strong>2</strong></td><td><strong>6</strong></td><td><strong>9</strong></td><td><strong>11</strong></td><td><strong>12</strong></td></tr>
@@ -1154,21 +683,21 @@
                 <!-- 6 ATTRIBUTES WITH PROGRESSION LADDER -->
                 <div class="attributes-grid">
                     <!-- PHYSICAL ATTRIBUTES -->
-                    <div class="attr-domain-box" style="border-top: 2px solid #8b0000;">
-                        <div class="attr-domain-title" style="color: #8b0000; display: flex; justify-content: space-between; align-items: baseline;">
+                    <div class="attr-domain-box" style="border-top: 2.5px solid var(--pool-hp);">
+                        <div class="attr-domain-title" style="color: var(--pool-hp); display: flex; justify-content: space-between; align-items: baseline;">
                             <span>Physical Attributes</span>
-                            <span style="font-size: 5.5pt; color: #666; font-family: 'Playfair Display', serif; font-style: italic; text-transform: none;">Mastery: d20 &rarr; d6</span>
+                            <span style="font-size: 6pt; color: var(--ink-muted); font-family: var(--font-mono); text-transform: none;">d20 &rarr; d6</span>
                         </div>
                         
                         <div class="attr-row">
                             <span class="attr-name-col">Strength (STR)</span>
                             <div class="attr-assigned-die"></div>
                             <div class="attr-pips">
-                                <span class="die-pip" title="d20 (Incompetence)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><polygon points="16,7 26,22 6,22" fill="#ffffff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="7" stroke="#111" stroke-width="1.2"/><line x1="29" y1="9" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="9" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><line x1="29" y1="23" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><text x="16" y="17.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text></svg></span>
-                                <span class="die-pip" title="d12 (Novice)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,11 24,28 8,28 3,11" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><polygon points="16,8 23,13 20,22 12,22 9,13" fill="#ffffff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="8" stroke="#111" stroke-width="1.2"/><line x1="29" y1="11" x2="23" y2="13" stroke="#111" stroke-width="1.2"/><line x1="24" y1="28" x2="20" y2="22" stroke="#111" stroke-width="1.2"/><line x1="8" y1="28" x2="12" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="11" x2="9" y2="13" stroke="#111" stroke-width="1.2"/><text x="16" y="18" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">12</text></svg></span>
-                                <span class="die-pip" title="d10 (Competent)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,11 25,29 7,29 3,11" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="3" y1="11" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="29" y1="11" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="7" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="25" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><circle cx="16" cy="17" r="5.5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="19.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">10</text></svg></span>
-                                <span class="die-pip" title="d8 (Trained Specialty)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,16 16,30 3,16" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><line x1="3" y1="16" x2="29" y2="16" stroke="#111" stroke-width="1.4"/><line x1="16" y1="2" x2="16" y2="30" stroke="#111" stroke-width="1.4"/><circle cx="16" cy="16" r="5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="18.5" font-family="'Cinzel', serif" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#000">8</text></svg></span>
-                                <span class="die-pip" title="d6 (Mastery Ceiling)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><path d="M16 3 L28 10 L16 17 L4 10 Z" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 10 L16 17 L16 29 L4 22 Z" fill="#eaeaea" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M28 10 L16 17 L16 29 L28 22 Z" fill="#ffffff" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="17" r="5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="19.5" font-family="'Cinzel', serif" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#000">6</text></svg></span>
+                                <span class="die-pip" title="d20 (Incompetence)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><polygon points="16,7 26,22 6,22" fill="#ffffff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="7" stroke="#111" stroke-width="1.2"/><line x1="29" y1="9" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="9" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><line x1="29" y1="23" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><text x="16" y="17.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text></svg></span>
+                                <span class="die-pip" title="d12 (Novice)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,11 24,28 8,28 3,11" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><polygon points="16,8 23,13 20,22 12,22 9,13" fill="#ffffff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="8" stroke="#111" stroke-width="1.2"/><line x1="29" y1="11" x2="23" y2="13" stroke="#111" stroke-width="1.2"/><line x1="24" y1="28" x2="20" y2="22" stroke="#111" stroke-width="1.2"/><line x1="8" y1="28" x2="12" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="11" x2="9" y2="13" stroke="#111" stroke-width="1.2"/><text x="16" y="18" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">12</text></svg></span>
+                                <span class="die-pip" title="d10 (Competent)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,11 25,29 7,29 3,11" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="3" y1="11" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="29" y1="11" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="7" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="25" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><circle cx="16" cy="17" r="5.5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="19.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">10</text></svg></span>
+                                <span class="die-pip" title="d8 (Trained Specialty)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,16 16,30 3,16" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><line x1="3" y1="16" x2="29" y2="16" stroke="#111" stroke-width="1.4"/><line x1="16" y1="2" x2="16" y2="30" stroke="#111" stroke-width="1.4"/><circle cx="16" cy="16" r="5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="18.5" font-family="'JetBrains Mono', monospace" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#000">8</text></svg></span>
+                                <span class="die-pip" title="d6 (Mastery Ceiling)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><path d="M16 3 L28 10 L16 17 L4 10 Z" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 10 L16 17 L16 29 L4 22 Z" fill="#eaeaea" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M28 10 L16 17 L16 29 L28 22 Z" fill="#ffffff" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="17" r="5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="19.5" font-family="'JetBrains Mono', monospace" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#000">6</text></svg></span>
                             </div>
                         </div>
 
@@ -1176,43 +705,43 @@
                             <span class="attr-name-col">Agility (AGI)</span>
                             <div class="attr-assigned-die"></div>
                             <div class="attr-pips">
-                                <span class="die-pip" title="d20 (Incompetence)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><polygon points="16,7 26,22 6,22" fill="#ffffff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="7" stroke="#111" stroke-width="1.2"/><line x1="29" y1="9" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="9" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><line x1="29" y1="23" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><text x="16" y="17.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text></svg></span>
-                                <span class="die-pip" title="d12 (Novice)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,11 24,28 8,28 3,11" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><polygon points="16,8 23,13 20,22 12,22 9,13" fill="#ffffff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="8" stroke="#111" stroke-width="1.2"/><line x1="29" y1="11" x2="23" y2="13" stroke="#111" stroke-width="1.2"/><line x1="24" y1="28" x2="20" y2="22" stroke="#111" stroke-width="1.2"/><line x1="8" y1="28" x2="12" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="11" x2="9" y2="13" stroke="#111" stroke-width="1.2"/><text x="16" y="18" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">12</text></svg></span>
-                                <span class="die-pip" title="d10 (Competent)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,11 25,29 7,29 3,11" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="3" y1="11" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="29" y1="11" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="7" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="25" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><circle cx="16" cy="17" r="5.5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="19.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">10</text></svg></span>
-                                <span class="die-pip" title="d8 (Trained Specialty)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,16 16,30 3,16" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><line x1="3" y1="16" x2="29" y2="16" stroke="#111" stroke-width="1.4"/><line x1="16" y1="2" x2="16" y2="30" stroke="#111" stroke-width="1.4"/><circle cx="16" cy="16" r="5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="18.5" font-family="'Cinzel', serif" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#000">8</text></svg></span>
-                                <span class="die-pip" title="d6 (Mastery Ceiling)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><path d="M16 3 L28 10 L16 17 L4 10 Z" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 10 L16 17 L16 29 L4 22 Z" fill="#eaeaea" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M28 10 L16 17 L16 29 L28 22 Z" fill="#ffffff" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="17" r="5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="19.5" font-family="'Cinzel', serif" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#000">6</text></svg></span>
+                                <span class="die-pip" title="d20 (Incompetence)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><polygon points="16,7 26,22 6,22" fill="#ffffff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="7" stroke="#111" stroke-width="1.2"/><line x1="29" y1="9" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="9" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><line x1="29" y1="23" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><text x="16" y="17.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text></svg></span>
+                                <span class="die-pip" title="d12 (Novice)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,11 24,28 8,28 3,11" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><polygon points="16,8 23,13 20,22 12,22 9,13" fill="#ffffff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="8" stroke="#111" stroke-width="1.2"/><line x1="29" y1="11" x2="23" y2="13" stroke="#111" stroke-width="1.2"/><line x1="24" y1="28" x2="20" y2="22" stroke="#111" stroke-width="1.2"/><line x1="8" y1="28" x2="12" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="11" x2="9" y2="13" stroke="#111" stroke-width="1.2"/><text x="16" y="18" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">12</text></svg></span>
+                                <span class="die-pip" title="d10 (Competent)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,11 25,29 7,29 3,11" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="3" y1="11" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="29" y1="11" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="7" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="25" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><circle cx="16" cy="17" r="5.5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="19.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">10</text></svg></span>
+                                <span class="die-pip" title="d8 (Trained Specialty)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,16 16,30 3,16" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><line x1="3" y1="16" x2="29" y2="16" stroke="#111" stroke-width="1.4"/><line x1="16" y1="2" x2="16" y2="30" stroke="#111" stroke-width="1.4"/><circle cx="16" cy="16" r="5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="18.5" font-family="'JetBrains Mono', monospace" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#000">8</text></svg></span>
+                                <span class="die-pip" title="d6 (Mastery Ceiling)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><path d="M16 3 L28 10 L16 17 L4 10 Z" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 10 L16 17 L16 29 L4 22 Z" fill="#eaeaea" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M28 10 L16 17 L16 29 L28 22 Z" fill="#ffffff" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="17" r="5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="19.5" font-family="'JetBrains Mono', monospace" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#000">6</text></svg></span>
                             </div>
                         </div>
 
                         <div class="attr-row">
-                            <span class="attr-name-col">Constitution (COS)</span>
+                            <span class="attr-name-col">Constitution (CON)</span>
                             <div class="attr-assigned-die"></div>
                             <div class="attr-pips">
-                                <span class="die-pip" title="d20 (Incompetence)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><polygon points="16,7 26,22 6,22" fill="#ffffff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="7" stroke="#111" stroke-width="1.2"/><line x1="29" y1="9" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="9" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><line x1="29" y1="23" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><text x="16" y="17.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text></svg></span>
-                                <span class="die-pip" title="d12 (Novice)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,11 24,28 8,28 3,11" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><polygon points="16,8 23,13 20,22 12,22 9,13" fill="#ffffff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="8" stroke="#111" stroke-width="1.2"/><line x1="29" y1="11" x2="23" y2="13" stroke="#111" stroke-width="1.2"/><line x1="24" y1="28" x2="20" y2="22" stroke="#111" stroke-width="1.2"/><line x1="8" y1="28" x2="12" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="11" x2="9" y2="13" stroke="#111" stroke-width="1.2"/><text x="16" y="18" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">12</text></svg></span>
-                                <span class="die-pip" title="d10 (Competent)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,11 25,29 7,29 3,11" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="3" y1="11" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="29" y1="11" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="7" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="25" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><circle cx="16" cy="17" r="5.5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="19.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">10</text></svg></span>
-                                <span class="die-pip" title="d8 (Trained Specialty)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,16 16,30 3,16" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><line x1="3" y1="16" x2="29" y2="16" stroke="#111" stroke-width="1.4"/><line x1="16" y1="2" x2="16" y2="30" stroke="#111" stroke-width="1.4"/><circle cx="16" cy="16" r="5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="18.5" font-family="'Cinzel', serif" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#000">8</text></svg></span>
-                                <span class="die-pip" title="d6 (Mastery Ceiling)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><path d="M16 3 L28 10 L16 17 L4 10 Z" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 10 L16 17 L16 29 L4 22 Z" fill="#eaeaea" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M28 10 L16 17 L16 29 L28 22 Z" fill="#ffffff" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="17" r="5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="19.5" font-family="'Cinzel', serif" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#000">6</text></svg></span>
+                                <span class="die-pip" title="d20 (Incompetence)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><polygon points="16,7 26,22 6,22" fill="#ffffff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="7" stroke="#111" stroke-width="1.2"/><line x1="29" y1="9" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="9" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><line x1="29" y1="23" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><text x="16" y="17.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text></svg></span>
+                                <span class="die-pip" title="d12 (Novice)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,11 24,28 8,28 3,11" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><polygon points="16,8 23,13 20,22 12,22 9,13" fill="#ffffff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="8" stroke="#111" stroke-width="1.2"/><line x1="29" y1="11" x2="23" y2="13" stroke="#111" stroke-width="1.2"/><line x1="24" y1="28" x2="20" y2="22" stroke="#111" stroke-width="1.2"/><line x1="8" y1="28" x2="12" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="11" x2="9" y2="13" stroke="#111" stroke-width="1.2"/><text x="16" y="18" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">12</text></svg></span>
+                                <span class="die-pip" title="d10 (Competent)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,11 25,29 7,29 3,11" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="3" y1="11" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="29" y1="11" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="7" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="25" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><circle cx="16" cy="17" r="5.5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="19.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">10</text></svg></span>
+                                <span class="die-pip" title="d8 (Trained Specialty)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,16 16,30 3,16" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><line x1="3" y1="16" x2="29" y2="16" stroke="#111" stroke-width="1.4"/><line x1="16" y1="2" x2="16" y2="30" stroke="#111" stroke-width="1.4"/><circle cx="16" cy="16" r="5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="18.5" font-family="'JetBrains Mono', monospace" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#000">8</text></svg></span>
+                                <span class="die-pip" title="d6 (Mastery Ceiling)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><path d="M16 3 L28 10 L16 17 L4 10 Z" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 10 L16 17 L16 29 L4 22 Z" fill="#eaeaea" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M28 10 L16 17 L16 29 L28 22 Z" fill="#ffffff" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="17" r="5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="19.5" font-family="'JetBrains Mono', monospace" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#000">6</text></svg></span>
                             </div>
                         </div>
                     </div>
 
                     <!-- MENTAL ATTRIBUTES -->
-                    <div class="attr-domain-box" style="border-top: 2px solid #1b4f72;">
-                        <div class="attr-domain-title" style="color: #1b4f72; display: flex; justify-content: space-between; align-items: baseline;">
+                    <div class="attr-domain-box" style="border-top: 2.5px solid var(--pool-mp);">
+                        <div class="attr-domain-title" style="color: var(--pool-mp); display: flex; justify-content: space-between; align-items: baseline;">
                             <span>Mental Attributes</span>
-                            <span style="font-size: 5.5pt; color: #666; font-family: 'Playfair Display', serif; font-style: italic; text-transform: none;">Mastery: d20 &rarr; d6</span>
+                            <span style="font-size: 6pt; color: var(--ink-muted); font-family: var(--font-mono); text-transform: none;">d20 &rarr; d6</span>
                         </div>
 
                         <div class="attr-row">
                             <span class="attr-name-col">Wits (WIT)</span>
                             <div class="attr-assigned-die"></div>
                             <div class="attr-pips">
-                                <span class="die-pip" title="d20 (Incompetence)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><polygon points="16,7 26,22 6,22" fill="#ffffff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="7" stroke="#111" stroke-width="1.2"/><line x1="29" y1="9" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="9" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><line x1="29" y1="23" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><text x="16" y="17.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text></svg></span>
-                                <span class="die-pip" title="d12 (Novice)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,11 24,28 8,28 3,11" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><polygon points="16,8 23,13 20,22 12,22 9,13" fill="#ffffff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="8" stroke="#111" stroke-width="1.2"/><line x1="29" y1="11" x2="23" y2="13" stroke="#111" stroke-width="1.2"/><line x1="24" y1="28" x2="20" y2="22" stroke="#111" stroke-width="1.2"/><line x1="8" y1="28" x2="12" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="11" x2="9" y2="13" stroke="#111" stroke-width="1.2"/><text x="16" y="18" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">12</text></svg></span>
-                                <span class="die-pip" title="d10 (Competent)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,11 25,29 7,29 3,11" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="3" y1="11" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="29" y1="11" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="7" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="25" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><circle cx="16" cy="17" r="5.5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="19.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">10</text></svg></span>
-                                <span class="die-pip" title="d8 (Trained Specialty)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,16 16,30 3,16" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><line x1="3" y1="16" x2="29" y2="16" stroke="#111" stroke-width="1.4"/><line x1="16" y1="2" x2="16" y2="30" stroke="#111" stroke-width="1.4"/><circle cx="16" cy="16" r="5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="18.5" font-family="'Cinzel', serif" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#000">8</text></svg></span>
-                                <span class="die-pip" title="d6 (Mastery Ceiling)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><path d="M16 3 L28 10 L16 17 L4 10 Z" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 10 L16 17 L16 29 L4 22 Z" fill="#eaeaea" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M28 10 L16 17 L16 29 L28 22 Z" fill="#ffffff" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="17" r="5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="19.5" font-family="'Cinzel', serif" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#000">6</text></svg></span>
+                                <span class="die-pip" title="d20 (Incompetence)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><polygon points="16,7 26,22 6,22" fill="#ffffff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="7" stroke="#111" stroke-width="1.2"/><line x1="29" y1="9" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="9" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><line x1="29" y1="23" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><text x="16" y="17.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text></svg></span>
+                                <span class="die-pip" title="d12 (Novice)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,11 24,28 8,28 3,11" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><polygon points="16,8 23,13 20,22 12,22 9,13" fill="#ffffff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="8" stroke="#111" stroke-width="1.2"/><line x1="29" y1="11" x2="23" y2="13" stroke="#111" stroke-width="1.2"/><line x1="24" y1="28" x2="20" y2="22" stroke="#111" stroke-width="1.2"/><line x1="8" y1="28" x2="12" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="11" x2="9" y2="13" stroke="#111" stroke-width="1.2"/><text x="16" y="18" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">12</text></svg></span>
+                                <span class="die-pip" title="d10 (Competent)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,11 25,29 7,29 3,11" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="3" y1="11" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="29" y1="11" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="7" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="25" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><circle cx="16" cy="17" r="5.5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="19.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">10</text></svg></span>
+                                <span class="die-pip" title="d8 (Trained Specialty)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,16 16,30 3,16" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><line x1="3" y1="16" x2="29" y2="16" stroke="#111" stroke-width="1.4"/><line x1="16" y1="2" x2="16" y2="30" stroke="#111" stroke-width="1.4"/><circle cx="16" cy="16" r="5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="18.5" font-family="'JetBrains Mono', monospace" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#000">8</text></svg></span>
+                                <span class="die-pip" title="d6 (Mastery Ceiling)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><path d="M16 3 L28 10 L16 17 L4 10 Z" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 10 L16 17 L16 29 L4 22 Z" fill="#eaeaea" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M28 10 L16 17 L16 29 L28 22 Z" fill="#ffffff" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="17" r="5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="19.5" font-family="'JetBrains Mono', monospace" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#000">6</text></svg></span>
                             </div>
                         </div>
 
@@ -1220,11 +749,11 @@
                             <span class="attr-name-col">Knowledge (KNO)</span>
                             <div class="attr-assigned-die"></div>
                             <div class="attr-pips">
-                                <span class="die-pip" title="d20 (Incompetence)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><polygon points="16,7 26,22 6,22" fill="#ffffff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="7" stroke="#111" stroke-width="1.2"/><line x1="29" y1="9" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="9" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><line x1="29" y1="23" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><text x="16" y="17.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text></svg></span>
-                                <span class="die-pip" title="d12 (Novice)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,11 24,28 8,28 3,11" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><polygon points="16,8 23,13 20,22 12,22 9,13" fill="#ffffff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="8" stroke="#111" stroke-width="1.2"/><line x1="29" y1="11" x2="23" y2="13" stroke="#111" stroke-width="1.2"/><line x1="24" y1="28" x2="20" y2="22" stroke="#111" stroke-width="1.2"/><line x1="8" y1="28" x2="12" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="11" x2="9" y2="13" stroke="#111" stroke-width="1.2"/><text x="16" y="18" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">12</text></svg></span>
-                                <span class="die-pip" title="d10 (Competent)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,11 25,29 7,29 3,11" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="3" y1="11" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="29" y1="11" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="7" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="25" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><circle cx="16" cy="17" r="5.5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="19.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">10</text></svg></span>
-                                <span class="die-pip" title="d8 (Trained Specialty)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,16 16,30 3,16" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><line x1="3" y1="16" x2="29" y2="16" stroke="#111" stroke-width="1.4"/><line x1="16" y1="2" x2="16" y2="30" stroke="#111" stroke-width="1.4"/><circle cx="16" cy="16" r="5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="18.5" font-family="'Cinzel', serif" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#000">8</text></svg></span>
-                                <span class="die-pip" title="d6 (Mastery Ceiling)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><path d="M16 3 L28 10 L16 17 L4 10 Z" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 10 L16 17 L16 29 L4 22 Z" fill="#eaeaea" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M28 10 L16 17 L16 29 L28 22 Z" fill="#ffffff" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="17" r="5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="19.5" font-family="'Cinzel', serif" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#000">6</text></svg></span>
+                                <span class="die-pip" title="d20 (Incompetence)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><polygon points="16,7 26,22 6,22" fill="#ffffff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="7" stroke="#111" stroke-width="1.2"/><line x1="29" y1="9" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="9" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><line x1="29" y1="23" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><text x="16" y="17.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text></svg></span>
+                                <span class="die-pip" title="d12 (Novice)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,11 24,28 8,28 3,11" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><polygon points="16,8 23,13 20,22 12,22 9,13" fill="#ffffff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="8" stroke="#111" stroke-width="1.2"/><line x1="29" y1="11" x2="23" y2="13" stroke="#111" stroke-width="1.2"/><line x1="24" y1="28" x2="20" y2="22" stroke="#111" stroke-width="1.2"/><line x1="8" y1="28" x2="12" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="11" x2="9" y2="13" stroke="#111" stroke-width="1.2"/><text x="16" y="18" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">12</text></svg></span>
+                                <span class="die-pip" title="d10 (Competent)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,11 25,29 7,29 3,11" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="3" y1="11" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="29" y1="11" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="7" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="25" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><circle cx="16" cy="17" r="5.5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="19.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">10</text></svg></span>
+                                <span class="die-pip" title="d8 (Trained Specialty)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,16 16,30 3,16" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><line x1="3" y1="16" x2="29" y2="16" stroke="#111" stroke-width="1.4"/><line x1="16" y1="2" x2="16" y2="30" stroke="#111" stroke-width="1.4"/><circle cx="16" cy="16" r="5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="18.5" font-family="'JetBrains Mono', monospace" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#000">8</text></svg></span>
+                                <span class="die-pip" title="d6 (Mastery Ceiling)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><path d="M16 3 L28 10 L16 17 L4 10 Z" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 10 L16 17 L16 29 L4 22 Z" fill="#eaeaea" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M28 10 L16 17 L16 29 L28 22 Z" fill="#ffffff" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="17" r="5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="19.5" font-family="'JetBrains Mono', monospace" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#000">6</text></svg></span>
                             </div>
                         </div>
 
@@ -1232,11 +761,11 @@
                             <span class="attr-name-col">Presence (PRE)</span>
                             <div class="attr-assigned-die"></div>
                             <div class="attr-pips">
-                                <span class="die-pip" title="d20 (Incompetence)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><polygon points="16,7 26,22 6,22" fill="#ffffff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="7" stroke="#111" stroke-width="1.2"/><line x1="29" y1="9" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="9" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><line x1="29" y1="23" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><text x="16" y="17.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text></svg></span>
-                                <span class="die-pip" title="d12 (Novice)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,11 24,28 8,28 3,11" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><polygon points="16,8 23,13 20,22 12,22 9,13" fill="#ffffff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="8" stroke="#111" stroke-width="1.2"/><line x1="29" y1="11" x2="23" y2="13" stroke="#111" stroke-width="1.2"/><line x1="24" y1="28" x2="20" y2="22" stroke="#111" stroke-width="1.2"/><line x1="8" y1="28" x2="12" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="11" x2="9" y2="13" stroke="#111" stroke-width="1.2"/><text x="16" y="18" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">12</text></svg></span>
-                                <span class="die-pip" title="d10 (Competent)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,11 25,29 7,29 3,11" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="3" y1="11" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="29" y1="11" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="7" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="25" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><circle cx="16" cy="17" r="5.5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="19.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">10</text></svg></span>
-                                <span class="die-pip" title="d8 (Trained Specialty)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,16 16,30 3,16" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><line x1="3" y1="16" x2="29" y2="16" stroke="#111" stroke-width="1.4"/><line x1="16" y1="2" x2="16" y2="30" stroke="#111" stroke-width="1.4"/><circle cx="16" cy="16" r="5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="18.5" font-family="'Cinzel', serif" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#000">8</text></svg></span>
-                                <span class="die-pip" title="d6 (Mastery Ceiling)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><path d="M16 3 L28 10 L16 17 L4 10 Z" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 10 L16 17 L16 29 L4 22 Z" fill="#eaeaea" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M28 10 L16 17 L16 29 L28 22 Z" fill="#ffffff" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="17" r="5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="19.5" font-family="'Cinzel', serif" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#000">6</text></svg></span>
+                                <span class="die-pip" title="d20 (Incompetence)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><polygon points="16,7 26,22 6,22" fill="#ffffff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="7" stroke="#111" stroke-width="1.2"/><line x1="29" y1="9" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="9" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><line x1="29" y1="23" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/><line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/><text x="16" y="17.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text></svg></span>
+                                <span class="die-pip" title="d12 (Novice)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,11 24,28 8,28 3,11" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><polygon points="16,8 23,13 20,22 12,22 9,13" fill="#ffffff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="8" stroke="#111" stroke-width="1.2"/><line x1="29" y1="11" x2="23" y2="13" stroke="#111" stroke-width="1.2"/><line x1="24" y1="28" x2="20" y2="22" stroke="#111" stroke-width="1.2"/><line x1="8" y1="28" x2="12" y2="22" stroke="#111" stroke-width="1.2"/><line x1="3" y1="11" x2="9" y2="13" stroke="#111" stroke-width="1.2"/><text x="16" y="18" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">12</text></svg></span>
+                                <span class="die-pip" title="d10 (Competent)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,11 25,29 7,29 3,11" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><line x1="16" y1="2" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="3" y1="11" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="29" y1="11" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="7" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><line x1="25" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/><circle cx="16" cy="17" r="5.5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="19.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">10</text></svg></span>
+                                <span class="die-pip" title="d8 (Trained Specialty)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><polygon points="16,2 29,16 16,30 3,16" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><line x1="3" y1="16" x2="29" y2="16" stroke="#111" stroke-width="1.4"/><line x1="16" y1="2" x2="16" y2="30" stroke="#111" stroke-width="1.4"/><circle cx="16" cy="16" r="5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="18.5" font-family="'JetBrains Mono', monospace" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#000">8</text></svg></span>
+                                <span class="die-pip" title="d6 (Mastery Ceiling)"><span class="checkbox-square"></span><svg class="die-icon" viewBox="0 0 32 32" width="14" height="14"><path d="M16 3 L28 10 L16 17 L4 10 Z" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 10 L16 17 L16 29 L4 22 Z" fill="#eaeaea" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M28 10 L16 17 L16 29 L28 22 Z" fill="#ffffff" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="17" r="5" fill="#fff" stroke="#111" stroke-width="1"/><text x="16" y="19.5" font-family="'JetBrains Mono', monospace" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#000">6</text></svg></span>
                             </div>
                         </div>
                     </div>
@@ -1249,7 +778,7 @@
                         <div class="equipment-box">
                             <div class="equipment-title">
                                 <span>Equipment & Possessions</span>
-                                <span style="font-size: 6pt; color: #666; font-family: 'Playfair Display', serif; font-style: italic;">Weapons, Relics & Gear</span>
+                                <span style="font-size: 6pt; color: #666; font-family: var(--font-print); font-style: italic;">Weapons, Relics & Gear</span>
                             </div>
                             <div class="equip-special-item">
                                 <span class="equip-label">Starting Archetype Special Item:</span>
@@ -1271,7 +800,7 @@
                         <div class="features-box">
                             <div class="features-title">
                                 <span>Archetype Feature, Powers & Relics</span>
-                                <span style="font-size: 6pt; color: #666; font-family: 'Playfair Display', serif; font-style: italic;">Rules, Miracles & Traits</span>
+                                <span style="font-size: 6pt; color: #666; font-family: var(--font-print); font-style: italic;">Rules, Miracles & Traits</span>
                             </div>
                             <div class="notes-lines">
                                 <div class="note-ruled-line"></div>
@@ -1291,7 +820,7 @@
                     <div class="portrait-box">
                         <div class="portrait-header">
                             <span>Character Portrait</span>
-                            <span style="font-size: 6pt; color: #666; font-family: 'Playfair Display', serif; font-style: italic;">Alter Ego Sketch</span>
+                            <span style="font-size: 6pt; color: #666; font-family: var(--font-print); font-style: italic;">Alter Ego Sketch</span>
                         </div>
                         <div class="portrait-canvas">
                             <div class="portrait-inner-frame">
@@ -1305,7 +834,7 @@
                                         <path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>
                                     </svg>
                                     <span class="portrait-prompt-title">Draw Your Survivor</span>
-                                    <span class="portrait-prompt-sub">Wasteland Visage &bull; Ceramic Mask &bull; Scars &bull; Scavenged Kit</span>
+                                    <span class="portrait-prompt-sub">Wasteland Visage &bull; Scars &bull; Desert Wraps &bull; Scavenged Kit</span>
                                 </div>
                             </div>
                         </div>
@@ -1315,7 +844,7 @@
                 <!-- SCARS, VOWS & SURVIVAL LOG -->
                 <div class="vows-scars-bar">
                     <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px;">
-                        <span style="font-family: 'Cinzel', serif; font-weight: bold; text-transform: uppercase;">Wasteland Scars, Vows & Campaign Log:</span>
+                        <span style="font-family: var(--font-display); font-weight: bold; text-transform: uppercase;">Wasteland Scars, Vows & Campaign Log:</span>
                         <span style="font-size: 5.8pt; color: #666; font-style: italic;">Maimings, oaths sworn to dust-tribes, and milestones</span>
                     </div>
                     <div class="vows-lines">

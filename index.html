@@ -1,226 +1,385 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="block" data-motion>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blast or Bust | A TTRPG for Ten Earth Shattering Blows</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@300;400;700&display=swap');
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blast or Bust: push-your-luck wasteland tabletop RPG</title>
+<meta name="description" content="A push-your-luck tabletop RPG set in the ash wastes of Ten Earth Shattering Blows. Four free printable A4 books, 25 pages total, powered by a shrinking d20-to-d6 engine.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Blast or Bust: push-your-luck wasteland tabletop RPG">
+<meta property="og:description" content="Four free printable A4 books, 25 pages total. Push your dice toward 21 across a shrinking d20-to-d6 scale.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/brand/sigil.svg" type="image/svg+xml">
+<meta name="theme-color" content="#18191b">
+<meta name="site-kind" content="gaming">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400..700&family=Figtree:wght@400..600&family=Martian+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/moments/pinned-chapters/moment.css">
+<style>
+:root {
+  --p-bg: #18191b; --p-surface: #222427; --p-ink: #eff0f1; --p-muted: #9c9ea3;
+  --p-accent: #ff4a1f; --p-accent-ink: #18191b; --p-action: #ff4a1f; --p-action-ink: #18191b;
+  --p-inv-bg: #eff0f1; --p-inv-surface: #dedfe0; --p-inv-ink: #18191b; --p-inv-muted: #5b5c5e;
+  --p-inv-accent: #18191b; --p-inv-accent-ink: #eff0f1; --p-inv-action: #18191b; --p-inv-action-ink: #eff0f1;
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+  --ly-scale: 0.9;
+}
 
-        :root {
-            --primary: #c94025; /* Brutal desert red */
-            --bg-dark: #121212;
-            --text-light: #e0e0e0;
-            --accent: #ff9100;
-        }
+.brand-sigil { width: 22px; height: 22px; flex: none; display: inline-block; }
+.world-frame { aspect-ratio: 16 / 9; }
+.books-frame { aspect-ratio: 4 / 3; }
+.books-actions { display: flex; flex-wrap: wrap; gap: var(--s-4); margin-top: var(--s-2); }
+.rows__name small { display: block; margin-top: 2px; color: var(--muted); font-weight: 400; }
 
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            font-family: 'Roboto', sans-serif;
-            margin: 0;
-            padding: 0;
-            line-height: 1.6;
-        }
+/* Open archetype tiles aligned flush to column grid edges */
+.tile--survivor { padding: 0; border: 0; background: none; border-radius: 0; display: grid; gap: var(--s-2); align-content: start; }
+.tile--survivor .frame { aspect-ratio: 1 / 1; }
+.tile--survivor h3 { font-size: var(--t-card); margin: 0; }
+.tile--survivor p { margin: 0; font-size: var(--t-small); color: var(--muted); }
 
-        header {
-            background-image: linear-gradient(to bottom, rgba(18,18,18,0.2), rgba(18,18,18,1)), url('assets/img/core/website_hero.jpg');
-            background-size: cover;
-            background-position: center;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 0 20px;
-        }
+/* Ensure close-word never clips vertically or overflows horizontally at narrow widths */
+.close__word { font-size: clamp(32px, 10vw, 144px); line-height: 1.06; overflow: visible; }
 
-        h1 {
-            font-family: 'Anton', sans-serif;
-            font-size: 5rem;
-            color: white;
-            margin: 0;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            text-shadow: 4px 4px 0px var(--primary);
-        }
+@media (max-width: 1023px) {
+  #engine .mo-pc__visual > img { max-height: 225px; }
+  #engine .mo-pc__step { padding-top: var(--s-5); }
+  #engine .mo-pc__steps { gap: var(--s-5); }
+  #books .books-frame { aspect-ratio: 16 / 9; width: 100%; height: auto; margin-top: var(--s-5); }
+}
 
-        .subtitle {
-            font-size: 1.5rem;
-            max-width: 650px;
-            margin: 20px auto;
-            color: #ddd;
-            font-weight: 300;
-        }
+@media (min-width: 640px) and (max-width: 1023px) {
+  #world .world-frame { aspect-ratio: 2 / 1; }
+  #survivors.g2 { --h: 1; }
+  #survivors.g2 > .wrap { display: flex; flex-direction: column; gap: var(--s-5); }
+  #survivors .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #survivors .tile--survivor { grid-column: auto; }
+}
 
-        .btn {
-            display: inline-block;
-            background-color: var(--primary);
-            color: white;
-            padding: 15px 30px;
-            font-size: 1.2rem;
-            text-decoration: none;
-            text-transform: uppercase;
-            font-weight: bold;
-            border-radius: 4px;
-            transition: all 0.3s ease;
-            margin: 10px;
-        }
+@media (max-width: 639px) {
+  .hero--product h1 { font-size: 28px; }
+  h2 { font-size: 24px; }
+  .hero--product .hero__stage { aspect-ratio: 16 / 10; }
+  .close__word { font-size: clamp(28px, 10vw, 48px); }
+  #engine[data-moment="pinned-chapters"]:not(.is-live) { min-height: 200svh; }
+  #engine .mo-pc__visual > img { max-height: 210px; }
+  #books { --hm: 2; }
+  #books .books-frame { aspect-ratio: 5 / 4; }
+  #survivors { --hm: 2; }
+  #survivors .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #survivors .tile--survivor { grid-column: auto; }
+}
 
-        .btn:hover {
-            background-color: var(--accent);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(255, 145, 0, 0.4);
-        }
-
-        .btn-secondary {
-            background-color: transparent;
-            border: 2px solid white;
-        }
-        .btn-secondary:hover {
-            background-color: white;
-            color: #111;
-        }
-
-        section {
-            padding: 80px 20px;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            font-family: 'Anton', sans-serif;
-            font-size: 2.5rem;
-            color: var(--primary);
-            margin-bottom: 30px;
-            text-transform: uppercase;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            align-items: center;
-        }
-
-        @media(max-width: 768px) {
-            .grid { grid-template-columns: 1fr; }
-            h1 { font-size: 3.5rem; }
-        }
-
-        .card {
-            background-color: #1e1e1e;
-            padding: 30px;
-            border-left: 4px solid var(--primary);
-            border-radius: 4px;
-        }
-
-        .roadmap {
-            background-color: #1e1e1e;
-            padding: 40px;
-            border-radius: 8px;
-            text-align: center;
-        }
-
-        .module-tag {
-            background-color: var(--accent);
-            color: #000;
-            padding: 5px 10px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: bold;
-            text-transform: uppercase;
-            display: inline-block;
-            margin-bottom: 15px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 40px;
-            background-color: #0a0a0a;
-            color: #777;
-            font-size: 0.9rem;
-        }
-    </style>
+@media (max-width: 380px) {
+  .nav__logo { font-size: 14px; gap: 5px; }
+  .nav__logo .brand-sigil { width: 16px; height: 16px; }
+  .nav:not(.is-open) .nav__actions .btn { padding-inline: 10px; font-size: 13px; }
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
 </head>
 <body>
+<!-- type: software (site-kind: gaming)
+     deal: hero product, nav nav-centre, close close-word, footer footer-dark, rhythm dark-band, buttons block, mark initial (custom SVG sigil)
+     moments: pinned-chapters (#engine) -->
 
-    <header>
-        <h1>Blast or Bust</h1>
-        <p class="subtitle">A ruthless tabletop RPG forged in the ash wastes of <em>Ten Earth Shattering Blows</em>.</p>
-        <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
-            <a href="core_rules.html" class="btn" style="padding: 10px 18px; font-size: 1rem;">Module 0: Core Rules</a>
-            <a href="module_1.html" class="btn" style="background-color: var(--accent); color: #111; padding: 10px 18px; font-size: 1rem;">Module 1: Characters</a>
-            <a href="module_2.html" class="btn" style="background-color: #8b2510; color: #fff; padding: 10px 18px; font-size: 1rem;">Module 2: Obstacles</a>
-            <a href="campaign_ash_casket.html" class="btn" style="background-color: #24201c; color: #fff; border: 1px solid #c49a2c; padding: 10px 18px; font-size: 1rem;">Campaign Adventure</a>
-            <a href="pdf/Blast_or_Bust_Core_Rules_EN.pdf" class="btn btn-secondary" target="_blank" style="padding: 10px 18px; font-size: 1rem;">Core PDF</a>
-            <a href="pdf/Blast_or_Bust_Module_1_EN.pdf" class="btn btn-secondary" target="_blank" style="padding: 10px 18px; font-size: 1rem;">Mod 1 PDF</a>
-            <a href="pdf/Blast_or_Bust_Module_2_EN.pdf" class="btn btn-secondary" target="_blank" style="padding: 10px 18px; font-size: 1rem;">Mod 2 PDF</a>
-            <a href="pdf/Blast_or_Bust_Campaign_Ash_Casket_EN.pdf" class="btn btn-secondary" target="_blank" style="padding: 10px 18px; font-size: 1rem; border-color: #c49a2c; color: #ffd700;">Campaign PDF</a>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">
+      <svg class="brand-sigil" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="currentColor" stroke-width="3.2" stroke-linejoin="miter"/>
+        <polygon points="32,12 48,22 44,44 32,52 20,44 16,22" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/>
+        <polygon points="21,27 29,29 27,33 21,31" fill="currentColor"/>
+        <polygon points="43,27 35,29 37,33 43,31" fill="currentColor"/>
+        <path d="M36 10 L31 24 L35 28 L29 42 L32 54" stroke="var(--p-accent)" stroke-width="2.8" stroke-linecap="square" stroke-linejoin="miter"/>
+      </svg>
+      Blast or Bust
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#books">Books <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Rulebooks</p>
+              <a href="core_rules.html">Module 0: Core Rules<span>Engine, referee screen, and recruits</span></a>
+              <a href="module_1.html">Module 1: Characters<span>Creation, relics, and blank sheet</span></a>
+              <a href="module_2.html">Module 2: Obstacles<span>Procedural threats and tension die</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Campaign</p>
+              <a href="campaign_ash_casket.html">The Ash-Casket of Oasis-Nine<span>Three sessions across ten scenes</span></a>
+              <a href="pdf/Blast_or_Bust_Campaign_Ash_Casket_EN.pdf">Campaign PDF<span>Six A4 pages ready to print</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="core_rules.html">
+              <div class="panel"><img class="frame__img" src="assets/img/web/tesb_scene_1_480w.jpg" alt="Three desert wanderers sprinting across ash ruins toward a desert fortress" width="480" height="270" loading="lazy" decoding="async"></div>
+              <span class="t-card">The Well-Fortress</span>
+              <span class="t-small muted">Introductory three-act adventure inside Module 0</span>
+            </a>
+          </div>
         </div>
-    </header>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#engine">Core rules</a></div>
+      <div class="nav__item"><a class="nav__link" href="#world">Ash Wastes</a></div>
+      <div class="nav__item"><a class="nav__link" href="#survivors">Characters</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="core_rules.html">Read Core Rules</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 
-    <section>
-        <h2 class="section-title">Why a Dedicated System?</h2>
+<main id="top">
+  <!-- HERO: product stage with key art -->
+  <section class="hero hero--product" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text hero__in">
+        <div class="hero__head">
+          <div>
+            <h1 id="hero-h">Blast or Bust, a wasteland RPG</h1>
+            <p class="hero__lead">Four free printable A4 books, 25 pages total. Push sequential rolls toward 21 on a shrinking d20-to-d6 scale.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="core_rules.html">Read Core Rules<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary" href="pdf/Blast_or_Bust_Core_Rules_EN.pdf">Download Core PDF</a>
+          </div>
+        </div>
+        <div class="hero__stage">
+          <img src="assets/img/core/website_hero.jpg" srcset="assets/img/web/website_hero_640w.jpg 640w, assets/img/core/website_hero.jpg 1344w" sizes="100vw" width="1344" height="756" alt="Desert wanderers leading an armored pack-lizard along a cracked canyon toward sun-bleached ruins, seen from a shadowed rock overhang" style="--ly-pos: 50% 45%" fetchpriority="high" decoding="async" data-source="client" data-subject="White Ash Wastes key art">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: pinned-chapters (Engine) -->
+  <section class="section" id="engine" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="engine-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="engine-h">Core rules. <span class="muted">Three mechanics drive every dice roll.</span></h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Push the dice toward 21</h3>
+            <p>Roll your attribute die repeatedly until your total meets the Difficulty Threshold. Risk one more roll to stack extra damage dice, or exceed 21 and deal zero damage.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/core/tesb_warrior.jpg" srcset="assets/img/web/tesb_warrior_400w.jpg 400w, assets/img/core/tesb_warrior.jpg 1024w" sizes="(max-width: 639px) 320px, 600px" alt="Wasteland survivor resting a notched iron cleaver amid ruined monoliths" width="1024" height="1024" loading="lazy" decoding="async"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Master dice shrink to d6</h3>
+            <p>Incompetent beginners roll erratic d20s that swing past 21. Hardened survivors advance down to d8 and d6, creeping close to the ceiling with tight precision.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/campaign/scene_4_varek_stalker.jpg" srcset="assets/img/web/scene_4_varek_stalker_480w.jpg 480w, assets/img/campaign/scene_4_varek_stalker.jpg 1344w" sizes="(max-width: 639px) 320px, 50vw" alt="Armored stalker Varek the Faceless approaching a desert camp inside a petrified ribcage" width="1344" height="756" loading="lazy" decoding="async"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Counterattack on 0 HP</h3>
+            <p>Every sandstorm, locked vault, and pit champion carries hit points and a counterattack. Leave the obstacle standing at the end of your turn and it strikes immediately.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/campaign/scene_8_vitrified_ridge_duel.jpg" srcset="assets/img/web/scene_8_vitrified_ridge_duel_480w.jpg 480w, assets/img/campaign/scene_8_vitrified_ridge_duel.jpg 1344w" sizes="(max-width: 639px) 320px, 50vw" alt="Duel atop an obsidian ridge against an armored giant wielding a pale-blue flaming blade" width="1344" height="756" loading="lazy" decoding="async"></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: photo-pair (The World) -->
+  <section class="section" id="world" aria-labelledby="world-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="world-h">White Ash Wastes. <span class="muted">Forged in Ten Earth Shattering Blows.</span></h2>
+        <p class="t-lead">Rare porcelain masks mark the highborn few, boiling alkali sinks swallow caravans, and ancient stone titans guard forgotten water reserves.</p>
+      </div>
+      <div class="grid">
+        <div class="frame frame--photo world-frame span-6">
+          <img class="frame__img" src="assets/img/campaign/scene_7_stone_colossus.jpg" srcset="assets/img/web/scene_7_stone_colossus_480w.jpg 480w, assets/img/campaign/scene_7_stone_colossus.jpg 1344w" sizes="(max-width: 639px) 342px, 50vw" alt="Five desert travelers standing inside the vaulted ribcage of a colossal stone titan" width="1344" height="756" loading="lazy" decoding="async" data-source="client" data-subject="Tomb of the Stone Colossus">
+        </div>
+        <div class="frame frame--photo world-frame span-6">
+          <img class="frame__img" src="assets/img/core/tesb_landscape.jpg" srcset="assets/img/web/tesb_landscape_560w.jpg 560w, assets/img/core/tesb_landscape.jpg 1344w" sizes="(max-width: 639px) 342px, 50vw" alt="A lone lizard rider crossing a broken brutalist aqueduct canyon in the ash wastes" width="1344" height="756" loading="lazy" decoding="async" data-source="client" data-subject="The White Ash Wastes">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: dark-band (ground-inverse: bone paper book catalog) -->
+  <section class="section ground-inverse" id="books" aria-labelledby="books-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="books-h">Printable books. <span class="muted">Four A4 editions, 25 pages total.</span></h2>
+          <p>Read any module directly in the web viewer or print the compiled PDF editions.</p>
+        </div>
+        <ul class="rows">
+          <li>
+            <span class="rows__name">
+              Module 0: Core Rules
+              <small>Engine, referee screen, and 6 recruits.</small>
+              <span class="books-actions">
+                <a class="link" href="core_rules.html">Read Module 0</a>
+                <a class="link" href="pdf/Blast_or_Bust_Core_Rules_EN.pdf">Core Rules PDF</a>
+              </span>
+            </span>
+            <span class="rows__value">7 pages</span>
+          </li>
+          <li>
+            <span class="rows__name">
+              Module 1: Character Creation
+              <small>6-step builder, 15 relics, and blank sheet.</small>
+              <span class="books-actions">
+                <a class="link" href="module_1.html">Read Module 1</a>
+                <a class="link" href="pdf/Blast_or_Bust_Module_1_EN.pdf">Module 1 PDF</a>
+              </span>
+            </span>
+            <span class="rows__value">3 pages</span>
+          </li>
+          <li>
+            <span class="rows__name">
+              Module 2: Obstacle Generation
+              <small>d4-to-d20 encounter matrix and tension die.</small>
+              <span class="books-actions">
+                <a class="link" href="module_2.html">Read Module 2</a>
+                <a class="link" href="pdf/Blast_or_Bust_Module_2_EN.pdf">Module 2 PDF</a>
+              </span>
+            </span>
+            <span class="rows__value">3 pages</span>
+          </li>
+          <li>
+            <span class="rows__name">
+              Campaign: The Ash-Casket of Oasis-Nine
+              <small>3-session wasteland arc across 10 scenes.</small>
+              <span class="books-actions">
+                <a class="link" href="campaign_ash_casket.html">Read Campaign</a>
+                <a class="link" href="pdf/Blast_or_Bust_Campaign_Ash_Casket_EN.pdf">Campaign PDF</a>
+              </span>
+            </span>
+            <span class="rows__value">12 pages</span>
+          </li>
+        </ul>
+      </div>
+      <div class="frame frame--photo books-frame span-6 start-7">
+        <img class="frame__img" src="assets/img/campaign/scene_1_kiln_hearth.jpg" srcset="assets/img/web/scene_1_kiln_hearth_560w.jpg 560w, assets/img/campaign/scene_1_kiln_hearth.jpg 1344w" sizes="(max-width: 639px) 342px, 50vw" alt="Masked envoy presenting the sealed white casket to wasteland mercenaries in a candle-lit stone vault" width="1344" height="756" loading="lazy" decoding="async" data-source="client" data-subject="The Contract at Kiln-Hearth">
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Character sheets -->
+  <section class="section g2" id="survivors" aria-labelledby="survivors-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="survivors-h">6 character sheets. <span class="muted">Ready-to-play recruits in Module 0.</span></h2>
+          <p>Each pre-generated sheet pairs Physical HP and Mental MP pools with a signature wasteland relic.</p>
+        </div>
         <div class="grid">
-            <div>
-                <p>The desolate world forged by <em>Nuclearpasta</em> in <strong>Ten Earth Shattering Blows</strong> is not populated by untouchable demigods or sanitized wizardry. It is a grueling, dust-choked wasteland where survivors scrape the bottom of the barrel, gambling everything for a ceramic mask or a single swallow of stale water.</p>
-                <p>Traditional tabletop engines fail to convey this visceral dread. We needed mechanics that make your palms sweat on every single die roll. A system where greed and desperation drive you past your limits... until you break.</p>
-                <p>In <em>Blast or Bust</em>, <strong>everything is combat</strong> and your die size shrinks as your mastery grows. The better you are, the tighter your control. But you alone decide when to hold back—or when to push your luck until you bust.</p>
-            </div>
-            <div class="card">
-                <h3 style="color: var(--accent); margin-top:0;">The Rule of 21</h3>
-                <p>Roll your dice in sequence until you reach the Difficulty Threshold. Then choose: stop to deal damage, or push your luck toward 21 to stack more dice for a finishing blow. Exceed 21 and you Bust (dealing 0 damage)—and if the Obstacle is still alive at the end of your turn, you suffer its lethal Counterattack!</p>
-            </div>
+          <article class="tile tile--survivor span-4 m-nolift">
+            <div class="frame frame--photo"><img class="frame__img" src="assets/img/characters/tesb_char_guerriero.jpg" srcset="assets/img/web/tesb_char_guerriero_320w.jpg 320w, assets/img/characters/tesb_char_guerriero.jpg 1024w" sizes="(max-width: 639px) 44vw, 32vw" alt="Warrior clutching a notched two-handed desert axe" width="1024" height="1024" loading="lazy" decoding="async"></div>
+            <h3>Warrior · Level 1</h3>
+            <p>Physical Focus · Cleaver &amp; scrap-iron grit</p>
+          </article>
+          <article class="tile tile--survivor span-4 m-nolift">
+            <div class="frame frame--photo"><img class="frame__img" src="assets/img/characters/tesb_char_scout.jpg" srcset="assets/img/web/tesb_char_scout_320w.jpg 320w, assets/img/characters/tesb_char_scout.jpg 1024w" sizes="(max-width: 639px) 44vw, 32vw" alt="Scout crouched behind sandstone ruins with a curved dagger" width="1024" height="1024" loading="lazy" decoding="async"></div>
+            <h3>Scout · Level 1</h3>
+            <p>Physical Focus · Canyon tracker &amp; ambusher</p>
+          </article>
+          <article class="tile tile--survivor span-4 m-nolift">
+            <div class="frame frame--photo"><img class="frame__img" src="assets/img/characters/tesb_char_cavaliere.jpg" srcset="assets/img/web/tesb_char_cavaliere_320w.jpg 320w, assets/img/characters/tesb_char_cavaliere.jpg 1024w" sizes="(max-width: 639px) 44vw, 32vw" alt="Knight in riveted desert lamellar standing amid shattered stone" width="1024" height="1024" loading="lazy" decoding="async"></div>
+            <h3>Knight · Level 1</h3>
+            <p>Physical Focus · Oath-bound bastion defender</p>
+          </article>
         </div>
-    </section>
+      </div>
+      <div class="grid">
+        <article class="tile tile--survivor span-4 m-nolift">
+          <div class="frame frame--photo"><img class="frame__img" src="assets/img/characters/tesb_char_chierico.jpg" srcset="assets/img/web/tesb_char_chierico_320w.jpg 320w, assets/img/characters/tesb_char_chierico.jpg 1024w" sizes="(max-width: 639px) 44vw, 32vw" alt="Gaunt desert cleric raising a crackling bronze-bound crook amid ruined domes" width="1024" height="1024" loading="lazy" decoding="async"></div>
+          <h3>Cleric · Level 1</h3>
+          <p>Mental Focus · Ash-oracle &amp; soul wardens</p>
+        </article>
+        <article class="tile tile--survivor span-4 m-nolift">
+          <div class="frame frame--photo"><img class="frame__img" src="assets/img/characters/tesb_char_arcano.jpg" srcset="assets/img/web/tesb_char_arcano_320w.jpg 320w, assets/img/characters/tesb_char_arcano.jpg 1024w" sizes="(max-width: 639px) 44vw, 32vw" alt="Hooded arcanist opening a smoking bronze-clasped tome in a stone archive" width="1024" height="1024" loading="lazy" decoding="async"></div>
+          <h3>Arcanist · Level 1</h3>
+          <p>Mental Focus · Old World glyph scholar</p>
+        </article>
+        <article class="tile tile--survivor span-4 m-nolift">
+          <div class="frame frame--photo"><img class="frame__img" src="assets/img/characters/tesb_char_nobile.jpg" srcset="assets/img/web/tesb_char_nobile_320w.jpg 320w, assets/img/characters/tesb_char_nobile.jpg 1024w" sizes="(max-width: 639px) 44vw, 32vw" alt="Noble holding an ornate porcelain mask and bronze sabre" width="1024" height="1024" loading="lazy" decoding="async"></div>
+          <h3>Noble · Level 1</h3>
+          <p>Mental Focus · Fallen oasis diplomat</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
 
-    <section>
-        <h2 class="section-title">Module Roadmap</h2>
-        
-        <div style="display: grid; gap: 20px;">
-            <div class="roadmap" style="border: 2px solid var(--primary);">
-                <span class="module-tag" style="background-color: var(--primary); color: white;">Available Now</span>
-                <h3 style="font-size: 1.8rem; margin: 10px 0;">Module 0: Core Engine</h3>
-                <p>The foundational rules of the game. Conflict resolution, universal obstacle mechanics, HP/MP management, the push-your-luck chain, the complete <em>Well-Fortress</em> introductory adventure, a landscape Referee Screen, and 6 illustrated rookie character sheets.</p>
-            </div>
-
-            <div class="roadmap" style="border: 2px solid var(--accent);">
-                <span class="module-tag" style="background-color: var(--accent); color: #111;">Available Now</span>
-                <h3 style="font-size: 1.8rem; margin: 10px 0;">Module 1: Character Creation & Advancement</h3>
-                <p>Full character progression from rookie scavengers to hardened wasteland veterans. 6-step creation engine, Focus paths, Archetype variations (Warrior, Scout, Arcanist, Cleric, Noble), the complete 15-item starting relic catalog, advancement ceiling, and the official printable blank Character Sheet.</p>
-                <div style="margin-top: 10px; display: flex; gap: 10px;">
-                    <a href="module_1.html" class="btn" style="padding: 6px 14px; font-size: 0.9rem;">View Module 1</a>
-                    <a href="pdf/Blast_or_Bust_Module_1_EN.pdf" class="btn btn-secondary" target="_blank" style="padding: 6px 14px; font-size: 0.9rem;">Download PDF</a>
-                </div>
-            </div>
-
-            <div class="roadmap" style="border: 2px solid #8b2510;">
-                <span class="module-tag" style="background-color: #8b2510; color: white;">Available Now</span>
-                <h3 style="font-size: 1.8rem; margin: 10px 0;">Module 2: Obstacle Generation</h3>
-                <p>The instant procedural encounter engine and central table clock. Rapid obstacle forging across the polyhedral dice spectrum (d4 through d20), dual-attribute combat testing, the 12-entry Complication & Counterattack matrix, the escalating Tension Die (d4 to d20) with 6-tier Wasteland Threat table, and high-stakes cooperative Aid rules.</p>
-                <div style="margin-top: 10px; display: flex; gap: 10px;">
-                    <a href="module_2.html" class="btn" style="padding: 6px 14px; font-size: 0.9rem; background-color: #8b2510;">View Module 2</a>
-                    <a href="pdf/Blast_or_Bust_Module_2_EN.pdf" class="btn btn-secondary" target="_blank" style="padding: 6px 14px; font-size: 0.9rem;">Download PDF</a>
-                </div>
-            </div>
-
-            <div class="roadmap" style="border: 2px solid #c49a2c;">
-                <span class="module-tag" style="background-color: #c49a2c; color: #111;">Available Now</span>
-                <h3 style="font-size: 1.8rem; margin: 10px 0;">Official Campaign: The Ash-Casket of Oasis-Nine</h3>
-                <p>A complete 3-session wasteland adventure across 10 illustrated scenes for 4–5 players. Escort the mysterious talisman-bound White Casket, battle catastrophic forces of nature, face the relentless Nemesis Varek the Faceless, uncover the dark secret of the Anima-Still soul-crucible, and decide the ultimate fate of the city. Featuring 10 full-color graphic novel scene illustrations.</p>
-                <div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
-                    <a href="campaign_ash_casket.html" class="btn" style="padding: 6px 14px; font-size: 0.9rem; background-color: #24201c; border: 1px solid #c49a2c;">View Campaign</a>
-                    <a href="pdf/Blast_or_Bust_Campaign_Ash_Casket_EN.pdf" class="btn btn-secondary" target="_blank" style="padding: 6px 14px; font-size: 0.9rem; border-color: #c49a2c; color: #ffd700;">Download PDF (10 Art Spreads)</a>
-                </div>
-            </div>
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div>
+          <h2 id="close-h">Print the rules and roll</h2>
+          <p class="t-lead">Four complete A4 books and a campaign arc, free to read online or print for your table.</p>
         </div>
-    </section>
+        <a class="btn btn--primary" href="core_rules.html">Read Core Rules<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Blast or Bust</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <p class="footer__lede">A push-your-luck tabletop RPG forged in the ash wastes.</p>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Books</h3>
+          <ul>
+            <li><a href="core_rules.html">Core Rules</a></li>
+            <li><a href="module_1.html">Module 1</a></li>
+            <li><a href="module_2.html">Module 2</a></li>
+            <li><a href="campaign_ash_casket.html">Campaign</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Print PDFs</h3>
+          <ul>
+            <li><a href="pdf/Blast_or_Bust_Core_Rules_EN.pdf">Core Rules PDF</a></li>
+            <li><a href="pdf/Blast_or_Bust_Module_1_EN.pdf">Module 1 PDF</a></li>
+            <li><a href="pdf/Blast_or_Bust_Module_2_EN.pdf">Module 2 PDF</a></li>
+            <li><a href="pdf/Blast_or_Bust_Campaign_Ash_Casket_EN.pdf">Campaign PDF</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Sections</h3>
+          <ul>
+            <li><a href="#engine">Core rules</a></li>
+            <li><a href="#world">Ash Wastes</a></li>
+            <li><a href="#books">Books</a></li>
+            <li><a href="#survivors">Characters</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Blast or Bust &bull; Game Design: Federico Latini &bull; Inspired by <em>Ten Earth Shattering Blows</em> by Nuclearpasta</span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
 
-    <footer>
-        <p>&copy; 2026 Blast or Bust. A tabletop tribute to the webcomic <em>Ten Earth Shattering Blows</em> by Nuclearpasta. Game Design: Federico Latini.</p>
-    </footer>
-
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
 </body>
 </html>

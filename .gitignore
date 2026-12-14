@@ -10,3 +10,7 @@ Thumbs.db
 
 # Node dependencies
 node_modules/
+
+.taste-skill/
+assets/img/ExtGeneration/
+

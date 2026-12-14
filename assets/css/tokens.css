@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&display=swap');
+
+:root {
+  /* Core Palette: Sun-Bleached Ceramic & Ash */
+  --bg-basalt: #100E0C;
+  --bg-stone: #1A1714;
+  --border-dark: #2E2924;
+  --bg-bone: #F6F2E9;
+  --bg-bone-alt: #EDE6D8;
+  --bg-print: #FFFFFF;
+  --border-light: #D5CCB9;
+
+  --ink: #141210;
+  --ink-muted: #575049;
+  --ink-on-dark: #F2EDE2;
+  --ink-muted-dark: #A89F91;
+
+  --accent: #C43E22;
+  --accent-dark: #8E2914;
+  --ochre: #B68A3A;
+  --ochre-dark: #856122;
+
+  /* Sheet Resource Pools */
+  --pool-hp: #9E2A1C;
+  --pool-hp-bg: #FAF1EE;
+  --pool-mp: #2C5364;
+  --pool-mp-bg: #EFF4F6;
+
+  /* Typography */
+  --font-display: 'Barlow Condensed', Impact, 'Arial Narrow', sans-serif;
+  --font-print: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, monospace;
+
+  /* Shared Radius & Spacing */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+}

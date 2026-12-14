@@ -1,4 +1,4 @@
-const { execSync } = require('child_process');
+const { execSync, execFileSync } = require('child_process');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
@@ -10,6 +10,40 @@ const tempProfileDir = path.join(os.tmpdir(), 'blast_or_bust_edge_profile');
 
 if (!fs.existsSync(pdfDir)) {
   fs.mkdirSync(pdfDir, { recursive: true });
+}
+
+function normalizeLandscapePagesToPortraitVector(pdfPath) {
+  const pyScript = [
+    'import sys, fitz, os',
+    'p = sys.argv[1]',
+    'src = fitz.open(p)',
+    'has_landscape = any(pg.rect.width > pg.rect.height + 1 for pg in src)',
+    'if not has_landscape:',
+    '    src.close()',
+    '    sys.exit(0)',
+    'out = fitz.open()',
+    'rotated = []',
+    'for i, pg in enumerate(src):',
+    '    if pg.rect.width > pg.rect.height + 1:',
+    '        new_w, new_h = pg.rect.height, pg.rect.width',
+    '        npg = out.new_page(width=new_w, height=new_h)',
+    '        npg.show_pdf_page(npg.rect, src, i, rotate=90)',
+    '        rotated.append(i + 1)',
+    '    else:',
+    '        out.insert_pdf(src, from_page=i, to_page=i)',
+    'tmp_out = p + ".rot.tmp"',
+    'out.save(tmp_out, deflate=True, garbage=3)',
+    'out.close()',
+    'src.close()',
+    'os.replace(tmp_out, p)',
+    'print("Rotated page(s) to vector Portrait A4 (90deg):", rotated)'
+  ].join('\n');
+
+  try {
+    execFileSync('python', ['-c', pyScript, pdfPath], { stdio: 'inherit' });
+  } catch (err) {
+    console.warn(`Warning: Could not run portrait rotation post-process on ${pdfPath}:`, err.message);
+  }
 }
 
 function compilePdf(htmlFileName, targetPdfName) {
@@ -28,6 +62,7 @@ function compilePdf(htmlFileName, targetPdfName) {
   try {
     execSync(command, { stdio: 'inherit' });
     if (fs.existsSync(buildPdf)) {
+      normalizeLandscapePagesToPortraitVector(buildPdf);
       try {
         fs.copyFileSync(buildPdf, targetPdf);
         console.log(`Updated PDF at: ${targetPdf}`);

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" aria-hidden="true">
+  <!-- Cracked ceramic mask / d20-21 kiln stamp -->
+  <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="currentColor" stroke-width="3.2" stroke-linejoin="miter"/>
+  <polygon points="32,12 48,22 44,44 32,52 20,44 16,22" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/>
+  <!-- Mask eye slits -->
+  <polygon points="21,27 29,29 27,33 21,31" fill="currentColor"/>
+  <polygon points="43,27 35,29 37,33 43,31" fill="currentColor"/>
+  <!-- Diagonal kiln fracture / 21 tally cut -->
+  <path d="M36 10 L31 24 L35 28 L29 42 L32 54" stroke="#C43E22" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"/>
+  <line x1="25" y1="41" x2="39" y2="41" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>
+</svg>

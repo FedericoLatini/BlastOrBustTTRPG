@@ -3,463 +3,340 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blast or Bust - Campaign: The Ash-Casket of Oasis-Nine</title>
+    <title>Blast or Bust — Campaign: The Ash-Casket of Oasis-Nine</title>
+    <link rel="icon" href="assets/img/brand/sigil.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/book.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cinzel:wght@400;600;700;900&family=Share+Tech+Mono&display=swap');
-
-        :root {
-            --bg-color: #ffffff;
-            --text-color: #1a1a1a;
-            --accent-color: #111111;
-            --brand-red: #c94025;
-            --brand-red-dark: #8b2510;
-            --gold-accent: #c49a2c;
-            --parchment-border: #2b2620;
-            --box-bg: #f9f7f2;
-            --box-border: #e2ddd0;
-            --box-highlight: #fdf6e2;
-        }
-
-        *, *::before, *::after { box-sizing: border-box; }
-
         @page { size: A4 portrait; margin: 8mm; }
-
-        body {
-            color: var(--text-color);
-            font-family: 'Playfair Display', Georgia, serif;
-            font-size: 8.5pt;
-            line-height: 1.36;
-            margin: 0; 
-            padding: 0;
-            background-color: #ffffff;
-        }
-
-        /* WEB READER TOOLBAR */
-        .web-nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 52px;
-            background: #111111;
-            border-bottom: 2px solid var(--brand-red);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 24px;
-            z-index: 1000;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-            font-family: 'Cinzel', serif;
-        }
-
-        .nav-brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 10pt;
-            letter-spacing: 1px;
-        }
-        .nav-brand a {
-            color: #fff;
-            text-decoration: none;
-            font-weight: bold;
-            transition: color 0.2s;
-        }
-        .nav-brand a:hover { color: var(--brand-red); }
-        .nav-brand .nav-sep { color: #555; }
-        .nav-brand .nav-sub { color: #aaa; font-size: 8.5pt; text-transform: uppercase; }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-        .nav-links a {
-            color: #ccc;
-            text-decoration: none;
-            font-size: 8pt;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            padding: 4px 8px;
-            border-radius: 2px;
-            transition: all 0.2s;
-        }
-        .nav-links a:hover, .nav-links a.active {
-            color: #fff;
-            background: rgba(255,255,255,0.1);
-        }
-        .nav-links a.active {
-            border-bottom: 2px solid var(--brand-red);
-        }
-
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .nav-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 14px;
-            font-family: 'Cinzel', serif;
-            font-size: 8pt;
-            font-weight: bold;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            text-decoration: none;
-            border-radius: 3px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .nav-btn-primary {
-            background: var(--brand-red);
-            color: #fff;
-            border: 1px solid #e04a2d;
-        }
-        .nav-btn-primary:hover {
-            background: #e04a2d;
-            box-shadow: 0 2px 10px rgba(201, 64, 37, 0.4);
-        }
-        .nav-btn-secondary {
-            background: transparent;
-            color: #eee;
-            border: 1px solid #555;
-        }
-        .nav-btn-secondary:hover {
-            background: #222;
-            color: #fff;
-            border-color: #888;
-        }
-
-        /* SCREEN VIEW: DOCUMENT VIEWER */
-        @media screen {
-            body {
-                background-color: #141414;
-                background-image: radial-gradient(#222 1px, transparent 1px);
-                background-size: 24px 24px;
-                padding: 72px 15px 50px;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                gap: 32px;
-            }
-
-            .page-container {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                width: 100%;
-            }
-
-            .page-badge {
-                font-family: 'Cinzel', serif;
-                font-size: 8pt;
-                letter-spacing: 2px;
-                text-transform: uppercase;
-                color: #888;
-                background: #111;
-                padding: 4px 14px;
-                border: 1px solid #333;
-                border-radius: 20px;
-                margin-bottom: 8px;
-            }
-
-            .page {
-                width: 210mm;
-                max-width: 95vw;
-                min-height: 297mm;
-                background-color: #ffffff;
-                box-shadow: 0 12px 40px rgba(0,0,0,0.6);
-                padding: 8mm 10mm;
-                border-radius: 2px;
-                position: relative;
-                box-sizing: border-box;
-            }
-        }
-
-        /* PRINT STYLES */
-        @media print {
-            .web-nav, .page-badge { display: none !important; }
-            body { background-color: #ffffff; margin: 0; padding: 0; }
-            .page-container { margin: 0; padding: 0; }
-            .page {
-                height: 277mm;
-                width: 100%;
-                break-after: page;
-                page-break-after: always;
-                padding: 6mm 8mm;
-                box-sizing: border-box;
-                overflow: hidden;
-            }
-            .page:last-child {
-                break-after: avoid;
-                page-break-after: avoid;
-            }
-        }
-
-        /* TYPOGRAPHY & ELEMENTS */
-        h1, h2, h3, h4 {
-            font-family: 'Cinzel', serif;
-            margin: 0 0 6px 0;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            line-height: 1.15;
-        }
+        body { font-size: 9.1pt; line-height: 1.44; }
+        @media screen { .page { padding: 8mm 10mm; } }
+        @media print { .page { padding: 6mm 8mm; } }
 
         .header-title-bar {
             text-align: center;
-            border-bottom: 2px solid var(--parchment-border);
-            padding-bottom: 6px;
-            margin-bottom: 10px;
-            position: relative;
+            border-bottom: 2px solid var(--ink);
+            padding-bottom: 5px;
+            margin-bottom: 7px;
         }
         .header-title-bar .super {
-            font-family: 'Cinzel', serif;
-            font-size: 7.5pt;
-            letter-spacing: 3px;
-            color: var(--brand-red);
+            font-family: var(--font-mono);
+            font-size: 7pt;
+            letter-spacing: 0.16em;
+            color: var(--accent-dark);
             font-weight: 700;
             text-transform: uppercase;
         }
         .header-title-bar h1 {
-            font-size: 16pt;
-            letter-spacing: 2px;
+            font-size: 18pt;
+            letter-spacing: 0.05em;
             margin: 2px 0;
-            color: #111;
+            border: none;
+            padding: 0;
         }
         .header-title-bar .sub {
-            font-size: 7.8pt;
+            font-size: 7.9pt;
             font-style: italic;
-            color: #555;
+            color: var(--ink-muted);
         }
 
         .section-header {
-            background: #111;
-            color: #fff;
-            padding: 4px 8px;
-            font-family: 'Cinzel', serif;
-            font-size: 8.5pt;
-            letter-spacing: 1.5px;
+            background: var(--ink);
+            color: #FFFFFF;
+            padding: 4.5px 9px;
+            font-family: var(--font-display);
+            font-size: 9.4pt;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin: 8px 0 6px;
-            border-left: 3px solid var(--brand-red);
+            margin: 0 0 7px 0;
+            border-left: 3px solid var(--accent);
         }
         .section-header span.tag {
-            font-size: 7pt;
-            color: var(--gold-accent);
-            letter-spacing: 1px;
+            font-family: var(--font-mono);
+            font-size: 6.7pt;
+            color: var(--ochre);
+            letter-spacing: 0.06em;
         }
 
-        .two-col {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+        .page-1-briefing { font-size: 7.7pt; line-height: 1.32; }
+        .page-1-briefing .section-header { margin: 5px 0 4px 0; font-size: 8.6pt; padding: 3.5px 7px; }
+        .page-1-briefing p { margin: 0 0 4px 0; }
 
-        .scene-card {
-            border: 1px solid var(--box-border);
-            background: var(--box-bg);
-            border-radius: 2px;
-            padding: 8px;
-            margin-bottom: 10px;
-        }
-
-        .scene-card-header {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            border-bottom: 1px solid #d0c8b6;
-            padding-bottom: 4px;
-            margin-bottom: 6px;
-        }
-        .scene-card-header h3 {
-            font-size: 9.5pt;
-            color: #111;
-            margin: 0;
-        }
-        .scene-badge {
-            font-family: 'Cinzel', serif;
-            font-size: 6.8pt;
-            padding: 1px 6px;
-            background: #2b2620;
-            color: #fff;
-            border-radius: 2px;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-        }
-
-        .scene-img-box {
-            position: relative;
-            margin: 6px 0 8px 0;
-            border: 1px solid #222;
+        /* FULL 16:9 SCENE PLATE (PAGES 1-11) */
+        .scene-hero-plate {
+            margin: 0 0 8px 0;
+            border: 1.5px solid var(--ink);
             overflow: hidden;
             border-radius: 2px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            background: var(--ink);
+            flex-shrink: 0;
         }
-        .scene-img-box img {
+        .scene-hero-plate .plate-frame {
             width: 100%;
-            height: 195px;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: var(--ink);
+        }
+        .scene-hero-plate img {
+            width: 100%;
+            height: 100%;
             object-fit: cover;
             display: block;
         }
-        .page-6 .scene-img-box img {
-            height: 125px;
-        }
         .scene-img-caption {
-            font-family: 'Cinzel', serif;
-            font-size: 6.5pt;
-            background: rgba(17, 17, 17, 0.92);
-            color: #ddd;
-            padding: 3px 8px;
+            font-family: var(--font-mono);
+            font-size: 6.6pt;
+            background: var(--ink);
+            color: var(--ink-on-dark);
+            padding: 3.5px 9px;
             display: flex;
             justify-content: space-between;
-            border-top: 1px solid #444;
-            letter-spacing: 0.5px;
+            border-top: 1px solid var(--border-dark);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .scene-title-bar {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            border-bottom: 1.5px solid var(--ink);
+            padding-bottom: 3px;
+            margin-bottom: 7px;
+        }
+        .scene-title-bar h2 {
+            font-size: 13.5pt;
+            color: var(--ink);
+            margin: 0;
+            border: none;
+            padding: 0;
+        }
+        .scene-badge {
+            font-family: var(--font-mono);
+            font-size: 6.8pt;
+            padding: 2px 7px;
+            background: var(--ink);
+            color: #FFFFFF;
+            border-radius: 2px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
         }
 
         .read-aloud {
-            background: #fdfaf3;
-            border-left: 3px solid var(--brand-red);
-            border-top: 1px solid #e8e2d2;
-            border-right: 1px solid #e8e2d2;
-            border-bottom: 1px solid #e8e2d2;
-            padding: 6px 9px;
+            background: #FDFBF6;
+            border: 1px solid #E5DEC9;
+            border-left: 3.5px solid var(--accent);
+            padding: 8px 11px;
             font-style: italic;
-            font-size: 7.8pt;
-            line-height: 1.34;
-            margin: 6px 0;
-            color: #2c251e;
+            font-size: 9pt;
+            line-height: 1.44;
+            margin: 0 0 9px 0;
+            color: #241F1A;
         }
         .read-aloud::before {
             content: "“ ";
-            font-family: 'Cinzel', serif;
-            font-weight: bold;
-            color: var(--brand-red);
-            font-size: 11pt;
+            font-family: var(--font-display);
+            font-weight: 800;
+            color: var(--accent);
+            font-size: 12pt;
             line-height: 0;
         }
 
+        .scene-lower-grid {
+            display: grid;
+            grid-template-columns: 1.04fr 0.96fr;
+            gap: 12px;
+            align-items: stretch;
+            flex-grow: 0;
+            margin-bottom: 6px;
+        }
+        .scene-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 8px;
+        }
+
         .statblock {
-            background: #ffffff;
-            border: 1px solid #c8bead;
-            border-top: 2px solid #222;
-            padding: 6px 8px;
-            margin: 6px 0;
-            font-size: 7.7pt;
+            background: #FFFFFF;
+            border: 1px solid #C8BEAD;
+            border-top: 2.5px solid var(--ink);
+            padding: 8.5px 10.5px;
+            font-size: 8.4pt;
+            line-height: 1.44;
+        }
+        .scene-col .statblock {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .scene-col .statblock ul li {
+            margin-bottom: 3px;
+        }
+        .scene-col > .info-panel {
+            flex: 1;
         }
         .statblock-title {
-            font-family: 'Cinzel', serif;
+            font-family: var(--font-display);
             font-weight: 700;
-            font-size: 8.2pt;
-            color: var(--brand-red-dark);
-            border-bottom: 1px solid #e2ddd0;
-            padding-bottom: 2px;
-            margin-bottom: 4px;
+            font-size: 9.6pt;
+            color: var(--accent-dark);
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 3px;
+            margin-bottom: 5px;
             display: flex;
             justify-content: space-between;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
         }
         .stat-meta {
-            font-family: 'Share Tech Mono', monospace;
+            font-family: var(--font-mono);
             font-size: 7.2pt;
-            color: #444;
-            margin-bottom: 4px;
+            color: var(--ink);
+            margin-bottom: 5px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
         }
         .stat-badge {
-            background: #eee;
-            padding: 1px 4px;
+            background: var(--bg-bone);
+            padding: 1.5px 6px;
             border-radius: 2px;
-            border: 1px solid #ccc;
-            margin-right: 4px;
-            font-weight: bold;
+            border: 1px solid #C8BEAD;
+            font-weight: 700;
         }
 
         .clue-box {
-            background: #f4f6fa;
-            border-left: 3px solid #2a5298;
-            border-top: 1px solid #d8dfeb;
-            border-right: 1px solid #d8dfeb;
-            border-bottom: 1px solid #d8dfeb;
-            padding: 5px 8px;
-            font-size: 7.6pt;
-            margin: 6px 0;
+            background: var(--pool-mp-bg);
+            border: 1px solid #C8D6DD;
+            border-left: 3px solid var(--pool-mp);
+            padding: 6.5px 9px;
+            font-size: 8.3pt;
+            line-height: 1.38;
         }
         .clue-box strong {
-            font-family: 'Cinzel', serif;
-            color: #1e3c72;
-            font-size: 7.6pt;
+            font-family: var(--font-display);
+            color: var(--pool-mp);
+            font-size: 8.8pt;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
         }
 
         .referee-box {
-            background: #fff8f5;
-            border-left: 3px solid var(--brand-red);
-            border: 1px solid #f0d5cc;
-            border-left-width: 3px;
-            padding: 5px 8px;
-            font-size: 7.6pt;
-            margin: 6px 0;
+            background: var(--pool-hp-bg);
+            border: 1px solid #E5CFC8;
+            border-left: 3px solid var(--accent);
+            padding: 6.5px 9px;
+            font-size: 8.3pt;
+            line-height: 1.38;
         }
 
-        .table-custom {
+        .info-panel {
+            background: #FAF8F4;
+            border: 1px solid #CFC6B4;
+            padding: 6.5px 9px;
+            font-size: 8.3pt;
+            line-height: 1.38;
+        }
+        .info-panel h4 {
+            font-size: 8.8pt;
+            margin: 0 0 3px 0;
+            color: var(--ink);
+            border-bottom: 1px solid #DED6C6;
+            padding-bottom: 2px;
+        }
+        .info-panel ul { margin: 2px 0 0 0; padding-left: 15px; }
+        .info-panel li { margin-bottom: 2px; }
+
+        /* VISUAL DETAIL VIGNETTE (ALTERNATING CONTEMPLATION) */
+        .detail-inset-box {
+            border: 1.2px solid var(--ink);
+            background: var(--ink);
+            overflow: hidden;
+            border-radius: 2px;
+            display: flex;
+            flex-direction: column;
+        }
+        .detail-inset-frame {
             width: 100%;
-            border-collapse: collapse;
-            font-size: 7.4pt;
-            margin: 6px 0;
+            aspect-ratio: 16 / 9;
+            height: auto;
+            overflow: hidden;
+            background: #141210;
         }
-        .table-custom th, .table-custom td {
-            border: 1px solid #d0c8b6;
-            padding: 3px 6px;
-            text-align: left;
+        .detail-inset-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            display: block;
         }
-        .table-custom th {
-            background: #2b2620;
-            color: #ffffff;
-            font-family: 'Cinzel', serif;
-            font-size: 7.2pt;
-            letter-spacing: 0.5px;
-        }
-        .table-custom tr:nth-child(even) { background: #faf8f2; }
-
-        .footer-rule {
-            margin-top: 8px;
-            border-top: 1px solid #ccc;
-            padding-top: 4px;
+        .detail-inset-caption {
+            font-family: var(--font-mono);
+            font-size: 5.8pt;
+            color: var(--ink-on-dark);
+            background: var(--ink);
+            padding: 2.5px 7px;
+            border-top: 1px solid var(--border-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
             display: flex;
             justify-content: space-between;
-            font-family: 'Cinzel', serif;
-            font-size: 6.8pt;
-            color: #777;
-            letter-spacing: 1px;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .table-custom { font-size: 8pt; margin: 5px 0 0 0; }
+        .table-custom th, .table-custom td { border: 1px solid #CFC6B4; padding: 3.8px 6px; text-align: left; }
+        .table-custom th { background: var(--ink); font-size: 8.2pt; }
+        .roadmap-mono {
+            font-family: var(--font-mono);
+            font-size: 6.5pt;
+            line-height: 1.34;
+            background: #FAF8F4;
+            padding: 5px 7px;
+            border: 1px solid #CFC6B4;
         }
     </style>
 </head>
-<body>
+<body class="book-campaign">
 
-    <!-- WEB TOP NAVIGATION -->
-    <header class="web-nav">
+    <nav class="web-nav">
         <div class="nav-brand">
-            <a href="index.html">BLAST OR BUST</a>
+            <a href="index.html">
+                <svg class="brand-sigil" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="currentColor" stroke-width="3.2" stroke-linejoin="miter"/>
+                    <polygon points="32,12 48,22 44,44 32,52 20,44 16,22" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/>
+                    <polygon points="21,27 29,29 27,33 21,31" fill="currentColor"/>
+                    <polygon points="43,27 35,29 37,33 43,31" fill="currentColor"/>
+                    <path d="M36 10 L31 24 L35 28 L29 42 L32 54" stroke="#C43E22" stroke-width="2.8" stroke-linecap="square" stroke-linejoin="miter"/>
+                </svg>
+                Blast or Bust
+            </a>
             <span class="nav-sep">/</span>
-            <span class="nav-sub">Campaign: The Ash-Casket</span>
+            <span class="nav-sub">Campaign &bull; Oasis-Nine</span>
         </div>
-        <nav class="nav-links">
-            <a href="index.html">Hub</a>
-            <a href="core_rules.html">Module 0: Core</a>
-            <a href="module_1.html">Module 1: Archetypes</a>
-            <a href="module_2.html">Module 2: Obstacles</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="core_rules.html">Core Rules</a>
+            <a href="module_1.html">Module 1</a>
+            <a href="module_2.html">Module 2</a>
             <a href="campaign_ash_casket.html" class="active">Campaign</a>
-        </nav>
+        </div>
         <div class="nav-actions">
-            <button class="nav-btn nav-btn-secondary" onclick="window.print()">Print</button>
+            <button onclick="window.print()" class="nav-btn nav-btn-secondary">Print</button>
             <a href="pdf/Blast_or_Bust_Campaign_Ash_Casket_EN.pdf" download class="nav-btn nav-btn-primary">Download PDF</a>
         </div>
-    </header>
+    </nav>
 
-    <!-- PAGE 1: TITLE & REFEREE BRIEFING -->
+    <!-- PAGE 1: TITLE, REFEREE BRIEFING & KEY ART -->
     <div class="page-container">
-        <div class="page-badge">Page 1 of 6 &bull; Campaign Briefing & Lore</div>
+        <div class="page-badge">Page 1 of 12 &bull; Campaign Briefing &amp; World Vista</div>
         <div class="page">
             <div class="header-title-bar">
                 <div class="super">Blast or Bust TTRPG &bull; Wasteland Campaign Adventure</div>
@@ -467,118 +344,165 @@
                 <div class="sub">A 3-Session Arc for 4–5 Adventurers &bull; Lore Adaptation: Federico Latini &bull; Inspired by <em>Ten Earth Shattering Blows</em></div>
             </div>
 
-            <div class="two-col">
+            <div class="two-col page-1-briefing" style="margin-bottom: 6px;">
                 <div>
                     <div class="section-header">
-                        <span>💀 The Premise & The Contract</span>
+                        <span>01 &bull; The Premise &amp; The Contract</span>
                         <span class="tag">Referee Only</span>
                     </div>
-                    <p>The adventuring party is convened at the subterranean caldera town of <strong>Kiln-Hearth</strong> by the gilded emissaries of <strong>Oasis-Nine</strong>. Their contract: escort a hermetically sealed porcelain reliquary known as <strong>The White Casket</strong> across the deadly Great Alkali Trench.</p>
-                    <p>According to <strong>High Prelate Orhan</strong>, the Casket preserves <strong>Lady Sula</strong>, the last uncontaminated maiden of pure blood. Untouched by the ash plague, her holy spirit is to perform the <em>Rite of Rain</em> in Oasis-Nine to awaken the eternal springs. The party is bound by an absolute occult taboo: <strong>The Casket must never be unsealed beneath the open sky</strong>, or the ambient ash-curse will dissolve her consecrated flesh within seconds.</p>
+                    <p>The adventuring party is hired at the volcanic border town of <strong>Kiln-Hearth</strong> by gilded emissaries of <strong>Oasis-Nine</strong>. Their contract: escort a hermetically sealed porcelain reliquary—<strong>The White Casket</strong>—four hundred leagues across the deadly Great Alkali Basin.</p>
+                    <p>According to <strong>High Prelate Orhan</strong>, the Casket holds <strong>Lady Sula</strong>, the last uncontaminated maiden of pure blood, destined to awaken the eternal springs via the <em>Rite of Rain</em>. The party is bound by an occult taboo: <strong>never unseal the Casket beneath the open sky</strong>, lest the ash-curse dissolve her flesh.</p>
 
                     <div class="section-header">
-                        <span>🌪️ The Grand Twist (The Reality)</span>
+                        <span>02 &bull; The Grand Twist</span>
                         <span class="tag">Crucial Reveal</span>
                     </div>
-                    <div class="referee-box">
-                        <strong style="color:var(--brand-red); font-family:'Cinzel', serif;">1. The Maiden Myth:</strong> There is no girl inside the reliquary. The story of the fragile pureblood maiden is a cynical fraud invented to ensure honorable mercenaries will sacrifice their lives to protect it.<br>
-                        <strong style="color:var(--brand-red); font-family:'Cinzel', serif;">2. The Soul-Crucible:</strong> Inside rests <strong>The Anima-Still (Model IX)</strong>. It is a predatory arcanotech apparatus: it does not pray for water—<strong>it consumes living human souls to transmute barren ash into drinking water</strong> for the Oasis-Nine oligarchy.<br>
-                        <strong style="color:var(--brand-red); font-family:'Cinzel', serif;">3. The Nemesis Was Right:</strong> <strong>Varek the Faceless</strong> is not a child-murderer. He is a former temple paladin whose daughter was sacrificed into the previous crucible. He hunts the party to shatter the machine before another generation of children is devoured.
+                    <div class="referee-box" style="font-size: 7.5pt; line-height: 1.3; padding: 5px 7px;">
+                        <strong>1. The Maiden Myth:</strong> No girl lies inside. The sacred-daughter tale is a fraud engineered so mercenaries guard the machine with their lives.<br>
+                        <strong>2. The Soul-Crucible:</strong> Inside rests <strong>The Anima-Still (Model IX)</strong>—an arcanotech alembic that <strong>consumes human souls to transmute barren ash into drinking water</strong> for the oligarchy.<br>
+                        <strong>3. Varek Was Right:</strong> <strong>Varek the Faceless</strong> is a former temple paladin whose daughter fed the prior crucible; he hunts the party to shatter the still before more children die.
                     </div>
                 </div>
 
                 <div>
                     <div class="section-header">
-                        <span>🎭 Dramatis Personae & Voice Pillars</span>
-                        <span class="tag">NPC Guidelines</span>
+                        <span>03 &bull; Dramatis Personae</span>
+                        <span class="tag">Voice Pillars</span>
                     </div>
-                    <p><strong>High Prelate Orhan (Sovereign of Wells):</strong> Floor-length white silks embroidered with spun aurichalcum thread; wears a smiling porcelain mask inlaid with lapis lazuli. Soft-spoken, courtly, chillingly pragmatic. Treats industrial soul-harvesting as simple civic arithmetic.<br>
-                    <em>“Nature abandoned this world to dust a millennium ago. We harvest the mud-dwellers so that nobility, intellect, and beauty may endure.”</em></p>
-                    
-                    <p><strong>Varek the Faceless (The Broken Paladin):</strong> Seven feet tall, armored in pitted soul-iron plate forged with weeping faces. Welded five-horned iron helm without eye-slits; perceives occult soul auras. Wields a colossal runic executioner greatsword trailing pale-blue corpse flame. Speaks like stones grinding in an iron churn.<br>
-                    <em>“You carried a slaughterhouse upon your backs across the wastes, and you called it devotion. If your eyes are blind, my blade will open them.”</em></p>
-
-                    <p><strong>Envoy Caelen (The Silk Broker):</strong> Slender courier wearing a porcelain weeping-angel mask with gilded tears. Carries an ivory ledger and speaks with nervous, fluttering obsequiousness.</p>
+                    <p><strong>High Prelate Orhan:</strong> White spidersilk robes with aurichalcum embroidery; wears a smiling porcelain noble mask inlaid with lapis lazuli. Soft-spoken, courtly, chillingly utilitarian.</p>
+                    <p><strong>Varek the Faceless:</strong> Seven feet of pitted soul-iron plate with a blind five-horned welded iron helm and pale-blue corpse-flame greatsword. <em>“You carried a slaughterhouse across the wastes and called it devotion.”</em></p>
+                    <p><strong>Envoy Caelen:</strong> Slender courier wearing a weeping porcelain noble mask; ivory ledger, trembling silk sleeves.</p>
 
                     <div class="section-header">
-                        <span>🗺️ 3-Session Campaign Roadmap</span>
+                        <span>04 &bull; 3-Session Roadmap</span>
                         <span class="tag">10 Scenes</span>
                     </div>
-                    <div style="font-family:'Share Tech Mono', monospace; font-size:7.2pt; background:#f5f3ec; padding:6px 8px; border:1px solid #dcd7ca;">
-                        SESSION 1: THE WHITE CHASM (Exploration & Nature)<br>
-                        ├── Sc. 1: The Contract at Kiln-Hearth (Vow & Reliquary)<br>
-                        ├── Sc. 2: The Screaming Sirocco (Force of Nature: Glass Storm)<br>
-                        ├── Sc. 3: The Sinking Span (Collapsing Bridge & Saurs)<br>
-                        └── Sc. 4: The Stalker in the Ash (First Brush with Varek)<br><br>
-                        SESSION 2: THE IRON BASIN (Hazards & Lore)<br>
-                        ├── Sc. 5: The Alkali Sinks (Force of Nature: Boiling Lye)<br>
-                        ├── Sc. 6: Ambush in Siphon Canyon (Kiln-Scrap Cult)<br>
-                        └── Sc. 7: Tomb of the Stone Colossus (Ancient Titan Vault)<br><br>
-                        SESSION 3: CITADEL & THE TWIST (Climax & Moral Choice)<br>
-                        ├── Sc. 8: Blood upon Vitrified Ridge (Duel with Varek)<br>
-                        ├── Sc. 9: The Ivory Spire of Oasis-Nine (Gates & Blood Gutters)<br>
-                        └── Sc. 10: The Anima-Still Awakens (The Reveal & Revolt)
+                    <div class="roadmap-mono">
+                        <strong>SESSION 1: THE WHITE CHASM</strong> (Exploration &amp; Nature)<br>
+                        Sc.1 Kiln-Hearth &bull; Sc.2 Screaming Sirocco &bull; Sc.3 Sinking Span &bull; Sc.4 Varek<br>
+                        <strong>SESSION 2: THE IRON BASIN</strong> (Hazards &amp; Lore)<br>
+                        Sc.5 Alkali Sinks &bull; Sc.6 Siphon Canyon &bull; Sc.7 Stone Colossus<br>
+                        <strong>SESSION 3: THE CITADEL &amp; TRUTH</strong> (Climax &amp; Choice)<br>
+                        Sc.8 Vitrified Ridge &bull; Sc.9 Ivory Spire &bull; Sc.10 Anima-Still &amp; Crucible
+                    </div>
+                </div>
+            </div>
+
+            <!-- FULL-WIDTH PANORAMIC CAMPAIGN PLATE FILLING LOWER PAGE 1 -->
+            <div class="scene-hero-plate" style="margin-top: auto; margin-bottom: 7px;">
+                <div class="plate-frame">
+                    <img src="assets/img/campaign/campaign_cover_march.jpg" alt="Four wasteland mercenaries guarding a sealed white porcelain casket strapped to a pack-lizard crossing white ash flats toward an obsidian spire">
+                </div>
+                <div class="scene-img-caption">
+                    <span>The Long March Across the White Trench</span>
+                    <span>400 Leagues from Kiln-Hearth to Oasis-Nine</span>
+                </div>
+            </div>
+
+            <div class="footer-rule">
+                <span>Blast or Bust TTRPG &bull; Campaign Module: The Ash-Casket of Oasis-Nine</span>
+                <span>Page 1 / 12</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 2: SCENE 1 -->
+    <div class="page-container">
+        <div class="page-badge">Page 2 of 12 &bull; Session 1 &bull; Scene 1</div>
+        <div class="page">
+            <div class="section-header">
+                <span>Session 1: The White Chasm &bull; Opening Scene</span>
+                <span class="tag">Departure &amp; Foreshadowing</span>
+            </div>
+            <div class="scene-title-bar">
+                <h2>Scene 1: The Contract at Kiln-Hearth</h2>
+                <span class="scene-badge">Scene 1 &bull; Exploration</span>
+            </div>
+
+            <div class="scene-hero-plate">
+                <div class="plate-frame">
+                    <img src="assets/img/campaign/scene_1_kiln_hearth.jpg" alt="Scene 1: Envoy Caelen presenting the White Casket to bare-faced mercenaries in Kiln-Hearth">
+                </div>
+                <div class="scene-img-caption">
+                    <span>Subterranean Vault of the Black Amphora</span>
+                    <span>Envoy Caelen &amp; The Sealed White Casket</span>
+                </div>
+            </div>
+
+            <div class="read-aloud">
+                Kiln-Hearth chokes beneath the inverted bell of an ancient volcanic caldera, where subterranean basalt heat never dies. In the private vault of the Black Amphora, candlelight shines off Envoy Caelen's immaculate porcelain mask of a weeping angel traced in leaf gold. Across the basalt trestle rests a six-foot reliquary of flawless white porcelain bound in bronze hoops and vermilion talismans. Whenever your knuckles brush its flank, a rhythmic pulse vibrates through the stone like a caged bird. 'Four hundred leagues across the White Trench,' Caelen whispers. 'Protect Lady Sula with your breath and blood. Never unseal it beneath the sky.'
+            </div>
+
+            <div class="scene-lower-grid">
+                <div class="scene-col">
+                    <div class="info-panel">
+                        <h4>The Situation, Payment &amp; Cargo Specs</h4>
+                        <ul>
+                            <li><strong>Upfront Pay:</strong> 2 ceramic water-chits each (10 gallons filtered water or currency) plus lapis-stamped estate deeds for Oasis-Nine's First Terrace.</li>
+                            <li><strong>The Reliquary:</strong> 6.5 ft long, 280 lbs, strapped onto a reinforced sled drawn by two heavy horned toad-saurs.</li>
+                            <li><strong>Scrying Pane:</strong> A thick oval crystal window on the lid shows only churning white mist and faint glowing condensation inside.</li>
+                        </ul>
+                    </div>
+
+                    <div class="referee-box">
+                        <strong>Departure — Birth of the Clock:</strong> As the party ascends the spiral caldera road into the blinding white wastes, place a <strong>d4 Tension Die</strong> at the center of the table. Remind players of Caelen's taboo—and watch whether curiosity tempts them later.
+                    </div>
+                </div>
+
+                <div class="scene-col">
+                    <div class="clue-box">
+                        <strong>Foreshadowing Clue #1 (The Runic Sigils):</strong><br>
+                        Inspecting the bronze binding hoops (<strong>KNO 14+</strong>) reveals the carved glyphs are <em>not</em> prayers of divine healing or preservation—they are <strong>proto-sorcerous compression wards</strong> built to trap volatile spiritual essence and choke psychic leakage.
+                    </div>
+
+                    <div class="detail-inset-box">
+                        <div class="detail-inset-frame">
+                            <img src="assets/img/campaign/scene_1b_casket_sigils.jpg" alt="A scavenger peering closely at the sealed white porcelain reliquary, bronze hoops, and crimson wax sigils">
+                        </div>
+                        <div class="detail-inset-caption">
+                            <span>The Sealed Reliquary</span>
+                            <span>Porcelain &amp; Crimson Wax</span>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <div class="footer-rule">
                 <span>Blast or Bust TTRPG &bull; Campaign Module: The Ash-Casket of Oasis-Nine</span>
-                <span>Page 1 / 6</span>
+                <span>Page 2 / 12</span>
             </div>
         </div>
     </div>
 
-    <!-- PAGE 2: SESSION 1 (SCENES 1 & 2) -->
+    <!-- PAGE 3: SCENE 2 -->
     <div class="page-container">
-        <div class="page-badge">Page 2 of 6 &bull; Session 1: The White Chasm</div>
+        <div class="page-badge">Page 3 of 12 &bull; Session 1 &bull; Scene 2</div>
         <div class="page">
             <div class="section-header">
-                <span>SESSION 1: THE WHITE CHASM &bull; SCENE 1 & 2</span>
-                <span class="tag">Departure & Force of Nature</span>
+                <span>Session 1: The White Chasm &bull; Force of Nature</span>
+                <span class="tag">Catastrophic Weather Hazard</span>
+            </div>
+            <div class="scene-title-bar">
+                <h2>Scene 2: The Screaming Sirocco</h2>
+                <span class="scene-badge">Scene 2 &bull; Force of Nature</span>
             </div>
 
-            <div class="two-col">
-                <!-- SCENE 1 -->
-                <div class="scene-card">
-                    <div class="scene-card-header">
-                        <h3>Scene 1: Contract at Kiln-Hearth</h3>
-                        <span class="scene-badge">Scene 1 &bull; Exploration</span>
-                    </div>
-                    <div class="scene-img-box">
-                        <img src="assets/img/campaign/scene_1_kiln_hearth.jpg" alt="Scene 1: The Contract at Kiln-Hearth">
-                        <div class="scene-img-caption">
-                            <span>Kiln-Hearth Subterranean Vault</span>
-                            <span>The White Casket Presented</span>
-                        </div>
-                    </div>
-                    <div class="read-aloud">
-                        Kiln-Hearth chokes beneath an inverted volcanic caldera. In the private vault of the Black Amphora, Envoy Caelen's porcelain weeping-angel mask gleams in candle grease. Across the basalt trestle rests the six-foot White Casket, bound in warded bronze. A rhythmic pulse vibrates through the stone whenever touched. 'Four hundred leagues across the Alkali Trench,' Caelen whispers. 'Protect Lady Sula with your lives. Never unseal it beneath the sky.'
-                    </div>
-                    <div class="clue-box">
-                        <strong>Foreshadowing Clue #1 (Runic Inscriptions):</strong><br>
-                        Characters inspecting the bronze hoops (<strong>KNO 14+</strong>) realize the glyphs are <em>not</em> prayers of healing or bodily preservation. They are <strong>proto-sorcerous containment wards</strong> engineered to trap volatile spiritual essences.
-                    </div>
-                    <p style="margin:4px 0;"><strong>Departure:</strong> The party is given 2 ceramic water-chits each and deeds to terrace estates. As the toad-saurs haul the sled into the white wastes, place a <strong>d4 Tension Die</strong> at table center.</p>
+            <div class="scene-hero-plate">
+                <div class="plate-frame">
+                    <img src="assets/img/campaign/scene_2_screaming_sirocco.jpg" alt="Scene 2: Razor-glass dust gale engulfing the caravan in the Great Trench">
                 </div>
+                <div class="scene-img-caption">
+                    <span>The Great Alkali Trench</span>
+                    <span>500-Foot Wall of Vitrified Volcanic Glass</span>
+                </div>
+            </div>
 
-                <!-- SCENE 2 -->
-                <div class="scene-card">
-                    <div class="scene-card-header">
-                        <h3>Scene 2: The Screaming Sirocco</h3>
-                        <span class="scene-badge">Scene 2 &bull; Force of Nature</span>
-                    </div>
-                    <div class="scene-img-box">
-                        <img src="assets/img/campaign/scene_2_screaming_sirocco.jpg" alt="Scene 2: The Screaming Sirocco">
-                        <div class="scene-img-caption">
-                            <span>The Great Alkali Trench</span>
-                            <span>Catastrophic Glass Dust Gale</span>
-                        </div>
-                    </div>
-                    <div class="read-aloud">
-                        At noon on the fourth day, the sky turns the color of scorched copper. A metallic shriek rattles your teeth. From the north sweeps a five-hundred-foot wall of vitrified volcanic glass and white ash, chewing stone to powder. Your pack beasts bellow in terror as the sled begins to lift on the gale!
-                    </div>
+            <div class="read-aloud">
+                By the fourth day, the jagged red walls of the Great Trench close in like the ribs of a butchered titan. At noon, the sun turns the color of hammered copper and the wind stops dead. Then comes the sound—not a howl, but a metallic shriek rattling your teeth. From the north sweeps a five-hundred-foot wall of white ash and vitrified volcanic glass, chewing stone to powder. Your toad-saurs bellow in terror, digging hooked claws into gravel as the sled begins to lift on the rising gale!
+            </div>
 
+            <div class="scene-lower-grid">
+                <div class="scene-col">
                     <div class="statblock">
                         <div class="statblock-title">
                             <span>OBSTACLE: THE SCREAMING SIROCCO</span>
@@ -587,81 +511,144 @@
                         <div class="stat-meta">
                             <span class="stat-badge">Threshold: Hard (17+)</span>
                             <span class="stat-badge">HP: 26</span>
-                            <span class="stat-badge">Clocks: 3 Ticks</span>
+                            <span class="stat-badge">Clock: 3 Ticks</span>
                         </div>
-                        <p style="margin:2px 0;"><strong>Approaches:</strong> <strong>COS</strong> (bracing sled ropes, shielding mounts with cloaks and body weight) or <strong>WIT</strong> (discerning vortex eddies to steer into an undercut basalt cavern).</p>
-                        <p style="margin:2px 0; color:var(--brand-red-dark);"><strong>Counterattack (if Alive / on Bust):</strong> <em>Glass-Flayed Flesh</em>. Razor grit inflicts <strong>1d6 HP</strong> to actor and aiding allies (on a <strong>Bust</strong>, also step up Tension Die by 1 tier).</p>
-                        <p style="margin:2px 0;"><strong>Escalation Clock:</strong> Failed rounds add 1 tick. At 3 ticks, a pack strap snaps: lose 1 water chit or gear item into the abyss.</p>
+                        <p style="margin:3px 0;"><strong>Viable Approaches:</strong></p>
+                        <ul style="margin:2px 0 4px 0; padding-left:15px;">
+                            <li><strong>CON (Body Shield):</strong> Throwing oneself against sled ropes, driving iron pitons, shielding beasts with cloaks.</li>
+                            <li><strong>WIT (Wind-Reading):</strong> Discerning vortex eddies to steer the mounts into an undercut basalt cave.</li>
+                        </ul>
+                        <p style="margin:3px 0; color:var(--accent-dark);"><strong>Counterattack (if Alive / on Bust):</strong> <em>Glass-Flayed Flesh.</em> Razor grit penetrates wraps: <strong>1d6 HP</strong> to actor and all aiding allies (on <strong>Bust</strong>, step up Tension Die +1 tier).</p>
+                        <p style="margin:3px 0 0 0;"><strong>Escalation Clock:</strong> Rounds with 0 damage add 1 tick. At 3 ticks, a strap snaps: 1 waterskin or gear item vanishes into the gale.</p>
+                    </div>
+                </div>
+
+                <div class="scene-col">
+                    <div class="info-panel">
+                        <h4>The Environmental Danger</h4>
+                        <p style="margin:0;">This is the party's first true push-your-luck crisis: the Sirocco hits <strong>every aiding ally</strong> when it survives, punishing reckless teams while rewarding smart positioning (anchoring the sled early) and heroic Aid dice.</p>
+                    </div>
+
+                    <div class="detail-inset-box">
+                        <div class="detail-inset-frame">
+                            <img src="assets/img/campaign/scene_2b_basalt_shelter.jpg" alt="Mercentaries anchoring their pack-saur and sled beneath an undercut basalt cave during a copper dust storm">
+                        </div>
+                        <div class="detail-inset-caption">
+                            <span>Eye of the Sirocco</span>
+                            <span>Basalt Overhang Shelter</span>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <div class="footer-rule">
                 <span>Blast or Bust TTRPG &bull; Campaign Module: The Ash-Casket of Oasis-Nine</span>
-                <span>Page 2 / 6</span>
+                <span>Page 3 / 12</span>
             </div>
         </div>
     </div>
 
-    <!-- PAGE 3: SESSION 1 (SCENES 3 & 4) -->
+    <!-- PAGE 4: SCENE 3 -->
     <div class="page-container">
-        <div class="page-badge">Page 3 of 6 &bull; Session 1: The White Chasm</div>
+        <div class="page-badge">Page 4 of 12 &bull; Session 1 &bull; Scene 3</div>
         <div class="page">
             <div class="section-header">
-                <span>SESSION 1: THE WHITE CHASM &bull; SCENE 3 & 4</span>
-                <span class="tag">Beast Encounter & Nemesis Brush</span>
+                <span>Session 1: The White Chasm &bull; Chasm Crossing</span>
+                <span class="tag">Terrain &amp; Beast Encounter</span>
+            </div>
+            <div class="scene-title-bar">
+                <h2>Scene 3: The Sinking Span of the Chasm</h2>
+                <span class="scene-badge">Scene 3 &bull; Hybrid Hazard</span>
             </div>
 
-            <div class="two-col">
-                <!-- SCENE 3 -->
-                <div class="scene-card">
-                    <div class="scene-card-header">
-                        <h3>Scene 3: The Sinking Span</h3>
-                        <span class="scene-badge">Scene 3 &bull; Hazard & Beasts</span>
-                    </div>
-                    <div class="scene-img-box">
-                        <img src="assets/img/campaign/scene_3_chasm_bridge.jpg" alt="Scene 3: The Sinking Span of the Chasm">
-                        <div class="scene-img-caption">
-                            <span>The Broken Aqueduct Span</span>
-                            <span>Bone-Crested Carrion-Saurs</span>
-                        </div>
-                    </div>
-                    <div class="read-aloud">
-                        An eighty-foot chasm is crossed only by petrified timber flagstones suspended on colossal oxidized bronze chains. As the sled crosses, ancient timbers crack like gunshots. Drawn by the psychic hum of the Casket, three Bone-Crested Carrion-Saurs crawl up the sheer cliff face with snapping jaws!
-                    </div>
+            <div class="scene-hero-plate">
+                <div class="plate-frame">
+                    <img src="assets/img/campaign/scene_3_chasm_bridge.jpg" alt="Scene 3: Crumbling bronze-chained bridge besieged by Bone-Crested Carrion-Saurs">
+                </div>
+                <div class="scene-img-caption">
+                    <span>The Broken Aqueduct Span</span>
+                    <span>Bone-Crested Carrion-Saurs Rising</span>
+                </div>
+            </div>
 
+            <div class="read-aloud">
+                The trench terminates at an eighty-foot rift plunging into subterranean steam vents. The only passage is the Broken Aqueduct: petrified timber and ironwood flagstones suspended by colossal green-oxidized bronze chains. As the heavy toad-saurs lumber onto the span, ancient beams splinter like gunshots. Drawn by the rhythmic psychic hum of the White Casket, three Bone-Crested Carrion-Saurs scramble up the sheer cliff on hooked talons, jaws snapping for warm meat!
+            </div>
+
+            <div class="scene-lower-grid">
+                <div class="scene-col">
                     <div class="statblock">
                         <div class="statblock-title">
-                            <span>OBSTACLE: CRUMBLING SPAN & SAURS</span>
+                            <span>OBSTACLE: CRUMBLING SPAN &amp; SAURS</span>
                             <span>Hybrid</span>
                         </div>
                         <div class="stat-meta">
-                            <span class="stat-badge">Threshold: Mod (14+)</span>
+                            <span class="stat-badge">Threshold: Moderate (14+)</span>
                             <span class="stat-badge">HP: 22</span>
                         </div>
-                        <p style="margin:2px 0;"><strong>Approaches:</strong> <strong>STR / AGI</strong> (slashing saur tendons, leaping buckling spans) or <strong>KNO / PRE</strong> (re-tensioning bronze links via harmonic cantrips, roaring war-cries to terrify beasts).</p>
-                        <p style="margin:2px 0; color:var(--brand-red-dark);"><strong>Counterattack (if Alive / on Bust):</strong> <em>Snapping Link & Lunge</em>. A chain snaps; flying shrapnel deals <strong>1d8 HP damage</strong> and knocks character prone at the abyss edge.</p>
-                        <p style="margin:2px 0;"><strong>Aiding Rule:</strong> Perfect opportunity for players to sacrifice actions to lower threshold or grant rerolls!</p>
+                        <p style="margin:3px 0;"><strong>Viable Approaches:</strong></p>
+                        <ul style="margin:2px 0 4px 0; padding-left:15px;">
+                            <li><strong>STR / AGI:</strong> Hacking saur jaws, vaulting buckling planks, bracing the heavy sled shafts.</li>
+                            <li><strong>KNO / PRE:</strong> Re-tensioning oxidized bronze anchor links with cantrips or loosing battle roars that panic the pack.</li>
+                        </ul>
+                        <p style="margin:3px 0; color:var(--brand-red-dark);"><strong>Counterattack (if Alive / on Bust):</strong> <em>Snapping Bronze &amp; Maul.</em> A chain link ruptures: flying shrapnel and fangs deal <strong>1d8 HP</strong> and knock the target prone on the brink of the 80-foot drop.</p>
                     </div>
                 </div>
 
-                <!-- SCENE 4 -->
-                <div class="scene-card">
-                    <div class="scene-card-header">
-                        <h3>Scene 4: The Stalker in the Ash</h3>
-                        <span class="scene-badge">Scene 4 &bull; Nemesis Duel</span>
-                    </div>
-                    <div class="scene-img-box">
-                        <img src="assets/img/campaign/scene_4_varek_stalker.jpg" alt="Scene 4: The Stalker in the Ash">
-                        <div class="scene-img-caption">
-                            <span>Petrified Leviathan Cranium</span>
-                            <span>Varek's Midnight Warning</span>
-                        </div>
-                    </div>
-                    <div class="read-aloud">
-                        Camp is pitched inside the hollow skull of a petrified desert leviathan. At midnight, ward-stones crack. Striding through the ash comes Varek the Faceless: seven feet of soot-blackened soul-iron plate with a five-horned blind helm. He drags a greatsword blazing with cold corpse-light. 'You bleed for a lie, wanderers. Open the porcelain grave. Look upon the god you carry before you die for its hunger.'
+                <div class="scene-col">
+                    <div class="clue-box">
+                        <strong>Module 2 Tactical Highlight (Aiding Allies):</strong><br>
+                        Notice the threshold is accessible (<strong>14+</strong>), making this ideal for high-risk cooperation: let a Scout or Warrior brace the chains to grant Threshold Reduction or Damage Rerolls while risking shared Counterattacks!
                     </div>
 
+                    <div class="detail-inset-box">
+                        <div class="detail-inset-frame">
+                            <img src="assets/img/campaign/scene_3b_chain_snap.jpg" alt="A warrior bracing the heavy casket sled on splintering bridge planks as oxidized bronze chains snap and a carrion-saur lunges">
+                        </div>
+                        <div class="detail-inset-caption">
+                            <span>Snapping Iron Links</span>
+                            <span>Above the Salt Chasm</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-rule">
+                <span>Blast or Bust TTRPG &bull; Campaign Module: The Ash-Casket of Oasis-Nine</span>
+                <span>Page 4 / 12</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 5: SCENE 4 -->
+    <div class="page-container">
+        <div class="page-badge">Page 5 of 12 &bull; Session 1 &bull; Scene 4</div>
+        <div class="page">
+            <div class="section-header">
+                <span>Session 1: The White Chasm &bull; First Nemesis Brush</span>
+                <span class="tag">Session 1 Finale</span>
+            </div>
+            <div class="scene-title-bar">
+                <h2>Scene 4: The Stalker in the Ash</h2>
+                <span class="scene-badge">Scene 4 &bull; Nemesis Skirmish</span>
+            </div>
+
+            <div class="scene-hero-plate">
+                <div class="plate-frame">
+                    <img src="assets/img/campaign/scene_4_varek_stalker.jpg" alt="Scene 4: Varek the Faceless striding into camp beneath a petrified leviathan ribcage">
+                </div>
+                <div class="scene-img-caption">
+                    <span>Hollow Cranium of the Petrified Leviathan</span>
+                    <span>Varek's Midnight Warning</span>
+                </div>
+            </div>
+
+            <div class="read-aloud">
+                Night falls with crypt-like chill. Camp is pitched inside the hollow cranium of a petrified desert leviathan, its ivory sockets framing the dead sky. Without warning, warding stones sizzle and crack. Striding through the ash comes Varek the Faceless: seven feet of soot-blackened soul-iron plate topped by a seamless five-horned blind iron helm without eye-slits. He drags a greatsword blazing with cold blue corpse-fire. 'You bleed for a lie, wanderers. Open the porcelain grave before you die for its hunger.'
+            </div>
+
+            <div class="scene-lower-grid">
+                <div class="scene-col">
                     <div class="statblock">
                         <div class="statblock-title">
                             <span>BOSS: VAREK THE FACELESS (SKIRMISH)</span>
@@ -671,53 +658,69 @@
                             <span class="stat-badge">Threshold: Extreme (20+)</span>
                             <span class="stat-badge">HP: 18</span>
                         </div>
-                        <p style="margin:2px 0;"><strong>Approaches:</strong> <strong>STR / COS</strong> (parrying massive cleaves into bone pillars) or <strong>WIT / AGI</strong> (exploiting his sensory reliance on soul-auras to flank).</p>
-                        <p style="margin:2px 0; color:var(--brand-red-dark);"><strong>Counterattack (if Alive / on Bust):</strong> <em>Corpse-Fire Shockwave</em>. Rune-blade deals <strong>1d10 damage</strong> (HP or MP) and blasts target into the campfire.</p>
-                        <p style="margin:2px 0;"><strong>Withdrawal:</strong> At 0 HP, Varek hurls an alchemical smoke bomb: <em>'Turn back, or your bones will pave the temple.'</em></p>
+                        <p style="margin:3px 0;"><strong>Viable Approaches:</strong></p>
+                        <ul style="margin:2px 0 4px 0; padding-left:15px;">
+                            <li><strong>STR / CON:</strong> Parrying colossal vertical cleaves into petrified bone pillars.</li>
+                            <li><strong>WIT / AGI:</strong> Flanking his blind acoustic arcs and slicing pauldron binding straps.</li>
+                        </ul>
+                        <p style="margin:3px 0; color:var(--brand-red-dark);"><strong>Counterattack (if Alive / on Bust):</strong> <em>Soul-Fire Shockwave.</em> Blue runes discharge for <strong>1d10 damage</strong> (HP or MP) and hurl the target back into the embers.</p>
+                        <p style="margin:3px 0 0 0;"><strong>Withdrawal:</strong> At 0 HP he plants his blade: <em>'Turn back, or your bones will pave the temple gutters.'</em> He crushes a smoke globe and vanishes.</p>
                     </div>
+                </div>
+
+                <div class="scene-col">
                     <div class="referee-box">
-                        <strong>End of Session 1 Check:</strong> Roll the accumulated Tension Die on the Wasteland Threat Table and reset to d4!
+                        <strong>End of Session 1 Check:</strong> Varek is testing their resolve—he prefers they unseal the Casket willingly. As he disappears into the howling ash, <strong>roll the accumulated Tension Die on the Module 2 Wasteland Threat Table</strong> and reset it to <strong>d4</strong>!
+                    </div>
+
+                    <div class="detail-inset-box">
+                        <div class="detail-inset-frame">
+                            <img src="assets/img/campaign/scene_4b_varek_warning.jpg" alt="Varek the Faceless standing in soot-blackened plate and a seamless five-horned blind iron helm over a corpse-fire greatsword">
+                        </div>
+                        <div class="detail-inset-caption">
+                            <span>The Stalker's Warning</span>
+                            <span>Five-Horned Blind Helm</span>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <div class="footer-rule">
                 <span>Blast or Bust TTRPG &bull; Campaign Module: The Ash-Casket of Oasis-Nine</span>
-                <span>Page 3 / 6</span>
+                <span>Page 5 / 12</span>
             </div>
         </div>
     </div>
 
-    <!-- PAGE 4: SESSION 2 (SCENES 5 & 6) -->
+    <!-- PAGE 6: SCENE 5 -->
     <div class="page-container">
-        <div class="page-badge">Page 4 of 6 &bull; Session 2: The Iron Basin</div>
+        <div class="page-badge">Page 6 of 12 &bull; Session 2 &bull; Scene 5</div>
         <div class="page">
             <div class="section-header">
-                <span>SESSION 2: THE IRON BASIN &bull; SCENE 5 & 6</span>
-                <span class="tag">Caustic Flats & Canyon Ambush</span>
+                <span>Session 2: The Iron Basin &bull; Caustic Flats</span>
+                <span class="tag">Hazard &amp; Second Clue</span>
+            </div>
+            <div class="scene-title-bar">
+                <h2>Scene 5: The Alkali Sinks</h2>
+                <span class="scene-badge">Scene 5 &bull; Force of Nature</span>
             </div>
 
-            <div class="two-col">
-                <!-- SCENE 5 -->
-                <div class="scene-card">
-                    <div class="scene-card-header">
-                        <h3>Scene 5: The Alkali Sinks</h3>
-                        <span class="scene-badge">Scene 5 &bull; Force of Nature</span>
-                    </div>
-                    <div class="scene-img-box">
-                        <img src="assets/img/campaign/scene_5_alkali_sinks.jpg" alt="Scene 5: The Alkali Sinks">
-                        <div class="scene-img-caption">
-                            <span>The Blinding Alkali Flats</span>
-                            <span>Boiling Lye & Leaking Spirit-Blood</span>
-                        </div>
-                    </div>
-                    <div class="read-aloud">
-                        The salt flats stretch to infinity under a bleached sun. The ground feels sickeningly spongy. Sulfur fumaroles hiss, and beneath the thin crust boils a sea of caustic lye and quicksilver. The Casket shudders violently. From its bronze rim, a single drop of condensate oozes onto the salt. It is thick, iridescent, copper-smelling crimson fluid—spirit-blood—and where it falls, the lye smokes like brimstone.
-                    </div>
-                    <div class="clue-box">
-                        <strong>Foreshadowing Clue #2 (Metabolic Digestion):</strong><br>
-                        A healer or arcanist testing the fluid (<strong>WIT 14+</strong>) detects intense spiritual digestion. Whatever is inside is generating violent metaphysical waste-heat. A mortal maiden would be incinerated from the inside out.
-                    </div>
+            <div class="scene-hero-plate">
+                <div class="plate-frame">
+                    <img src="assets/img/campaign/scene_5_alkali_sinks.jpg" alt="Scene 5: Blinding alkali salt crust leaking crimson spirit-blood beneath steaming fissures">
+                </div>
+                <div class="scene-img-caption">
+                    <span>The Blinding Great Alkali Basin</span>
+                    <span>Boiling Caustic Lye &amp; Leaking Spirit-Blood</span>
+                </div>
+            </div>
+
+            <div class="read-aloud">
+                The trench opens into the Great Alkali Basin: a blinding expanse of white salt crust under a bleaching sun. Beneath your beasts' footpads, the crust feels sickeningly spongy, and sulfur fumaroles hiss above a subterranean sea of boiling caustic lye. Under midday heat, the Casket shudders violently as its cooling wards flicker. From beneath the bronze rim, a thick, iridescent, copper-smelling crimson drop oozes onto the salt—spirit-blood—and where it touches the lye, the crust smokes like ignited brimstone.
+            </div>
+
+            <div class="scene-lower-grid">
+                <div class="scene-col">
                     <div class="statblock">
                         <div class="statblock-title">
                             <span>OBSTACLE: THE BOILING ALKALI CRUST</span>
@@ -727,116 +730,218 @@
                             <span class="stat-badge">Threshold: Hard (17+)</span>
                             <span class="stat-badge">HP: 24</span>
                         </div>
-                        <p style="margin:2px 0;"><strong>Approaches:</strong> <strong>AGI</strong> (guiding beasts across narrow ridges) or <strong>WIT</strong> (reading subterranean shimmer to avoid quicksand pockets).</p>
-                        <p style="margin:2px 0; color:var(--brand-red-dark);"><strong>Counterattack (if Alive / on Bust):</strong> <em>Lye Geyser</em>. Acidic sludge erupts: deals <strong>1d8 HP damage</strong> and destroys 1 mundane item or waterskin.</p>
+                        <p style="margin:3px 0;"><strong>Viable Approaches:</strong></p>
+                        <ul style="margin:2px 0 4px 0; padding-left:15px;">
+                            <li><strong>AGI:</strong> Guiding pack-saurs briskly across narrow dormant salt ridges before fissures cave in.</li>
+                            <li><strong>WIT:</strong> Reading thermal shimmers and mineral coloration to map solid basalt stepping-stones.</li>
+                        </ul>
+                        <p style="margin:3px 0 0 0; color:var(--brand-red-dark);"><strong>Counterattack (if Alive / on Bust):</strong> <em>Lye Geyser.</em> Pressurized caustic sludge erupts underfoot: deals <strong>1d8 HP damage</strong> and destroys 1 waterskin or piece of armor strapping.</p>
                     </div>
                 </div>
 
-                <!-- SCENE 6 -->
-                <div class="scene-card">
-                    <div class="scene-card-header">
-                        <h3>Scene 6: Ambush in Siphon Canyon</h3>
-                        <span class="scene-badge">Scene 6 &bull; Cult Ambush</span>
-                    </div>
-                    <div class="scene-img-box">
-                        <img src="assets/img/campaign/scene_6_canyon_ambush.jpg" alt="Scene 6: Ambush in the Siphon Canyon">
-                        <div class="scene-img-caption">
-                            <span>Petrified Aqueduct Columns</span>
-                            <span>The Kiln-Scrap Cult Ambush</span>
-                        </div>
-                    </div>
-                    <div class="read-aloud">
-                        Siphon Canyon narrows into a red gorge lined with ancient aqueduct columns. High on maintenance ledges, scavengers wearing cracked ceramic masks mended with lead appear. 'The White Vessel!' their leader screeches. 'The Water-Eater is ours! Smelt the bronze! Drink its blood!' Clay jars shatter in blinding sheets of alchemical fire as boulders crash down!
+                <div class="scene-col">
+                    <div class="clue-box">
+                        <strong>Foreshadowing Clue #2 (Metabolic Digestion):</strong><br>
+                        Any Cleric, Arcanist, or healer testing the crimson condensate (<strong>WIT 14+</strong>) detects violent metaphysical waste-heat. Whatever lies inside is <strong>digesting spiritual force</strong>; a living mortal maiden would be incinerated from within.
                     </div>
 
-                    <div class="statblock">
-                        <div class="statblock-title">
-                            <span>OBSTACLE: KILN-SCRAP CANYON AMBUSH</span>
-                            <span>Ambush</span>
+                    <div class="detail-inset-box">
+                        <div class="detail-inset-frame">
+                            <img src="assets/img/campaign/scene_5b_spirit_blood.jpg" alt="A kneeling traveler inspecting luminous crimson spirit-blood steaming onto white salt crust from beneath the casket rim">
                         </div>
-                        <div class="stat-meta">
-                            <span class="stat-badge">Threshold: Mod (14+)</span>
-                            <span class="stat-badge">HP: 28</span>
+                        <div class="detail-inset-caption">
+                            <span>The First Leak</span>
+                            <span>Boiling Salt Crust</span>
                         </div>
-                        <p style="margin:2px 0;"><strong>Approaches:</strong> <strong>STR</strong> (clearing deadfalls, throwing javelins at ledges) or <strong>PRE</strong> (bellowing terrifying war-threats, breaking their fanatic zeal).</p>
-                        <p style="margin:2px 0; color:var(--brand-red-dark);"><strong>Counterattack (if Alive / on Bust):</strong> <em>Alchemical Fire-Pot</em>. Deals <strong>1d6 HP</strong> and inflicts <em>Burning</em> condition (disadvantage on physical checks until smothered).</p>
-                        <p style="margin:2px 0;"><strong>Interrogation Clue:</strong> Captives weep: <em>'It drinks people! In the old war, it drank three villages to fill the high fountains!'</em></p>
                     </div>
                 </div>
             </div>
 
             <div class="footer-rule">
                 <span>Blast or Bust TTRPG &bull; Campaign Module: The Ash-Casket of Oasis-Nine</span>
-                <span>Page 4 / 6</span>
+                <span>Page 6 / 12</span>
             </div>
         </div>
     </div>
 
-    <!-- PAGE 5: SESSION 2 & 3 (SCENES 7 & 8) -->
+    <!-- PAGE 7: SCENE 6 -->
     <div class="page-container">
-        <div class="page-badge">Page 5 of 6 &bull; The Titan's Tomb & The Ridge Duel</div>
+        <div class="page-badge">Page 7 of 12 &bull; Session 2 &bull; Scene 6</div>
         <div class="page">
             <div class="section-header">
-                <span>THE TITAN'S TOMB & THE NEMESIS CLIMAX &bull; SCENE 7 & 8</span>
-                <span class="tag">Ancient Arcanotech & Boss Duel</span>
+                <span>Session 2: The Iron Basin &bull; Gorge Kill-Zone</span>
+                <span class="tag">Cult Ambush &amp; Interrogation</span>
+            </div>
+            <div class="scene-title-bar">
+                <h2>Scene 6: Ambush in Siphon Canyon</h2>
+                <span class="scene-badge">Scene 6 &bull; Hostile Ambush</span>
             </div>
 
-            <div class="two-col">
-                <!-- SCENE 7 -->
-                <div class="scene-card">
-                    <div class="scene-card-header">
-                        <h3>Scene 7: Tomb of Stone Colossus</h3>
-                        <span class="scene-badge">Scene 7 &bull; Exploration</span>
-                    </div>
-                    <div class="scene-img-box">
-                        <img src="assets/img/campaign/scene_7_stone_colossus.jpg" alt="Scene 7: The Tomb of the Stone Colossus">
-                        <div class="scene-img-caption">
-                            <span>The Slumbering Titan's Ribcage</span>
-                            <span>Aurichalcum Conduits & Vault Portal</span>
-                        </div>
-                    </div>
-                    <div class="read-aloud">
-                        You take refuge in the hollow ribcage of the Slumbering Titan—a 200-foot stone golem carved by the First Builders. Along granite pillars run conduits of liquid glowing aurichalcum. Deep in the sternum chamber, the way north is barred by a massive circular vault door covered in spinning runic rings beside an ancient offering altar.
-                    </div>
-                    <div class="clue-box">
-                        <strong>Foreshadowing Clue #3 (Ancient Inscription):</strong><br>
-                        Deciphering the pedestal hieroglyphs (<strong>KNO 14+</strong>) yields the terrible truth:<br>
-                        <em>“VESSEL MODEL IX: REVERSE-ENTROPIC ALAMBIC. TRANSFORMS LIVING HUMORS AND ANIMA-FORCE INTO PURE HYDRAULIC ELEMENT. ONE SOUL PER THOUSAND AMPHORAE.”</em>
-                    </div>
+            <div class="scene-hero-plate">
+                <div class="plate-frame">
+                    <img src="assets/img/campaign/scene_6_canyon_ambush.jpg" alt="Scene 6: Kiln-Scrap fanatics hurling alchemical fire-pots from Siphon Canyon ledges">
+                </div>
+                <div class="scene-img-caption">
+                    <span>Petrified Aqueducts of Siphon Canyon</span>
+                    <span>The Desperate Kiln-Scrap Raiders</span>
+                </div>
+            </div>
+
+            <div class="read-aloud">
+                To bypass the central boiling sinks, your route threads Siphon Canyon: a deep sandstone gorge flanked by towering petrified aqueduct pillars. A whistle echoes off red stone. High on ruined catwalks appear the Kiln-Scrap raiders—desperate, unmasked ash-dwellers whose sun-blackened cheeks bear ritual scars of falling teardrops beneath ragged headwraps. 'The White Vessel!' their leader screeches, hefting a hooked polearm. 'The Water-Eater is ours! Smelt the bronze! Drink its blood!' Clay jars burst into white alchemical fire as boulders seal the gorge!
+            </div>
+
+            <div class="scene-lower-grid">
+                <div class="scene-col">
                     <div class="statblock">
                         <div class="statblock-title">
-                            <span>OBSTACLE: THE TITAN’S WARDED PORTAL</span>
+                            <span>OBSTACLE: KILN-SCRAP CANYON AMBUSH</span>
+                            <span>Ambush</span>
+                        </div>
+                        <div class="stat-meta">
+                            <span class="stat-badge">Threshold: Moderate (14+)</span>
+                            <span class="stat-badge">HP: 28</span>
+                        </div>
+                        <p style="margin:3px 0;"><strong>Viable Approaches:</strong></p>
+                        <ul style="margin:2px 0 4px 0; padding-left:15px;">
+                            <li><strong>STR:</strong> Heaving fallen boulders clear of the sled wheels or hurling heavy javelins up onto catwalks.</li>
+                            <li><strong>PRE:</strong> Bellowing intimidating battle cries or invoking Oasis-Nine's dread authority to shatter fanatic morale.</li>
+                        </ul>
+                        <p style="margin:3px 0 0 0; color:var(--brand-red-dark);"><strong>Counterattack (if Alive / on Bust):</strong> <em>Alchemical Fire-Pot.</em> Clinging chemical blaze deals <strong>1d6 HP</strong> and inflicts <em>Burning</em> (disadvantage on Physical checks until smothered).</p>
+                    </div>
+                </div>
+
+                <div class="scene-col">
+                    <div class="clue-box">
+                        <strong>Interrogation Opportunity (Live Captives):</strong><br>
+                        If any raider is taken alive, they weep openly with terror: <em>“We only wanted to destroy it! It drinks people! In the old drought-war, it drank three whole villages dry to fill the high fountains of the masked masters!”</em>
+                    </div>
+
+                    <div class="detail-inset-box">
+                        <div class="detail-inset-frame">
+                            <img src="assets/img/campaign/scene_6b_captive_raider.jpg" alt="A captured bare-faced desert raider pointing toward the white casket while two caravan scouts interrogate him">
+                        </div>
+                        <div class="detail-inset-caption">
+                            <span>Captured Raider</span>
+                            <span>Fear of the Vessel</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-rule">
+                <span>Blast or Bust TTRPG &bull; Campaign Module: The Ash-Casket of Oasis-Nine</span>
+                <span>Page 7 / 12</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 8: SCENE 7 -->
+    <div class="page-container">
+        <div class="page-badge">Page 8 of 12 &bull; Session 2 &bull; Scene 7</div>
+        <div class="page">
+            <div class="section-header">
+                <span>Session 2: The Iron Basin &bull; First Builders Vault</span>
+                <span class="tag">Session 2 Finale &amp; Clue #3</span>
+            </div>
+            <div class="scene-title-bar">
+                <h2>Scene 7: Tomb of the Stone Colossus</h2>
+                <span class="scene-badge">Scene 7 &bull; Ancient Sorcery</span>
+            </div>
+
+            <div class="scene-hero-plate">
+                <div class="plate-frame">
+                    <img src="assets/img/campaign/scene_7_stone_colossus.jpg" alt="Scene 7: Inside the ribbed stone vault of the fallen Titan with molten gold conduits">
+                </div>
+                <div class="scene-img-caption">
+                    <span>Sternum Chamber of the Slumbering Titan</span>
+                    <span>Aurichalcum Conduits &amp; Spinning Vault Portal</span>
+                </div>
+            </div>
+
+            <div class="read-aloud">
+                Fleeing the canyon heat, you take shelter inside the half-buried remains of an ancient wonder: the Slumbering Titan, a two-hundred-foot stone golem jutting from the cliff like a petrified cathedral. Within its cold, brass-scented ribs, intricate veins of molten glowing aurichalcum paint gold across the granite floor. Deep in the sternum chamber, the north passage is barred by a monumental circular vault door of spinning runic rings beside an offering altar—and as the Casket draws near, both altar and reliquary flare in violent recognition!
+            </div>
+
+            <div class="scene-lower-grid">
+                <div class="scene-col">
+                    <div class="statblock">
+                        <div class="statblock-title">
+                            <span>OBSTACLE: THE TITAN'S WARDED PORTAL</span>
                             <span>Sorcery</span>
                         </div>
                         <div class="stat-meta">
                             <span class="stat-badge">Threshold: Hard (17+)</span>
                             <span class="stat-badge">HP: 20</span>
                         </div>
-                        <p style="margin:2px 0;"><strong>Approaches:</strong> <strong>KNO</strong> (harmonic ring sequence) or <strong>STR / COS</strong> (heaving calcified counterweights).</p>
-                        <p style="margin:2px 0; color:var(--brand-red-dark);"><strong>Counterattack (if Alive / on Bust):</strong> <em>Arcane Backlash</em>. Golden lightning arcs for <strong>1d8 MP damage</strong> (and steps up the Tension Die on a <strong>Bust</strong>)!</p>
+                        <p style="margin:3px 0;"><strong>Viable Approaches:</strong></p>
+                        <ul style="margin:2px 0 4px 0; padding-left:15px;">
+                            <li><strong>KNO:</strong> Deciphering the harmonic ring alignment to disarm the vault locks safely.</li>
+                            <li><strong>STR / CON:</strong> Jamming iron crowbars into pulleys and heaving against millennia of calcification.</li>
+                        </ul>
+                        <p style="margin:3px 0 0 0; color:var(--brand-red-dark);"><strong>Counterattack (if Alive / on Bust):</strong> <em>Arcane Backlash.</em> Golden aurichalcum arcs for <strong>1d8 MP damage</strong> and steps up the Tension Die!</p>
                     </div>
+
                     <div class="referee-box">
-                        <strong>End of Session 2 Check:</strong> Roll the Tension Die and reset to d4!
+                        <strong>End of Session 2 Check:</strong> Once the portal grinds open, <strong>roll the Tension Die on the Wasteland Threat Table</strong> and reset it to <strong>d4</strong> before Session 3 begins!
                     </div>
                 </div>
 
-                <!-- SCENE 8 -->
-                <div class="scene-card">
-                    <div class="scene-card-header">
-                        <h3>Scene 8: Blood on Vitrified Ridge</h3>
-                        <span class="scene-badge">Scene 8 &bull; Boss Climax</span>
-                    </div>
-                    <div class="scene-img-box">
-                        <img src="assets/img/campaign/scene_8_vitrified_ridge_duel.jpg" alt="Scene 8: Blood upon the Vitrified Ridge">
-                        <div class="scene-img-caption">
-                            <span>The Vitrified Obsidian Ridge</span>
-                            <span>The Final Stand of Varek</span>
-                        </div>
-                    </div>
-                    <div class="read-aloud">
-                        You crest a ridge of black obsidian glass overlooking the white towers of Oasis-Nine. Waiting at the apex stands Varek the Faceless, greatsword driven into the glass. 'You carried a slaughterhouse across the desert and called it devotion. If your eyes will not open, my blade will open them. The machine dies today—or you die defending it.'
+                <div class="scene-col">
+                    <div class="clue-box">
+                        <strong>Foreshadowing Clue #3 (The Altar Translation):</strong><br>
+                        Translating the pedestal hieroglyphs (<strong>KNO 14+</strong>) yields the undeniable truth:<br>
+                        <em>“VESSEL ARCHETYPE IX: REVERSE-ENTROPIC ALAMBIC. TRANSFORMS LIVING HUMORS AND ANIMA-FORCE INTO PURE HYDRAULIC ELEMENT. ONE SOUL PER THOUSAND AMPHORAE.”</em>
                     </div>
 
+                    <div class="detail-inset-box">
+                        <div class="detail-inset-frame">
+                            <img src="assets/img/campaign/scene_7b_altar_glyphs.jpg" alt="An arcanist studying glowing aurichalcum pedestal glyphs reacting beside the sealed white casket">
+                        </div>
+                        <div class="detail-inset-caption">
+                            <span>The Forgotten Fresco</span>
+                            <span>Altar of the Stone Titan</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-rule">
+                <span>Blast or Bust TTRPG &bull; Campaign Module: The Ash-Casket of Oasis-Nine</span>
+                <span>Page 8 / 12</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 9: SCENE 8 -->
+    <div class="page-container">
+        <div class="page-badge">Page 9 of 12 &bull; Session 3 &bull; Scene 8</div>
+        <div class="page">
+            <div class="section-header">
+                <span>Session 3: Citadel &amp; Truth &bull; The Nemesis Climax</span>
+                <span class="tag">Tragic Boss Duel</span>
+            </div>
+            <div class="scene-title-bar">
+                <h2>Scene 8: Blood upon the Vitrified Ridge</h2>
+                <span class="scene-badge">Scene 8 &bull; Boss Climax</span>
+            </div>
+
+            <div class="scene-hero-plate">
+                <div class="plate-frame">
+                    <img src="assets/img/campaign/scene_8_vitrified_ridge_duel.jpg" alt="Scene 8: Desperate duel against Varek the Faceless upon black obsidian glass overlooking Oasis-Nine">
+                </div>
+                <div class="scene-img-caption">
+                    <span>The Obsidian Ridge Above Oasis-Nine</span>
+                    <span>The Final Stand of Varek the Faceless</span>
+                </div>
+            </div>
+
+            <div class="read-aloud">
+                You crest the Vitrified Ridge: a jagged blade of black obsidian glass overlooking the distant ivory spires and emerald terraces of Oasis-Nine. Waiting alone at the narrow apex stands Varek the Faceless, his greatsword sunk deep into black glass while his tattered mantle snaps in the gale. A mournful hymn hums inside his five-horned blind helm as cold corpse-light flares. 'Here your journey ends,' he rumbles. 'You carried a slaughterhouse across the desert and called it devotion. If your eyes will not open, my blade will open them.'
+            </div>
+
+            <div class="scene-lower-grid">
+                <div class="scene-col">
                     <div class="statblock">
                         <div class="statblock-title">
                             <span>BOSS: VAREK THE FACELESS (UNLEASHED)</span>
@@ -847,120 +952,251 @@
                             <span class="stat-badge">HP: 35</span>
                             <span class="stat-badge">MP: 20</span>
                         </div>
-                        <p style="margin:2px 0;"><strong>Approaches:</strong> <strong>STR / AGI</strong> (slipping past cleaves to strike knee joints) or <strong>PRE / KNO</strong> (invoking temple oaths, naming his dead daughter, unbinding his cloak wards).</p>
-                        <p style="margin:2px 0; color:var(--brand-red-dark);"><strong>Counterattack (if Alive / on Bust):</strong> <em>Soul-Cleaving Brand</em>. White-hot corpse fire deals <strong>2d8 damage</strong> (HP or MP) and <strong>permanently shatters 1 weapon/shield</strong>!</p>
+                        <p style="margin:3px 0;"><strong>Viable Approaches:</strong></p>
+                        <ul style="margin:2px 0 4px 0; padding-left:15px;">
+                            <li><strong>STR / AGI:</strong> Sliding across slick obsidian beneath horizontal sweeps to strike knee joints.</li>
+                            <li><strong>PRE / KNO:</strong> Invoking old temple paladin oaths, naming his lost daughter, or unbinding his armor's soul-wards.</li>
+                        </ul>
+                        <p style="margin:3px 0 0 0; color:var(--brand-red-dark);"><strong>Counterattack (if Alive / on Bust):</strong> <em>Soul-Cleaving Brand.</em> White-hot corpse fire deals <strong>2d8 damage</strong> (HP or MP) and <strong>permanently shatters 1 weapon or shield</strong>!</p>
                     </div>
+                </div>
+
+                <div class="scene-col">
                     <div class="referee-box">
-                        <strong>The Dying Revelation:</strong> Collapsing at 0 HP, Varek grips a player's arm: <em>“Break the seals... look into the cradle before you give it to Orhan... Do not let them feed her name to the fire...”</em>
+                        <strong>The Dying Revelation (At 0 HP):</strong><br>
+                        Varek drops onto one knee, blood pooling on dark glass. Gripping the nearest hero's forearm, he rasps: <em>“Listen to me... not their lies... When you reach the high hall, look into the cradle before you give it to Orhan... Do not let them feed another child's name to the fire... Break the still...”</em>
+                    </div>
+
+                    <div class="detail-inset-box">
+                        <div class="detail-inset-frame">
+                            <img src="assets/img/campaign/scene_8b_varek_fallen.jpg" alt="Mortally wounded Varek kneeling upon black obsidian glass and gripping a mercenary's forearm beneath smoky sunset skies" style="object-position: center 35%;">
+                        </div>
+                        <div class="detail-inset-caption">
+                            <span>Varek's Final Plea</span>
+                            <span>The Dying Revelation</span>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <div class="footer-rule">
                 <span>Blast or Bust TTRPG &bull; Campaign Module: The Ash-Casket of Oasis-Nine</span>
-                <span>Page 5 / 6</span>
+                <span>Page 9 / 12</span>
             </div>
         </div>
     </div>
 
-    <!-- PAGE 6: SESSION 3 (SCENES 9 & 10) & THE MORAL CRUCIBLE -->
+    <!-- PAGE 10: SCENE 9 -->
     <div class="page-container">
-        <div class="page-badge">Page 6 of 6 &bull; The Citadel & The Moral Crucible</div>
-        <div class="page page-6">
+        <div class="page-badge">Page 10 of 12 &bull; Session 3 &bull; Scene 9</div>
+        <div class="page">
             <div class="section-header">
-                <span>SESSION 3: THE CITADEL & THE SHATTERED TRUTH &bull; SCENE 9 & 10</span>
-                <span class="tag">The Grand Twist & Resolution</span>
+                <span>Session 3: Citadel &amp; Truth &bull; The Mirage of Civilization</span>
+                <span class="tag">Arrival &amp; Infiltration</span>
+            </div>
+            <div class="scene-title-bar">
+                <h2>Scene 9: The Ivory Spire of Oasis-Nine</h2>
+                <span class="scene-badge">Scene 9 &bull; Citadel Gates</span>
             </div>
 
-            <div class="two-col">
-                <!-- SCENE 9 -->
-                <div class="scene-card">
-                    <div class="scene-card-header">
-                        <h3>Scene 9: The Ivory Spire</h3>
-                        <span class="scene-badge">Scene 9 &bull; Citadel Gates</span>
+            <div class="scene-hero-plate">
+                <div class="plate-frame">
+                    <img src="assets/img/campaign/scene_9_oasis_nine_gates.jpg" alt="Scene 9: Masked Prelate Orhan welcoming travelers above unmasked kiln-slaves in the mud trenches">
+                </div>
+                <div class="scene-img-caption">
+                    <span>Monumental Alabaster Gates of Oasis-Nine</span>
+                    <span>High Prelate Orhan's Welcome Above the Mud Gutters</span>
+                </div>
+            </div>
+
+            <div class="read-aloud">
+                The gates of Oasis-Nine rise in arches of mammoth-bone and white alabaster, framing gardens of purple bougainvillea, cold marble baths, and nobles in feathered cloaks and golden masks. Yet your eyes drop to the gutters outside the walls: thousands of emaciated, bare-faced kiln-slaves toil in filthy mud trenches beneath overseer whips. Descending the grand marble steps comes High Prelate Orhan in white spidersilk robes, his lapis-inlaid smiling porcelain mask tilted in benediction: 'Blessed guardians, bring the Holy Maiden into the Inner Sanctum. Today, the heavens open!'
+            </div>
+
+            <div class="scene-lower-grid">
+                <div class="scene-col">
+                    <div class="info-panel" style="flex: 0 0 auto;">
+                        <h4>The Reception &amp; The Liturgy Excuse</h4>
+                        <p style="margin:0 0 4px 0;">Orhan hands over heavy velvet pouches of stamped platinum and sealed First Terrace estate deeds. He then insists only consecrated priests may escort the Casket inside for the "Awakening Liturgy," inviting you to feast outside.</p>
                     </div>
-                    <div class="scene-img-box">
-                        <img src="assets/img/campaign/scene_9_oasis_nine_gates.jpg" alt="Scene 9: The Ivory Spire of Oasis-Nine">
-                        <div class="scene-img-caption">
-                            <span>The Monumental Alabaster Gates</span>
-                            <span>Prelate Orhan's Welcome & Blood Gutters</span>
-                        </div>
-                    </div>
-                    <div class="read-aloud">
-                        Oasis-Nine is a paradise of spiraling white towers and cold aqueducts. Outside the alabaster walls, thousands of emaciated, maskless kiln-slaves toil in mud trenches under overseer whips. High Prelate Orhan descends the grand marble steps in white spidersilk robes and a lapis-inlaid smiling porcelain mask: 'Blessed guardians, bring the Holy Maiden to the Inner Sanctum!'
-                    </div>
+
                     <div class="referee-box">
-                        <strong>The Suspicion (WIT 14+):</strong> Through the sanctum grates, characters spot no royal cushions. Instead, executioners carry bronze chains, vinegar sponges, and blood drainage basins surrounding a sunken drain-pit.
+                        <strong>The Suspicion (WIT 14+ or Peering Through Bronze Grates):</strong>
+                        <ul style="margin:3px 0 0 0; padding-left:15px;">
+                            <li>No handmaidens, flowers, or royal cushions enter the Sanctum.</li>
+                            <li>Instead, four temple executioners carry <strong>thick bronze chains</strong>, <strong>embalming vinegar sponges</strong>, and <strong>metal drainage basins</strong>.</li>
+                            <li>In the center of the marble floor gapes an iron drain ringed by scrubbed dark blood-gutters.</li>
+                        </ul>
                     </div>
                 </div>
 
-                <!-- SCENE 10 -->
-                <div class="scene-card">
-                    <div class="scene-card-header">
-                        <h3>Scene 10: The Anima-Still Awakens</h3>
-                        <span class="scene-badge">Scene 10 &bull; Climax</span>
-                    </div>
-                    <div class="scene-img-box">
-                        <img src="assets/img/campaign/scene_10_anima_still_reveal.jpg" alt="Scene 10: The Anima-Still Awakens">
-                        <div class="scene-img-caption">
-                            <span>The Sacrificial Inner Sanctum</span>
-                            <span>The Soul-Crucible Revealed</span>
+                <div class="scene-col">
+                    <div class="detail-inset-box" style="margin-top:0; flex:1;">
+                        <div class="detail-inset-frame" style="flex: 1; height: auto; aspect-ratio: auto;">
+                            <img src="assets/img/campaign/scene_9b_sanctum_grates.jpg" alt="Hidden execution chamber beneath Oasis-Nine with iron drainage grates, heavy bronze chains, and brass drainage basins">
+                        </div>
+                        <div class="detail-inset-caption">
+                            <span>Beneath the Marble Floor</span>
+                            <span>Chains &amp; Drainage Grates</span>
                         </div>
                     </div>
-                    <div class="read-aloud">
-                        The porcelain lid is swung wide. There is no maiden inside. Resting upon the purple velvet cradle is a monstrous apparatus of spun gold, crystal alembics, and razor-tipped extraction needles: The Anima-Still. Priests drag forward two shivering teenage kiln-slaves in bronze collars. Prelate Orhan looks calmly at your drawn blades: 'Did you think heaven poured water upon this dead earth? Take your gold, put on your golden masks, and walk away.'
+                </div>
+            </div>
+
+            <div class="footer-rule">
+                <span>Blast or Bust TTRPG &bull; Campaign Module: The Ash-Casket of Oasis-Nine</span>
+                <span>Page 10 / 12</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 11: SCENE 10 -->
+    <div class="page-container">
+        <div class="page-badge">Page 11 of 12 &bull; Session 3 &bull; Scene 10</div>
+        <div class="page">
+            <div class="section-header">
+                <span>Session 3: Citadel &amp; Truth &bull; The Grand Climax</span>
+                <span class="tag">The Reveal &amp; Final Combat</span>
+            </div>
+            <div class="scene-title-bar">
+                <h2>Scene 10: The Anima-Still Awakens</h2>
+                <span class="scene-badge">Scene 10 &bull; Grand Climax</span>
+            </div>
+
+            <div class="scene-hero-plate">
+                <div class="plate-frame">
+                    <img src="assets/img/campaign/scene_10_anima_still_reveal.jpg" alt="Scene 10: The opened White Casket revealing the spun-gold and cyan crystal Anima-Still">
+                </div>
+                <div class="scene-img-caption">
+                    <span>The Sacrificial Inner Sanctum</span>
+                    <span>The Soul-Crucible Laid Bare</span>
+                </div>
+            </div>
+
+            <div class="read-aloud">
+                Breaking open the bronze doors or scaling the high balconies, you enter a sanctum choked with shroud-thick incense. The porcelain lid is flung wide. No maiden sleeps within. Upon the purple cradle rests a monstrous alembic of spun gold, glass retorts, and razor-tipped cyan needles: The Anima-Still. Guards drag forward two shivering, unmasked teenage kiln-slaves in iron collars while hooded acolytes lift the spinal needles. High Prelate Orhan faces your blades calmly through his smiling porcelain mask: 'Did you imagine heaven poured water upon this dead earth? Take your gold, put on your golden masks, and walk away.'
+            </div>
+
+            <div class="scene-lower-grid">
+                <div class="scene-col">
+                    <div class="statblock">
+                        <div class="statblock-title">
+                            <span>CLIMAX: ORHAN &amp; TEMPLE GUARD</span>
+                            <span>Final Boss</span>
+                        </div>
+                        <div class="stat-meta">
+                            <span class="stat-badge">Threshold: Extreme (19+)</span>
+                            <span class="stat-badge">HP: 32</span>
+                        </div>
+                        <p style="margin:3px 0;"><strong>Viable Approaches (if Option B Chosen):</strong></p>
+                        <ul style="margin:2px 0 4px 0; padding-left:15px;">
+                            <li><strong>STR / AGI:</strong> Cutting past bronze halberds to vault the pit and strike Orhan's silk vestments.</li>
+                            <li><strong>KNO / WIT:</strong> Shattering crystal pressure conduits on the Anima-Still to detonate the machine from within.</li>
+                        </ul>
+                        <p style="margin:3px 0 0 0; color:var(--brand-red-dark);"><strong>Counterattack (if Alive / on Bust):</strong> <em>Lapis Sunfire &amp; Halberds.</em> Orhan's ring unleashes golden flame for <strong>2d10 HP damage</strong>!</p>
+                    </div>
+                </div>
+
+                <div class="scene-col">
+                    <div class="referee-box">
+                        <strong>The Pivot Moment:</strong> Pause narration right here and place the choice squarely in the players' hands. Orhan offers instant aristocratic immortality (<em>Option A</em>); Varek's dying plea demands the machine burn (<em>Option B</em>). Turn to <strong>Page 12</strong> to resolve the Moral Crucible!
+                    </div>
+
+                    <div class="detail-inset-box">
+                        <div class="detail-inset-frame">
+                            <img src="assets/img/campaign/scene_10b_orhan_offer.jpg" alt="High Prelate Orhan in his smiling white porcelain mask extending gleaming golden masks before the smoking Anima-Still" style="object-position: center 22%;">
+                        </div>
+                        <div class="detail-inset-caption">
+                            <span>Orhan's Bargain</span>
+                            <span>Gold &amp; Smiling Masks</span>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- THE MORAL CRUCIBLE -->
-            <div class="section-header">
-                <span>⚖️ THE MORAL CRUCIBLE: THE FINAL FATE OF OASIS-NINE</span>
-                <span class="tag">Player Choice</span>
+            <div class="footer-rule">
+                <span>Blast or Bust TTRPG &bull; Campaign Module: The Ash-Casket of Oasis-Nine</span>
+                <span>Page 11 / 12</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 12: MORAL CRUCIBLE & REFEREE QUICK-REFERENCE MATRIX -->
+    <div class="page-container">
+        <div class="page-badge">Page 12 of 12 &bull; Moral Crucible &amp; Referee Quick-Reference</div>
+        <div class="page">
+            <div class="section-header" style="margin-bottom: 8px;">
+                <span>Epilogues &amp; Decision &bull; The Moral Crucible of Oasis-Nine</span>
+                <span class="tag">Campaign Finale</span>
             </div>
 
-            <div class="two-col" style="margin-top:6px;">
-                <div style="background:#fcf9f2; border:1px solid #d4af37; padding:8px; border-radius:2px;">
-                    <h4 style="color:#8b6914; margin:0 0 4px 0;">OPTION A: The Aristocratic Compromise (Cynical Survival)</h4>
-                    <p style="font-size:7.6pt; margin:0 0 4px 0;">The players take their bags of platinum, estate deeds, and turn their backs. The needles pierce the children's spines; the crucible flares cyan, and fountains gush with fresh water.</p>
-                    <p style="font-size:7.6pt; margin:0; font-style:italic;"><strong>Epilogue:</strong> Orhan places Smiling Golden Masks over their faces. They are now immortal lords of the oasis—living in luxury bought with the screams of the dead.</p>
+            <div class="two-col" style="margin-bottom: 10px;">
+                <!-- OPTION A -->
+                <div style="background:#FAF5E6; border:1px solid var(--ochre); border-left:3.5px solid var(--ochre); padding:8px 10px; border-radius:2px; display:flex; flex-direction:column; gap:6px;">
+                    <h4 style="color:var(--ochre-dark); margin:0; font-size:9.8pt;">OPTION A: The Aristocratic Compromise</h4>
+                    <div class="detail-inset-box" style="margin-top:0;">
+                        <div class="detail-inset-frame" style="height: 38mm; aspect-ratio: auto;">
+                            <img src="assets/img/campaign/epilogue_a_golden_masks.jpg" alt="High Prelate Orhan crowning bowed travelers with golden porcelain masks beside flowing lion fountains in Oasis-Nine" style="object-position: center 35%;">
+                        </div>
+                        <div class="detail-inset-caption">
+                            <span>Cynical Survival &bull; Golden Masks</span>
+                            <span>Epilogue A</span>
+                        </div>
+                    </div>
+                    <p style="font-size:8.2pt; margin:0; line-height:1.38;">The players sheath their weapons, take their heavy bags of platinum and estate deeds, and turn their backs. Behind them, the spinal needles plunge home. The Anima-Still roars with blinding cyan soul-fire, and cheers rise outside as fresh spring water gushes from the marble lions.</p>
+                    <p style="font-size:8.1pt; margin:0; font-style:italic; line-height:1.36;"><strong>Ending Scene:</strong> High Prelate Orhan personally places <strong>Smiling Golden Porcelain Masks</strong> over the adventurers' faces. They become immortal lords of the oasis—living in silk luxury while knowing every cool cup tastes of the children in the pit.</p>
                 </div>
 
-                <div style="background:#fbf3f2; border:1px solid var(--brand-red); padding:8px; border-radius:2px;">
-                    <h4 style="color:var(--brand-red-dark); margin:0 0 4px 0;">OPTION B: Shattering the Soul-Crucible (The Rebel’s Blast)</h4>
-                    <p style="font-size:7.6pt; margin:0 0 4px 0;">The party attacks Prelate Orhan and the Temple Guard (<strong>Threshold: Extreme 19+ | HP: 32</strong>). Counterattack (if alive / on bust) deals <strong>2d10 HP</strong> from lapis sunfire.</p>
-                    <p style="font-size:7.6pt; margin:0; font-style:italic;"><strong>Epilogue:</strong> The machine shatters into crystal shards. Fountains dry up; slaves rise in revolt. The party flees into the dunes as outlaws, bearing Varek's five-horned iron helm as a sacred relic.</p>
+                <!-- OPTION B -->
+                <div style="background:var(--pool-hp-bg); border:1px solid #DFC2BA; border-left:3.5px solid var(--accent); padding:8px 10px; border-radius:2px; display:flex; flex-direction:column; gap:6px;">
+                    <h4 style="color:var(--accent-dark); margin:0; font-size:9.8pt;">OPTION B: Shattering the Soul-Crucible</h4>
+                    <div class="detail-inset-box" style="margin-top:0;">
+                        <div class="detail-inset-frame" style="height: 38mm; aspect-ratio: auto;">
+                            <img src="assets/img/campaign/epilogue_b_shattered_still.jpg" alt="Outlaw heroes marching through desert ash holding Varek's five-horned iron helm aloft as Oasis-Nine smokes behind them" style="object-position: center 35%;">
+                        </div>
+                        <div class="detail-inset-caption">
+                            <span>Rebel's Blast &bull; Five-Horned Helm</span>
+                            <span>Epilogue B</span>
+                        </div>
+                    </div>
+                    <p style="font-size:8.2pt; margin:0; line-height:1.38;">The party roars defiance and strikes down <strong>Prelate Orhan &amp; the Temple Guard</strong> (<em>Extreme 19+ &bull; 32 HP &bull; 2d10 HP Lapis Sunfire Counterattack</em>). With one final blow, the crystal alembic shatters into a cloud of boiling steam and golden shards.</p>
+                    <p style="font-size:8.1pt; margin:0; font-style:italic; line-height:1.36;"><strong>Ending Scene:</strong> The high fountains cough and run bone dry. Seeing the dead aqueducts, tens of thousands of slaves throw down their whips and storm the walls. The heroes cut their way out as legendary heretics, bearing <strong>Varek's five-horned helm</strong> into the white desert.</p>
                 </div>
+            </div>
+
+            <div class="section-header" style="margin-bottom: 5px;">
+                <span>Referee Master Quick-Reference Matrix</span>
+                <span class="tag">All 10 Scenes</span>
             </div>
 
             <!-- QUICK REFERENCE TABLE -->
-            <table class="table-custom" style="margin-top:10px;">
+            <table class="table-custom">
                 <thead>
                     <tr>
                         <th style="width:5%;">Sc.</th>
-                        <th style="width:28%;">Scene &amp; Hazard</th>
-                        <th style="width:18%;">Attributes</th>
-                        <th style="width:14%;">Threshold</th>
-                        <th style="width:35%;">Counterattack (if Alive) / Bust</th>
+                        <th style="width:27%;">Scene &amp; Hazard</th>
+                        <th style="width:17%;">Attributes</th>
+                        <th style="width:13%;">Threshold</th>
+                        <th style="width:38%;">Counterattack (if Alive) / Bust</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr><td><strong>1</strong></td><td>Contract at Kiln-Hearth</td><td>KNO / PRE</td><td>14+</td><td>Misses necro-runes; Tension starts at d4</td></tr>
-                    <tr><td><strong>2</strong></td><td>The Screaming Sirocco</td><td>COS / WIT</td><td>17+</td><td>1d6 HP glass-flayed damage; Tension steps up</td></tr>
-                    <tr><td><strong>3</strong></td><td>The Sinking Span & Saurs</td><td>STR / AGI</td><td>14+</td><td>1d8 HP & knocked prone on edge of chasm</td></tr>
-                    <tr><td><strong>4</strong></td><td>The Stalker in the Ash</td><td>STR / PRE</td><td>20+</td><td>1d10 damage shockwave; Varek tests resolve</td></tr>
-                    <tr><td><strong>5</strong></td><td>The Boiling Alkali Sinks</td><td>AGI / WIT</td><td>17+</td><td>1d8 HP lye burn & gear destroyed; spirit-blood leaks</td></tr>
-                    <tr><td><strong>6</strong></td><td>Ambush in Siphon Canyon</td><td>STR / PRE</td><td>14+</td><td>1d6 HP alchemical fire & Burning condition</td></tr>
-                    <tr><td><strong>7</strong></td><td>Tomb of Stone Colossus</td><td>KNO / STR</td><td>17+</td><td>1d8 MP arcane backlash; reads dark lore</td></tr>
-                    <tr><td><strong>8</strong></td><td>Duel on Vitrified Ridge</td><td>STR / KNO</td><td>17+</td><td>2d8 damage & shatters 1 weapon; dying plea</td></tr>
-                    <tr><td><strong>9</strong></td><td>The Ivory Spire Gates</td><td>PRE / WIT</td><td>14+</td><td>Spots sacrificial drains and executioner tools</td></tr>
-                    <tr><td><strong>10</strong></td><td>The Anima-Still Awakens</td><td>Any (Combat)</td><td>19+</td><td>2d10 HP sunfire; Fate of Oasis-Nine decided</td></tr>
+                    <tr><td><strong>1</strong></td><td>Contract at Kiln-Hearth</td><td>KNO / PRE</td><td>14+</td><td>Misses compression runes; Tension starts at d4</td></tr>
+                    <tr><td><strong>2</strong></td><td>The Screaming Sirocco</td><td>CON / WIT</td><td>17+</td><td>1d6 HP glass-flayed damage; Clock +1 tick / Bust +1 tier</td></tr>
+                    <tr><td><strong>3</strong></td><td>The Sinking Span &amp; Saurs</td><td>STR / AGI</td><td>14+</td><td>1d8 HP &amp; knocked prone on brink of 80-ft chasm</td></tr>
+                    <tr><td><strong>4</strong></td><td>The Stalker in the Ash</td><td>STR / PRE</td><td>20+</td><td>1d10 dmg shockwave; Varek withdraws at 0 HP</td></tr>
+                    <tr><td><strong>5</strong></td><td>The Boiling Alkali Sinks</td><td>AGI / WIT</td><td>17+</td><td>1d8 HP lye burn &amp; gear destroyed; spirit-blood leaks</td></tr>
+                    <tr><td><strong>6</strong></td><td>Ambush in Siphon Canyon</td><td>STR / PRE</td><td>14+</td><td>1d6 HP alchemical fire &amp; Burning disadvantage</td></tr>
+                    <tr><td><strong>7</strong></td><td>Tomb of Stone Colossus</td><td>KNO / STR</td><td>17+</td><td>1d8 MP arcane backlash; deciphers Model IX lore</td></tr>
+                    <tr><td><strong>8</strong></td><td>Blood on Vitrified Ridge</td><td>STR / KNO</td><td>17+ (14+)</td><td>2d8 dmg &amp; shatters 1 weapon; Varek's dying plea</td></tr>
+                    <tr><td><strong>9</strong></td><td>The Ivory Spire Gates</td><td>PRE / WIT</td><td>14+</td><td>Spots executioner chains and sanctum blood-drains</td></tr>
+                    <tr><td><strong>10</strong></td><td>The Anima-Still Awakens</td><td>Any (Combat)</td><td>19+</td><td>2d10 HP lapis sunfire; Fate of Oasis-Nine decided</td></tr>
                 </tbody>
             </table>
 
             <div class="footer-rule">
                 <span>Blast or Bust TTRPG &bull; Campaign Module: The Ash-Casket of Oasis-Nine &bull; By Federico Latini</span>
-                <span>Page 6 / 6</span>
+                <span>Page 12 / 12</span>
             </div>
         </div>
     </div>

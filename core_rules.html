@@ -3,275 +3,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blast or Bust - Core Rules (Module 0)</title>
+    <title>Blast or Bust — Core Rules (Module 0)</title>
+    <link rel="icon" href="assets/img/brand/sigil.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/book.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cinzel:wght@400;700;900&display=swap');
+        .grid-2col { gap: 6mm; }
 
-        :root {
-            --bg-color: #ffffff;
-            --text-color: #1a1a1a;
-            --accent-color: #111111;
-            --brand-red: #c94025;
-            --gold-accent: #d4af37;
+        /* COVER SPREAD (PAGE 1) */
+        .cover-spread {
+            display: grid;
+            grid-template-columns: 92mm 1fr;
+            gap: 5.5mm;
+            align-items: stretch;
+            margin: 2.5mm 0 4.5mm 0;
         }
-
-        *, *::before, *::after { box-sizing: border-box; }
-
-        /* PRINT CONFIGURATION */
-        @page { size: A4 portrait; margin: 10mm; }
-        @page landscape-page { size: A4 landscape; margin: 8mm; }
-
-        body {
-            color: var(--text-color);
-            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-            font-size: 9pt;
-            line-height: 1.35;
-            margin: 0; 
-            padding: 0;
-            background-color: #ffffff;
-        }
-
-        /* WEB READER TOOLBAR */
-        .web-nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 52px;
-            background: #111111;
-            border-bottom: 2px solid var(--brand-red);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 24px;
-            z-index: 1000;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-            font-family: 'Cinzel', serif;
-        }
-
-        .nav-brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 10pt;
-            letter-spacing: 1px;
-        }
-        .nav-brand a {
-            color: #fff;
-            text-decoration: none;
-            font-weight: bold;
-            transition: color 0.2s;
-        }
-        .nav-brand a:hover { color: var(--brand-red); }
-        .nav-brand .nav-sep { color: #555; }
-        .nav-brand .nav-sub { color: #aaa; font-size: 8.5pt; text-transform: uppercase; }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-        }
-        .nav-links a {
-            color: #ccc;
-            text-decoration: none;
-            font-size: 8pt;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            padding: 4px 8px;
-            border-radius: 2px;
-            transition: all 0.2s;
-        }
-        .nav-links a:hover {
-            color: #fff;
-            background: rgba(255,255,255,0.1);
-        }
-
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .nav-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 14px;
-            font-family: 'Cinzel', serif;
-            font-size: 8pt;
-            font-weight: bold;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            text-decoration: none;
-            border-radius: 3px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .nav-btn-primary {
-            background: var(--brand-red);
-            color: #fff;
-            border: 1px solid #e04a2d;
-        }
-        .nav-btn-primary:hover {
-            background: #e04a2d;
-            box-shadow: 0 2px 10px rgba(201, 64, 37, 0.4);
-        }
-        .nav-btn-secondary {
-            background: transparent;
-            color: #eee;
-            border: 1px solid #555;
-        }
-        .nav-btn-secondary:hover {
-            background: #222;
-            color: #fff;
-            border-color: #888;
-        }
-
-        /* SCREEN VIEW: DOCUMENT VIEWER WITH PAGE CARDS */
-        @media screen {
-            body {
-                background-color: #181818;
-                background-image: radial-gradient(#262626 1px, transparent 1px);
-                background-size: 24px 24px;
-                padding: 72px 15px 50px;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                gap: 32px;
-            }
-
-            .page-container {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                width: 100%;
-            }
-
-            .page-badge {
-                font-family: 'Cinzel', serif;
-                font-size: 8pt;
-                letter-spacing: 2px;
-                text-transform: uppercase;
-                color: #888;
-                background: #111;
-                padding: 4px 14px;
-                border: 1px solid #333;
-                border-radius: 20px;
-                margin-bottom: 8px;
-            }
-
-            .page {
-                width: 210mm;
-                max-width: 95vw;
-                min-height: 297mm;
-                background-color: #ffffff;
-                box-shadow: 0 12px 40px rgba(0,0,0,0.6);
-                padding: 12mm;
-                border-radius: 2px;
-                box-sizing: border-box;
-            }
-
-            .page-landscape {
-                width: 297mm;
-                max-width: 95vw;
-                min-height: 210mm;
-                background-color: #ffffff;
-                box-shadow: 0 12px 40px rgba(0,0,0,0.6);
-                padding: 10mm;
-                border-radius: 2px;
-                box-sizing: border-box;
-                overflow-x: auto;
-            }
-        }
-
-        /* PRINT VIEW: HARD PAGINATION FOR CHROMIUM COMPILATION */
-        @media print {
-            .web-nav, .page-badge { display: none !important; }
-            body { background-color: #ffffff; margin: 0; padding: 0; }
-            .page-container { margin: 0; padding: 0; }
-            .page {
-                height: 275mm;
-                width: 100%;
-                break-after: page;
-                page-break-after: always;
-                padding: 12mm;
-            }
-            .page-landscape {
-                height: 194mm;
-                width: 100%;
-                break-after: page;
-                page-break-after: always;
-                padding: 8mm;
-            }
-        }
-
-        .page {
-            position: relative;
+        .cover-portrait-card {
+            border: 1.5px solid var(--ink);
+            background-color: #FFFFFF;
             display: flex;
             flex-direction: column;
             overflow: hidden;
         }
-
-        .page-landscape {
-            page: landscape-page;
-            position: relative;
-            display: flex;
-            flex-direction: column;
+        .cover-portrait-frame {
+            width: 100%;
+            aspect-ratio: 3 / 4;
             overflow: hidden;
+            background: #FFFFFF;
+            flex-shrink: 0;
         }
-
-        .page-content { flex-grow: 1; }
-        .grid-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; text-align: justify; }
-
-        h1, h2, h3, h4 { font-family: 'Cinzel', serif; text-transform: uppercase; color: var(--accent-color); margin-top: 0; }
-        h1 { font-size: 20pt; text-align: center; border-bottom: 2px solid var(--accent-color); border-top: 2px solid var(--accent-color); padding: 6px 0; margin-bottom: 10px; letter-spacing: 2px; }
-        h2 { font-size: 11pt; border-bottom: 1px solid var(--accent-color); margin-top: 0.9em; padding-bottom: 2px; margin-bottom: 6px; letter-spacing: 1px; }
-        h3 { font-size: 9.5pt; margin-top: 0.7em; margin-bottom: 4px; font-weight: bold; letter-spacing: 0.5px; }
-        p { margin-top: 0; margin-bottom: 7px; }
-
-        /* HERO ILLUSTRATION - PAGE 1 (UNCROPPED 1:1) */
-        .hero-frame {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: 4px 0 12px;
-        }
-        .hero-illustration {
-            width: 250px;
-            height: 250px;
-            aspect-ratio: 1/1;
-            display: block;
-            border: 2px solid var(--accent-color);
-            box-shadow: 4px 4px 0px var(--accent-color);
-            object-fit: contain;
-            background-color: #ffffff;
-        }
-
-        /* LANDSCAPE BANNER - PAGE 2 (UNCROPPED 16:9) */
-        .landscape-frame {
+        .cover-portrait-frame img {
             width: 100%;
-            margin-bottom: 8px;
-            display: flex;
-            justify-content: center;
-        }
-        .landscape-illustration {
-            width: 100%;
-            height: auto;
-            aspect-ratio: 16/9;
-            max-height: 210px;
-            display: block;
-            border: 2px solid var(--accent-color);
-            box-shadow: 3px 3px 0px var(--accent-color);
+            height: 100%;
             object-fit: cover;
-            object-position: center bottom;
-            background-color: #fff;
+            display: block;
+        }
+        .cover-portrait-caption {
+            font-family: var(--font-mono);
+            font-size: 6.4pt;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: var(--ink);
+            color: #F6F2E9;
+            padding: 3.5px 7px;
+            display: flex;
+            justify-content: space-between;
+            border-top: 1.5px solid var(--accent);
+        }
+        .cover-intro-stack {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 8.7pt;
+            line-height: 1.42;
+        }
+        .cover-intro-stack h2 {
+            margin-top: 0;
+            margin-bottom: 3px;
+            font-size: 11.2pt;
+        }
+        .cover-intro-stack p { margin: 0 0 6px 0; }
+        .cover-callout {
+            background-color: #FAF8F4;
+            border: 1px solid var(--border-light);
+            border-left: 3px solid var(--ink);
+            padding: 5.5px 8px;
+        }
+        .cover-callout.accent {
+            border-left-color: var(--accent);
+        }
+        .cover-lower-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5.5mm;
+            align-items: start;
+            font-size: 8.7pt;
+            line-height: 1.42;
+        }
+        .cover-lower-grid h2 {
+            margin-top: 0;
+            margin-bottom: 4px;
+            font-size: 11.2pt;
+        }
+        .cover-lower-grid .box {
+            margin: 0;
+            padding: 7px 10px;
+        }
+        .cover-lower-grid .box ol {
+            margin: 3px 0 0 0;
+            padding-left: 16px;
+        }
+        .cover-lower-grid .box li {
+            margin-bottom: 4px;
         }
 
-        .box { border: 1.5px solid var(--accent-color); padding: 7px 9px; margin: 8px 0; background-color: #f9f9f9; }
-        .box-title { font-family: 'Cinzel', serif; font-weight: bold; text-align: center; margin-top: 0; border-bottom: 1px solid var(--accent-color); padding-bottom: 3px; margin-bottom: 5px; font-size: 8.5pt; letter-spacing: 1px; }
-        .dropcap { float: left; font-size: 2.8em; line-height: 0.8; padding-right: 5px; padding-top: 2px; font-family: 'Cinzel', serif; color: var(--accent-color); font-weight: bold; }
-        ul, ol { padding-left: 16px; margin: 3px 0 6px 0; }
-
-        /* ADVENTURE SCENES - PAGE 3 (UNCROPPED 16:9 PANELS) */
+        /* ADVENTURE SCENES (PAGE 3) */
         .adv-scene {
             display: flex;
             gap: 5mm;
@@ -279,144 +106,127 @@
             align-items: center;
         }
         .adv-scene img {
-            width: 220px;
+            width: 215px;
             height: auto;
-            aspect-ratio: 16/9;
-            object-fit: contain;
-            border: 2px solid var(--accent-color);
-            box-shadow: 3px 3px 0px var(--accent-color);
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border: 1.5px solid var(--ink);
             flex-shrink: 0;
-            background-color: #fff;
+            background-color: #FFFFFF;
         }
         .adv-text { flex-grow: 1; }
-        .adv-text h3 { margin-top: 0; font-size: 10pt; border-bottom: 1px solid var(--accent-color); padding-bottom: 2px; margin-bottom: 4px; }
-        .adv-stats { background-color: #f0f0f0; border: 1px solid var(--accent-color); padding: 5px 8px; font-size: 8pt; margin-top: 4px; line-height: 1.35; }
-
-        /* DICE SCALE DISPLAY */
-        .dice-scale {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            padding: 5px 6px;
-            background: #f4f4f4;
-            border: 1px solid #111;
-            margin: 5px 0;
-            font-family: 'Cinzel', serif;
-            font-size: 7.5pt;
-            font-weight: bold;
+        .adv-text h3 {
+            margin-top: 0;
+            font-size: 10.5pt;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 2px;
+            margin-bottom: 4px;
+            color: var(--ink);
         }
-        .dice-scale .scale-label { font-size: 7pt; color: #444; }
-        .dice-scale .scale-arrow { font-size: 10pt; color: #777; }
+        .adv-stats {
+            background-color: #FAF8F4;
+            border: 1px solid var(--border-light);
+            border-left: 3px solid var(--accent);
+            padding: 4.5px 8px;
+            font-size: 7.9pt;
+            margin-top: 4px;
+            line-height: 1.32;
+        }
 
-        /* GM SCREEN LANDSCAPE STYLES */
+        /* GM SCREEN LANDSCAPE STYLES (PAGE 4) */
         .gm-title-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid var(--accent-color);
-            border-top: 2px solid var(--accent-color);
-            padding: 4px 12px;
+            border-top: 2.5px solid var(--ink);
+            border-bottom: 2px solid var(--accent);
+            padding: 4px 10px;
             margin-bottom: 6px;
-            background-color: #f7f7f7;
+            background-color: #FAF8F4;
         }
-        .gm-title-bar h1 { font-size: 14pt; margin: 0; border: none; padding: 0; letter-spacing: 2px; }
-        .gm-title-bar span { font-family: 'Cinzel', serif; font-size: 8pt; font-weight: bold; color: #555; letter-spacing: 1px; }
+        .gm-title-bar h1 { font-size: 15pt; margin: 0; border: none; padding: 0; letter-spacing: 0.06em; }
+        .gm-title-bar span { font-family: var(--font-mono); font-size: 7.2pt; font-weight: 700; color: var(--ink-muted); letter-spacing: 0.06em; text-transform: uppercase; }
 
         .gm-grid {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
-            gap: 5mm;
+            gap: 4.5mm;
             flex-grow: 1;
         }
-
         .gm-panel {
-            border: 2px solid var(--accent-color);
-            box-shadow: 3px 3px 0px var(--accent-color);
-            background-color: #ffffff;
+            border: 1.5px solid var(--ink);
+            background-color: #FFFFFF;
             padding: 6px 8px;
             display: flex;
             flex-direction: column;
             gap: 5px;
-            font-size: 8pt;
+            font-size: 7.9pt;
             line-height: 1.25;
             overflow: hidden;
         }
-
         .gm-panel-header {
-            background: #111;
-            color: #fff;
-            font-family: 'Cinzel', serif;
-            font-size: 9pt;
-            font-weight: bold;
+            background: var(--ink);
+            color: #FFFFFF;
+            font-family: var(--font-display);
+            font-size: 9.8pt;
+            font-weight: 700;
             text-transform: uppercase;
             text-align: center;
-            padding: 2.5px 4px;
-            letter-spacing: 1px;
+            padding: 3px 4px;
+            letter-spacing: 0.06em;
+            border-bottom: 2px solid var(--accent);
             margin: -6px -8px 3px -8px;
         }
-
-        .gm-block { border: 1px solid #333; padding: 4px 6px; background: #fafafa; }
+        .gm-block { border: 1px solid #C8BEAD; padding: 4px 6px; background: #FAF8F4; }
         .gm-block-title {
-            font-family: 'Cinzel', serif;
-            font-weight: bold;
-            font-size: 8pt;
-            color: #111;
-            border-bottom: 1px solid #ccc;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 8.5pt;
+            color: var(--accent-dark);
+            border-bottom: 1px solid var(--border-light);
             padding-bottom: 1px;
             margin-bottom: 3px;
             text-transform: uppercase;
+            letter-spacing: 0.04em;
             display: flex;
             justify-content: space-between;
         }
-
-        .gm-table { width: 100%; border-collapse: collapse; font-size: 7.5pt; margin: 2px 0; }
-        .gm-table th, .gm-table td { border: 1px solid #ccc; padding: 2px 4px; text-align: left; }
-        .gm-table th { background: #e8e8e8; font-family: 'Cinzel', serif; font-size: 7.5pt; }
-
+        .gm-table { width: 100%; border-collapse: collapse; font-size: 7.4pt; margin: 2px 0; }
+        .gm-table th, .gm-table td { border: 1px solid #C8BEAD; padding: 2px 4px; text-align: left; }
+        .gm-table th { background: var(--bg-bone); font-family: var(--font-display); font-size: 7.8pt; letter-spacing: 0.03em; }
         .gm-pill {
             display: inline-block;
-            padding: 1px 4px;
-            border: 1px solid #111;
-            font-size: 7pt;
-            font-family: 'Cinzel', serif;
-            font-weight: bold;
-            background: #fff;
+            padding: 1px 5px;
+            border: 1px solid var(--ink);
+            font-size: 6.8pt;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            background: #FFFFFF;
+            text-transform: uppercase;
         }
 
-        /* CHARACTER SHEETS - 2 PER PAGE (UNCROPPED 1:1 ARTWORK) */
-        .cs-page-container { display: flex; flex-direction: column; gap: 6mm; margin-top: 2px; }
+        /* CHARACTER SHEETS (PAGES 5-7) */
+        .cs-page-container { display: flex; flex-direction: column; gap: 5.5mm; margin-top: 2px; }
         .cs-card-large {
             display: flex;
-            border: 2px solid var(--accent-color);
-            box-shadow: 4px 4px 0px var(--accent-color);
-            background: #fff;
-            height: 114mm;
+            border: 1.5px solid var(--ink);
+            background: #FFFFFF;
+            height: 113mm;
             overflow: hidden;
-            box-sizing: border-box;
         }
-        
-        /* 1:1 PERFECT SQUARE ART FRAMEWORK (ZERO CROPPING) */
         .cs-card-image {
-            width: 108mm;
-            height: 108mm;
+            width: 107mm;
+            height: 107mm;
             margin: 3mm 0 3mm 3mm;
-            border: 1.5px solid var(--accent-color);
-            position: relative;
-            background-color: #ffffff;
+            border: 1px solid var(--ink);
+            background-color: #FFFFFF;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
             overflow: hidden;
         }
-        .cs-card-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain; /* NEVER CROP */
-            display: block;
-        }
-        
+        .cs-card-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .cs-card-content {
             flex-grow: 1;
             padding: 6px 10px 6px 8px;
@@ -428,108 +238,89 @@
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            border-bottom: 2px solid var(--accent-color);
+            border-bottom: 2px solid var(--ink);
             margin-bottom: 4px;
             padding-bottom: 2px;
         }
-        .cs-header h2 { margin: 0; font-size: 14pt; border: none; padding: 0; letter-spacing: 1px; }
-        .cs-header .cs-sub { font-size: 7.5pt; font-family: 'Cinzel', serif; color: #555; text-transform: uppercase; font-weight: bold; }
-        
-        .cs-stats { display: flex; justify-content: space-between; margin-bottom: 4px; font-family: 'Cinzel', serif; font-weight: bold; }
+        .cs-header h2 { margin: 0; font-size: 14.5pt; border: none; padding: 0; letter-spacing: 0.04em; }
+        .cs-header .cs-sub { font-size: 7pt; font-family: var(--font-mono); color: var(--accent-dark); text-transform: uppercase; font-weight: 700; }
+
+        .cs-stats { display: flex; justify-content: space-between; margin-bottom: 4px; font-family: var(--font-display); font-weight: 700; }
         .cs-stat-box {
-            border: 1.5px solid var(--accent-color);
+            border: 1.5px solid var(--ink);
             padding: 3px 5px;
             width: 48.5%;
-            background-color: #fafafa;
+            background-color: #FAF8F4;
             display: flex;
             flex-direction: column;
             gap: 2px;
-            box-shadow: 1.5px 1.5px 0px var(--accent-color);
-            box-sizing: border-box;
         }
         .cs-stat-header {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            border-bottom: 1px solid #ccc;
+            border-bottom: 1px solid var(--border-light);
             padding-bottom: 2px;
         }
-        .cs-stat-title { font-size: 6.5pt; color: #444; text-transform: uppercase; letter-spacing: 0.5px; }
-        .cs-stat-max { font-size: 8pt; color: #111; font-weight: 900; }
-        .cs-stat-track {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            padding-top: 2px;
-        }
-        .cs-current-label { font-size: 6.5pt; color: #222; text-transform: uppercase; white-space: nowrap; font-weight: bold; letter-spacing: 0.5px; }
-        .cs-current-line {
-            flex-grow: 1;
-            border-bottom: 1.5px solid #111;
-            height: 12px;
-            background: #ffffff;
-            border-radius: 1px;
-        }
-        
-        .cs-attributes {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3px;
-            margin-bottom: 4px;
-        }
+        .cs-stat-title { font-size: 7pt; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+        .cs-stat-max { font-family: var(--font-mono); font-size: 7.5pt; color: var(--ink); font-weight: 700; }
+        .cs-stat-track { display: flex; align-items: center; gap: 4px; padding-top: 2px; }
+        .cs-current-label { font-family: var(--font-mono); font-size: 6pt; color: var(--ink); text-transform: uppercase; white-space: nowrap; font-weight: 700; }
+        .cs-current-line { flex-grow: 1; border-bottom: 1.5px solid var(--ink); height: 11px; background: #FFFFFF; }
+
+        .cs-attributes { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin-bottom: 4px; }
         .cs-attr {
-            border: 1px solid #222;
+            border: 1px solid #3A352F;
             padding: 2px 5px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: #fdfdfd;
+            background: #FFFFFF;
         }
         .cs-attr-info { display: flex; flex-direction: column; }
-        .cs-attr-info strong { font-family: 'Cinzel', serif; font-size: 8pt; line-height: 1; }
-        .cs-attr-info span { font-size: 6pt; color: #666; text-transform: uppercase; font-family: 'Cinzel', serif; }
-        
+        .cs-attr-info strong { font-family: var(--font-display); font-size: 8.5pt; line-height: 1.05; letter-spacing: 0.03em; }
+        .cs-attr-info span { font-size: 6pt; color: var(--ink-muted); text-transform: uppercase; font-family: var(--font-mono); }
         .die-badge { display: inline-flex; align-items: center; justify-content: center; }
         .die-icon { display: block; }
 
         .cs-item {
-            border-top: 1.5px solid var(--accent-color);
+            border-top: 1.5px solid var(--ink);
             font-size: 7.5pt;
             line-height: 1.25;
-            background-color: #fbfbfb;
+            background-color: #FAF8F4;
             padding: 4px 6px;
-            border-left: 3px solid var(--accent-color);
+            border-left: 3px solid var(--accent);
         }
-        .cs-item strong { font-family: 'Cinzel', serif; font-size: 8pt; display: block; margin-bottom: 1px; }
-
-        .footer { text-align: center; font-size: 7pt; font-family: 'Cinzel', serif; color: #777; border-top: 1px solid #bbb; padding-top: 3px; text-transform: uppercase; height: 4.5mm; margin-top: auto; letter-spacing: 0.5px; }
-
-        @media (max-width: 900px) {
-            .nav-links { display: none; }
-        }
+        .cs-item strong { font-family: var(--font-display); font-size: 8.5pt; display: block; margin-bottom: 1px; color: var(--accent-dark); }
     </style>
 </head>
 <body>
 
-    <!-- TOP WEB NAVIGATION -->
     <nav class="web-nav">
         <div class="nav-brand">
-            <a href="index.html">&larr; Main Showcase</a>
-            <span class="nav-sep">|</span>
-            <span class="nav-sub">Blast or Bust &bull; Module 0</span>
+            <a href="index.html">
+                <svg class="brand-sigil" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="currentColor" stroke-width="3.2" stroke-linejoin="miter"/>
+                    <polygon points="32,12 48,22 44,44 32,52 20,44 16,22" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/>
+                    <polygon points="21,27 29,29 27,33 21,31" fill="currentColor"/>
+                    <polygon points="43,27 35,29 37,33 43,31" fill="currentColor"/>
+                    <path d="M36 10 L31 24 L35 28 L29 42 L32 54" stroke="#C43E22" stroke-width="2.8" stroke-linecap="square" stroke-linejoin="miter"/>
+                </svg>
+                Blast or Bust
+            </a>
+            <span class="nav-sep">/</span>
+            <span class="nav-sub">Module 0 &bull; Core Rules</span>
         </div>
         <div class="nav-links">
-            <a href="index.html">Hub</a>
-            <a href="core_rules.html" style="color: #fff; border-bottom: 2px solid var(--brand-red);">Core (Mod 0)</a>
-            <a href="module_1.html">Mod 1 (Chars)</a>
-            <a href="module_2.html">Mod 2 (Obstacles)</a>
+            <a href="index.html">Home</a>
+            <a href="core_rules.html" class="active">Core Rules</a>
+            <a href="module_1.html">Module 1</a>
+            <a href="module_2.html">Module 2</a>
             <a href="campaign_ash_casket.html">Campaign</a>
         </div>
         <div class="nav-actions">
-            <a href="module_1.html" class="nav-btn" style="background:#d4af37; color:#111;">Mod 1</a>
-            <a href="module_2.html" class="nav-btn" style="background:#8b2510; color:#fff;">Mod 2 &rarr;</a>
-            <a href="pdf/Blast_or_Bust_Core_Rules_EN.pdf" download class="nav-btn nav-btn-primary">Download PDF</a>
             <button onclick="window.print()" class="nav-btn nav-btn-secondary">Print</button>
+            <a href="pdf/Blast_or_Bust_Core_Rules_EN.pdf" download class="nav-btn nav-btn-primary">Download PDF</a>
         </div>
     </nav>
 
@@ -538,27 +329,46 @@
         <div class="page-badge">Page 1 of 7 &bull; Core Engine & Obstacle Mechanics</div>
         <div class="page">
             <div class="page-content">
-                <h1>Blast or Bust<br><span style="font-size: 11pt; letter-spacing: 3px; font-weight: 400;">Module 0: Core Rules</span></h1>
-                
-                <div class="hero-frame">
-                    <img src="assets/img/core/tesb_warrior.jpg" alt="Warrior of the Ash Wastes" class="hero-illustration">
+                <h1>Blast or Bust<span class="subtitle-span">Module 0: Core Rules</span></h1>
+
+                <div class="cover-spread">
+                    <div class="cover-portrait-card">
+                        <div class="cover-portrait-frame">
+                            <img src="assets/img/core/tesb_cover_world.jpg" alt="Panoramic wasteland world of Ten Earth Shattering Blows">
+                        </div>
+                        <div class="cover-portrait-caption">
+                            <span>The White Ash Wastes</span>
+                            <span>Ten Earth Shattering Blows</span>
+                        </div>
+                    </div>
+
+                    <div class="cover-intro-stack">
+                        <div>
+                            <h2>The Ash Wastes</h2>
+                            <p><span class="dropcap">T</span>he world forged in <em>Ten Earth Shattering Blows</em> is cruel, unforgiving, and scorched beneath an incinerating sun. You are not legendary heroes or untouchable mages; you are hungry scavengers scraping through ruins of an obliterated civilization, armed with salvaged iron and stubborn grit.</p>
+                        </div>
+
+                        <div class="cover-callout accent">
+                            <h2 style="font-size: 10pt; border: none; padding: 0; margin-bottom: 3px; color: var(--accent-dark);">What You Need to Play</h2>
+                            <p style="margin: 0;">To venture forth, you need 1 Character Sheet per player, pencils, and scrap paper. Most importantly, you will need <strong>multiple full sets of polyhedral dice</strong> (d4, d6, d8, d10, d12, d20). Greed will tempt you to roll often—keep them within arm's reach.</p>
+                        </div>
+
+                        <div class="cover-callout">
+                            <h2 style="font-size: 10pt; border: none; padding: 0; margin-bottom: 3px;">Referee Philosophy</h2>
+                            <p style="margin: 0;">The players are the driving force. The Referee describes the harsh environment, adjudicates intent, and enforces consequences, but <strong>the players roll all the dice</strong>. The wasteland is completely indifferent to survival: brazen ingenuity is rewarded, while hesitation invites disaster.</p>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="grid-2col">
+                <div class="cover-lower-grid">
                     <div>
-                        <h2 style="margin-top: 0;">The Ash Wastes</h2>
-                        <p><span class="dropcap">T</span>he world forged in <em>Ten Earth Shattering Blows</em> is cruel, unforgiving, and scorched beneath an incinerating sun. You are not legendary heroes or untouchable mages; you are hungry scavengers scraping through ruins of an obliterated civilization, armed with salvaged iron and stubborn grit.</p>
-                        
-                        <h2>What You Need to Play</h2>
-                        <p>To venture forth, you need 1 Character Sheet per player, pencils, and scrap paper. Most importantly, you will need <strong>multiple full sets of polyhedral dice</strong> (d4, d6, d8, d10, d12, d20). Greed will tempt you to roll often—keep them within arm's reach.</p>
-                        
-                        <h2>Referee Philosophy</h2>
-                        <p>The players are the driving force. The Referee describes the harsh environment, adjudicates intent, and enforces consequences, but <strong>the players roll all the dice</strong>. The wasteland is completely indifferent to survival: brazen ingenuity is rewarded, while hesitation invites disaster.</p>
+                        <h2>Everything is Combat</h2>
+                        <p>Passive skill checks do not exist. Any barrier—a rusted bulkhead door, a boiling toxic geyser, a hostile sentry line, a high-stakes bribe, or a ravenous wasteland beast—is treated as an active adversary with <strong>Hit Points (HP)</strong>. Overcome it by breaking its HP before its lethal Counterattacks break you.</p>
+
+                        <h3 style="margin-top: 8px; margin-bottom: 3px; font-size: 10pt;">The Escalation Clock</h3>
+                        <p style="margin-bottom: 0;">Every turn spent without reducing an obstacle's HP allows the environment to sour. The sun rises higher, the mud thickens, and survival narrows.</p>
                     </div>
                     <div>
-                        <h2 style="margin-top: 0;">Everything is Combat</h2>
-                        <p>Passive skill checks do not exist. Any barrier—a rusted bulkhead door, a boiling toxic geyser, a hostile sentry line, a high-stakes bribe, or a ravenous wasteland beast—is treated as an active adversary with <strong>Hit Points (HP)</strong>. Overcome it by breaking its HP before its lethal Counterattacks break you.</p>
-                        
                         <div class="box">
                             <h3 class="box-title">Anatomy of an Obstacle</h3>
                             <ol>
@@ -568,13 +378,10 @@
                                 <li><strong>Counterattack:</strong> What the obstacle inflicts at the end of your turn if it is still alive, or when you Bust (Direct damage, lost gear, toxic exposure).</li>
                             </ol>
                         </div>
-
-                        <h3>The Escalation Clock</h3>
-                        <p>Every turn spent without reducing an obstacle's HP allows the environment to sour. The sun rises higher, the mud thickens, and survival narrows.</p>
                     </div>
                 </div>
             </div>
-            <div class="footer">Blast or Bust TTRPG &bull; Inspired by Ten Earth Shattering Blows by Nuclearpasta &bull; Game Design: Federico Latini &bull; Layout: Antigravity</div>
+            <div class="footer">Blast or Bust TTRPG &bull; Inspired by Ten Earth Shattering Blows by Nuclearpasta &bull; Game Design: Federico Latini</div>
         </div>
     </div>
 
@@ -600,14 +407,14 @@
                                 <path d="M16 3 L28 10 L16 17 L4 10 Z" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
                                 <path d="M4 10 L16 17 L16 29 L4 22 Z" fill="#eaeaea" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
                                 <path d="M28 10 L16 17 L16 29 L28 22 Z" fill="#ffffff" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
-                                <text x="16" y="24.5" font-family="'Cinzel', serif" font-size="7" font-weight="bold" text-anchor="middle" fill="#000">d6</text>
+                                <text x="16" y="24.5" font-family="'JetBrains Mono', monospace" font-size="7" font-weight="bold" text-anchor="middle" fill="#000">d6</text>
                             </svg>
                             <span class="scale-arrow">&rarr;</span>
                             <svg class="die-icon" viewBox="0 0 32 32" width="20" height="20">
                                 <polygon points="16,2 29,16 16,30 3,16" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
                                 <line x1="3" y1="16" x2="29" y2="16" stroke="#111" stroke-width="1.4"/>
                                 <line x1="16" y1="2" x2="16" y2="30" stroke="#111" stroke-width="1.4"/>
-                                <text x="16" y="20" font-family="'Cinzel', serif" font-size="7" font-weight="bold" text-anchor="middle" fill="#000">d8</text>
+                                <text x="16" y="20" font-family="'JetBrains Mono', monospace" font-size="7" font-weight="bold" text-anchor="middle" fill="#000">d8</text>
                             </svg>
                             <span class="scale-arrow">&rarr;</span>
                             <svg class="die-icon" viewBox="0 0 32 32" width="20" height="20">
@@ -618,7 +425,7 @@
                                 <line x1="7" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/>
                                 <line x1="25" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/>
                                 <circle cx="16" cy="17" r="5.5" fill="#fff" stroke="#111" stroke-width="1"/>
-                                <text x="16" y="19.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">10</text>
+                                <text x="16" y="19.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">10</text>
                             </svg>
                             <span class="scale-arrow">&rarr;</span>
                             <svg class="die-icon" viewBox="0 0 32 32" width="20" height="20">
@@ -629,7 +436,7 @@
                                 <line x1="24" y1="28" x2="20" y2="22" stroke="#111" stroke-width="1.2"/>
                                 <line x1="8" y1="28" x2="12" y2="22" stroke="#111" stroke-width="1.2"/>
                                 <line x1="3" y1="11" x2="9" y2="13" stroke="#111" stroke-width="1.2"/>
-                                <text x="16" y="18" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">12</text>
+                                <text x="16" y="18" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">12</text>
                             </svg>
                             <span class="scale-arrow">&rarr;</span>
                             <svg class="die-icon" viewBox="0 0 32 32" width="20" height="20">
@@ -642,7 +449,7 @@
                                 <line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
                                 <line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/>
                                 <line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
-                                <text x="16" y="17.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
+                                <text x="16" y="17.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
                             </svg>
                             <span class="scale-label">Incompetence</span>
                         </div>
@@ -686,7 +493,7 @@
                     </div>
                 </div>
             </div>
-            <div class="footer">Blast or Bust TTRPG &bull; Inspired by Ten Earth Shattering Blows by Nuclearpasta &bull; Game Design: Federico Latini &bull; Layout: Antigravity</div>
+            <div class="footer">Blast or Bust TTRPG &bull; Inspired by Ten Earth Shattering Blows by Nuclearpasta &bull; Game Design: Federico Latini</div>
         </div>
     </div>
 
@@ -695,7 +502,7 @@
         <div class="page-badge">Page 3 of 7 &bull; Introductory Adventure: The Well-Fortress</div>
         <div class="page">
             <div class="page-content">
-                <h1 style="border:none; margin-bottom: 2px;">The Well-Fortress</h1>
+                <h1 style="border-top:none; margin-bottom: 2px;">The Well-Fortress</h1>
                 <p style="text-align: center; font-size: 9pt; font-style: italic; margin-bottom: 10px; color: #444;">Survivors of the White Ash Wastes: a scorching midday sun rises to flay the flesh from your bones. Your only salvation looms on the scorched horizon: the Well-Fortress, a brutalist bastion of rusted iron and desperate violence.</p>
                 
                 <div class="adv-scene">
@@ -737,7 +544,7 @@
                     </div>
                 </div>
             </div>
-            <div class="footer">Blast or Bust TTRPG &bull; Inspired by Ten Earth Shattering Blows by Nuclearpasta &bull; Game Design: Federico Latini &bull; Layout: Antigravity</div>
+            <div class="footer">Blast or Bust TTRPG &bull; Inspired by Ten Earth Shattering Blows by Nuclearpasta &bull; Game Design: Federico Latini</div>
         </div>
     </div>
 
@@ -801,7 +608,7 @@
 
                     <div class="gm-block">
                         <div class="gm-block-title">Dice Mastery Scale</div>
-                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 2px; font-family: 'Cinzel', serif; font-size: 7pt; font-weight: bold;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 2px; font-family: var(--font-mono); font-size: 7pt; font-weight: 700;">
                             <span style="color:#2e7d32;">Mastery</span>
                             <span>d6 &rarr; d8 &rarr; d10 &rarr; d12 &rarr; d20</span>
                             <span style="color:#c62828;">Incompetence</span>
@@ -905,7 +712,7 @@
         <div class="page-badge">Page 5 of 7 &bull; Recruits: Warrior & Scout</div>
         <div class="page">
             <div class="page-content">
-                <h1 style="border:none; margin-bottom: 3px;">Character Sheets &bull; Recruits</h1>
+                <h1 style="border-top:none; margin-bottom: 3px;">Character Sheets &bull; Recruits</h1>
                 <div class="cs-page-container">
                     
                     <!-- WARRIOR -->
@@ -953,7 +760,7 @@
                                             <line x1="7" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/>
                                             <line x1="25" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/>
                                             <circle cx="16" cy="17" r="5.5" fill="#fff" stroke="#111" stroke-width="1"/>
-                                            <text x="16" y="19.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">10</text>
+                                            <text x="16" y="19.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">10</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -971,7 +778,7 @@
                                             <line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
-                                            <text x="16" y="17.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
+                                            <text x="16" y="17.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -989,7 +796,7 @@
                                             <line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
-                                            <text x="16" y="17.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
+                                            <text x="16" y="17.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1007,7 +814,7 @@
                                             <line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
-                                            <text x="16" y="17.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
+                                            <text x="16" y="17.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1023,7 +830,7 @@
                                             <line x1="24" y1="28" x2="20" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="8" y1="28" x2="12" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="3" y1="11" x2="9" y2="13" stroke="#111" stroke-width="1.2"/>
-                                            <text x="16" y="18" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">12</text>
+                                            <text x="16" y="18" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">12</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1041,7 +848,7 @@
                                             <line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
-                                            <text x="16" y="17.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
+                                            <text x="16" y="17.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1100,7 +907,7 @@
                                             <line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
-                                            <text x="16" y="17.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
+                                            <text x="16" y="17.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1116,7 +923,7 @@
                                             <line x1="7" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/>
                                             <line x1="25" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/>
                                             <circle cx="16" cy="17" r="5.5" fill="#fff" stroke="#111" stroke-width="1"/>
-                                            <text x="16" y="19.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">10</text>
+                                            <text x="16" y="19.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">10</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1128,7 +935,7 @@
                                             <polygon points="16,2 29,16 16,30 3,16" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
                                             <line x1="3" y1="16" x2="29" y2="16" stroke="#111" stroke-width="1.4"/>
                                             <line x1="16" y1="2" x2="16" y2="30" stroke="#111" stroke-width="1.4"/>
-                                            <text x="16" y="20" font-family="'Cinzel', serif" font-size="7" font-weight="bold" text-anchor="middle" fill="#000">d8</text>
+                                            <text x="16" y="20" font-family="'JetBrains Mono', monospace" font-size="7" font-weight="bold" text-anchor="middle" fill="#000">d8</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1146,7 +953,7 @@
                                             <line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
-                                            <text x="16" y="17.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
+                                            <text x="16" y="17.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1164,7 +971,7 @@
                                             <line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
-                                            <text x="16" y="17.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
+                                            <text x="16" y="17.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1182,7 +989,7 @@
                                             <line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
-                                            <text x="16" y="17.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
+                                            <text x="16" y="17.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1196,7 +1003,7 @@
 
                 </div>
             </div>
-            <div class="footer">Blast or Bust TTRPG &bull; Inspired by Ten Earth Shattering Blows by Nuclearpasta &bull; Game Design: Federico Latini &bull; Layout: Antigravity</div>
+            <div class="footer">Blast or Bust TTRPG &bull; Inspired by Ten Earth Shattering Blows by Nuclearpasta &bull; Game Design: Federico Latini</div>
         </div>
     </div>
 
@@ -1205,7 +1012,7 @@
         <div class="page-badge">Page 6 of 7 &bull; Recruits: Knight & Cleric</div>
         <div class="page">
             <div class="page-content">
-                <h1 style="border:none; margin-bottom: 3px;">Character Sheets &bull; Recruits</h1>
+                <h1 style="border-top:none; margin-bottom: 3px;">Character Sheets &bull; Recruits</h1>
                 <div class="cs-page-container">
                     
                     <!-- KNIGHT -->
@@ -1253,7 +1060,7 @@
                                             <line x1="7" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/>
                                             <line x1="25" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/>
                                             <circle cx="16" cy="17" r="5.5" fill="#fff" stroke="#111" stroke-width="1"/>
-                                            <text x="16" y="19.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">10</text>
+                                            <text x="16" y="19.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">10</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1271,7 +1078,7 @@
                                             <line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
-                                            <text x="16" y="17.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
+                                            <text x="16" y="17.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1289,7 +1096,7 @@
                                             <line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
-                                            <text x="16" y="17.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
+                                            <text x="16" y="17.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1307,7 +1114,7 @@
                                             <line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
-                                            <text x="16" y="17.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
+                                            <text x="16" y="17.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1319,7 +1126,7 @@
                                             <polygon points="16,2 29,16 16,30 3,16" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
                                             <line x1="3" y1="16" x2="29" y2="16" stroke="#111" stroke-width="1.4"/>
                                             <line x1="16" y1="2" x2="16" y2="30" stroke="#111" stroke-width="1.4"/>
-                                            <text x="16" y="20" font-family="'Cinzel', serif" font-size="7" font-weight="bold" text-anchor="middle" fill="#000">d8</text>
+                                            <text x="16" y="20" font-family="'JetBrains Mono', monospace" font-size="7" font-weight="bold" text-anchor="middle" fill="#000">d8</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1335,7 +1142,7 @@
                                             <line x1="24" y1="28" x2="20" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="8" y1="28" x2="12" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="3" y1="11" x2="9" y2="13" stroke="#111" stroke-width="1.2"/>
-                                            <text x="16" y="18" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">12</text>
+                                            <text x="16" y="18" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">12</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1394,7 +1201,7 @@
                                             <line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
-                                            <text x="16" y="17.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
+                                            <text x="16" y="17.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1410,7 +1217,7 @@
                                             <line x1="24" y1="28" x2="20" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="8" y1="28" x2="12" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="3" y1="11" x2="9" y2="13" stroke="#111" stroke-width="1.2"/>
-                                            <text x="16" y="18" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">12</text>
+                                            <text x="16" y="18" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">12</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1428,7 +1235,7 @@
                                             <line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
-                                            <text x="16" y="17.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
+                                            <text x="16" y="17.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1444,7 +1251,7 @@
                                             <line x1="7" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/>
                                             <line x1="25" y1="29" x2="16" y2="17" stroke="#111" stroke-width="1.3"/>
                                             <circle cx="16" cy="17" r="5.5" fill="#fff" stroke="#111" stroke-width="1"/>
-                                            <text x="16" y="19.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">10</text>
+                                            <text x="16" y="19.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">10</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1462,7 +1269,7 @@
                                             <line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
-                                            <text x="16" y="17.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
+                                            <text x="16" y="17.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1474,7 +1281,7 @@
                                             <polygon points="16,2 29,16 16,30 3,16" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
                                             <line x1="3" y1="16" x2="29" y2="16" stroke="#111" stroke-width="1.4"/>
                                             <line x1="16" y1="2" x2="16" y2="30" stroke="#111" stroke-width="1.4"/>
-                                            <text x="16" y="20" font-family="'Cinzel', serif" font-size="7" font-weight="bold" text-anchor="middle" fill="#000">d8</text>
+                                            <text x="16" y="20" font-family="'JetBrains Mono', monospace" font-size="7" font-weight="bold" text-anchor="middle" fill="#000">d8</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1488,7 +1295,7 @@
 
                 </div>
             </div>
-            <div class="footer">Blast or Bust TTRPG &bull; Inspired by Ten Earth Shattering Blows by Nuclearpasta &bull; Game Design: Federico Latini &bull; Layout: Antigravity</div>
+            <div class="footer">Blast or Bust TTRPG &bull; Inspired by Ten Earth Shattering Blows by Nuclearpasta &bull; Game Design: Federico Latini</div>
         </div>
     </div>
 
@@ -1497,7 +1304,7 @@
         <div class="page-badge">Page 7 of 7 &bull; Recruits: Arcanist & Noble</div>
         <div class="page">
             <div class="page-content">
-                <h1 style="border:none; margin-bottom: 3px;">Character Sheets &bull; Recruits</h1>
+                <h1 style="border-top:none; margin-bottom: 3px;">Character Sheets &bull; Recruits</h1>
                 <div class="cs-page-container">
                     
                     <!-- ARCANIST -->
@@ -1547,7 +1354,7 @@
                                             <line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
-                                            <text x="16" y="17.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
+                                            <text x="16" y="17.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1559,7 +1366,7 @@
                                             <polygon points="16,2 29,16 16,30 3,16" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
                                             <line x1="3" y1="16" x2="29" y2="16" stroke="#111" stroke-width="1.4"/>
                                             <line x1="16" y1="2" x2="16" y2="30" stroke="#111" stroke-width="1.4"/>
-                                            <text x="16" y="20" font-family="'Cinzel', serif" font-size="7" font-weight="bold" text-anchor="middle" fill="#000">d8</text>
+                                            <text x="16" y="20" font-family="'JetBrains Mono', monospace" font-size="7" font-weight="bold" text-anchor="middle" fill="#000">d8</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1577,7 +1384,7 @@
                                             <line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
-                                            <text x="16" y="17.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
+                                            <text x="16" y="17.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1589,7 +1396,7 @@
                                             <path d="M16 3 L28 10 L16 17 L4 10 Z" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
                                             <path d="M4 10 L16 17 L16 29 L4 22 Z" fill="#eaeaea" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
                                             <path d="M28 10 L16 17 L16 29 L28 22 Z" fill="#ffffff" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
-                                            <text x="16" y="24.5" font-family="'Cinzel', serif" font-size="7" font-weight="bold" text-anchor="middle" fill="#000">d6</text>
+                                            <text x="16" y="24.5" font-family="'JetBrains Mono', monospace" font-size="7" font-weight="bold" text-anchor="middle" fill="#000">d6</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1607,7 +1414,7 @@
                                             <line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
-                                            <text x="16" y="17.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
+                                            <text x="16" y="17.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1623,7 +1430,7 @@
                                             <line x1="24" y1="28" x2="20" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="8" y1="28" x2="12" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="3" y1="11" x2="9" y2="13" stroke="#111" stroke-width="1.2"/>
-                                            <text x="16" y="18" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">12</text>
+                                            <text x="16" y="18" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">12</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1682,7 +1489,7 @@
                                             <line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
-                                            <text x="16" y="17.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
+                                            <text x="16" y="17.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1698,7 +1505,7 @@
                                             <line x1="24" y1="28" x2="20" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="8" y1="28" x2="12" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="3" y1="11" x2="9" y2="13" stroke="#111" stroke-width="1.2"/>
-                                            <text x="16" y="18" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">12</text>
+                                            <text x="16" y="18" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">12</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1716,7 +1523,7 @@
                                             <line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
-                                            <text x="16" y="17.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
+                                            <text x="16" y="17.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1732,7 +1539,7 @@
                                             <line x1="24" y1="28" x2="20" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="8" y1="28" x2="12" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="3" y1="11" x2="9" y2="13" stroke="#111" stroke-width="1.2"/>
-                                            <text x="16" y="18" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">12</text>
+                                            <text x="16" y="18" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">12</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1750,7 +1557,7 @@
                                             <line x1="3" y1="23" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="26" y2="22" stroke="#111" stroke-width="1.2"/>
                                             <line x1="16" y1="30" x2="6" y2="22" stroke="#111" stroke-width="1.2"/>
-                                            <text x="16" y="17.5" font-family="'Cinzel', serif" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
+                                            <text x="16" y="17.5" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="bold" text-anchor="middle" fill="#000">20</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1762,7 +1569,7 @@
                                             <path d="M16 3 L28 10 L16 17 L4 10 Z" fill="#f8f8f8" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
                                             <path d="M4 10 L16 17 L16 29 L4 22 Z" fill="#eaeaea" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
                                             <path d="M28 10 L16 17 L16 29 L28 22 Z" fill="#ffffff" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
-                                            <text x="16" y="24.5" font-family="'Cinzel', serif" font-size="7" font-weight="bold" text-anchor="middle" fill="#000">d6</text>
+                                            <text x="16" y="24.5" font-family="'JetBrains Mono', monospace" font-size="7" font-weight="bold" text-anchor="middle" fill="#000">d6</text>
                                         </svg>
                                     </span>
                                 </div>
@@ -1776,7 +1583,7 @@
 
                 </div>
             </div>
-            <div class="footer">Blast or Bust TTRPG &bull; Inspired by Ten Earth Shattering Blows by Nuclearpasta &bull; Game Design: Federico Latini &bull; Layout: Antigravity</div>
+            <div class="footer">Blast or Bust TTRPG &bull; Inspired by Ten Earth Shattering Blows by Nuclearpasta &bull; Game Design: Federico Latini</div>
         </div>
     </div>
 

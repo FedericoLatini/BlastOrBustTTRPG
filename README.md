@@ -5,12 +5,12 @@ A ruthless push-your-luck tabletop RPG forged in the ash wastes of ***Ten Earth 
 
 ---
 
-## 📂 Repository Structure
+## Repository Structure
 
 ```text
 BlastOrBustTTRPG/
-├── index.html                        # Main Web Showcase & Module Hub
-├── core_rules.html                   # Module 0: Core Engine, Referee Screen, Introductory Adventure & 6 Pre-gens
+├── index.html                        # Editorial Gaming Launch Page & Module Hub
+├── core_rules.html                   # Module 0: Core Engine, Referee Screen, Well-Fortress Adventure & 6 Recruits
 ├── module_1.html                     # Module 1: Character Creation, Advancement, Relics & Blank Sheet
 ├── module_2.html                     # Module 2: Procedural Obstacle Generation & Escalating Tension Die
 ├── campaign_ash_casket.html          # Official 3-Session Campaign: The Ash-Casket of Oasis-Nine
@@ -20,21 +20,28 @@ BlastOrBustTTRPG/
 │   ├── Blast_or_Bust_Module_2_EN.pdf
 │   └── Blast_or_Bust_Campaign_Ash_Casket_EN.pdf
 ├── assets/
+│   ├── css/
+│   │   ├── tokens.css                # Shared "Sun-Bleached Ceramic & Ash" Design Tokens & Typography
+│   │   └── book.css                  # Shared A4 Print & Web Reader Stylesheet
 │   └── img/
-│       ├── core/                     # Core Rulebook & Hub artwork
-│       ├── characters/               # Character Archetype portraits
-│       └── campaign/                 # 10 Graphic Novel illustrations for The Ash-Casket of Oasis-Nine
+│       ├── brand/
+│       │   └── sigil.svg             # Official Cracked Ceramic Mask SVG Seal
+│       ├── core/                     # Monochrome B&W Core Rulebook & Module Banner Artwork
+│       ├── characters/               # Monochrome B&W Archetype Portraits
+│       └── campaign/                 # 23 Graphic Novel Plates for The Ash-Casket of Oasis-Nine
 ├── docs/
-│   └── campaign_the_ash_casket.md    # Campaign Markdown source & Referee Master Reference
+│   ├── brand-guidelines.md           # Brand Identity, Typography & Hybrid Art Direction Specs
+│   ├── art-bible-prompts.md          # 40-Asset AI Art Bible & Prompt Sheet
+│   └── campaign_the_ash_casket.md    # Campaign Markdown Source & Referee Master Reference
 └── scripts/
-    └── generate_pdf.js               # Headless Edge PDF compiler script
+    └── generate_pdf.js               # Headless Edge A4 PDF Compiler Script
 ```
 
 ---
 
-## 🛠️ Compiling PDFs
+## Compiling PDFs
 
-To recompile the print-ready PDFs from the HTML modules using Microsoft Edge Headless:
+To recompile the print-ready A4 PDFs from the HTML modules using Microsoft Edge Headless:
 
 ```bash
 # Compile all PDFs into pdf/
